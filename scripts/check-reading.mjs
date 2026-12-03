@@ -102,6 +102,30 @@ for (const s of stories) {
     })
   }
 
+  // ── Illustrations (2026-11-22) ──────────────────────────────────────────
+  // Pictures between paragraphs (learning/reading/04-story-images-and-lightbox-guide.md).
+  // A wrong `after` doesn't crash, the picture just never appears, so check it here.
+  // Whether each id has a file in src/data/storyImages.js can't be checked from
+  // Node (it can't load require('…jpg')); the reader warns in dev for that half.
+  if (s.illustrations !== undefined) {
+    if (!Array.isArray(s.illustrations)) {
+      bad(id, 'illustrations must be an array')
+    } else {
+      const picIds = new Set()
+      const count = Array.isArray(s.paragraphs) ? s.paragraphs.length : 0
+      for (const ill of s.illustrations) {
+        const pid = ill?.id || '(no id)'
+        if (!ill?.id) bad(id, 'an illustration has no id')
+        if (picIds.has(pid)) bad(id, `duplicate illustration id "${pid}"`)
+        picIds.add(pid)
+        if (!Number.isInteger(ill?.after) || ill.after < 1 || ill.after > count) {
+          bad(id, `illustration "${pid}": after must be a paragraph number 1–${count}, got ${JSON.stringify(ill?.after)}`)
+        }
+        if (!ill?.alt) bad(id, `illustration "${pid}" has no alt text (what a screen reader says)`)
+      }
+    }
+  }
+
   // ── Glossary ────────────────────────────────────────────────────────────
   // Optional, but every error in it is INVISIBLE. lookupWord() simply misses and
   // the reader says "no entry for this word yet" — which is exactly what a word

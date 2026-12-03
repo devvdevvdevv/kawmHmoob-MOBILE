@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ag-piam-thaj",
+    "word": "piam thaj",
+    "gloss": "sugar",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv muab piam thaj rau hauv tshuaj yej.",
+    "english": "I put sugar in the tea.",
+    "ok": null
+  },
+  {
+    "id": "ag-plab-nyug",
+    "word": "plab nyug",
+    "gloss": "durian",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Qee leej nyiam noj plab nyug, tab sis qee leej tsis nyiam nws tsw.",
+    "english": "Some people like to eat durian, but others do not like its smell.",
+    "ok": null
+  },
+  {
+    "id": "ag-pob-kws",
+    "word": "pob kws",
+    "gloss": "corn",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv ci pob kws rau noj hmo.",
+    "english": "I roast corn for dinner.",
+    "ok": null
+  },
+  {
+    "id": "ag-pub-luj",
+    "word": "pub luj",
+    "gloss": "pineapple",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv txiav pub luj ua tej daim rau tsev neeg noj.",
+    "english": "I cut pineapple into pieces for the family to eat.",
+    "ok": null
+  },
+  {
+    "id": "ag-pum-hub",
+    "word": "pum hub",
+    "gloss": "mint leaves",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv ntxiv pum hub rau hauv kuv lub tais zaub xam lav.",
+    "english": "I add mint leaves to my salad bowl.",
+    "ok": null
+  },
+  {
+    "id": "ag-qab-zib",
+    "word": "qab zib",
+    "gloss": "sweet",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Nkaus taw siav qab zib heev.",
+    "english": "Ripe mango is very sweet.",
+    "ok": null
+  },
+  {
+    "id": "ag-qaub",
+    "word": "qaub",
+    "gloss": "sour",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Txiv maj naus pob taub no qaub heev, ces kuv ntxiv piam thaj me ntsis.",
+    "english": "This lime is very sour, so I add a little sugar.",
+    "ok": null
+  },
+  {
+    "id": "ag-qos-yaj-ywm",
+    "word": "qos yaj ywm",
+    "gloss": "potato",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv hau qos yaj ywm rau noj hmo.",
+    "english": "I boil potatoes for dinner.",
+    "ok": null
+  },
+  {
+    "id": "ag-quav-ntsuas",
+    "word": "quav ntsuas",
+    "gloss": "sorghum",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Peb cog quav ntsuas rau noj.",
+    "english": "We grow sorghum for food.",
+    "ok": null
+  },
+  {
+    "id": "ag-quav-nyab",
+    "word": "quav nyab",
+    "gloss": "hay",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Tus nees noj quav nyab txhua hnub.",
+    "english": "The horse eats hay every day.",
+    "ok": null
+  },
+  {
+    "id": "ag-taub",
+    "word": "taub",
+    "gloss": "pumpkin; squash",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Nws hau taub ua kua zaub qab heev.",
+    "english": "They boil squash into a very tasty soup.",
+    "ok": null
+  },
+  {
+    "id": "ag-taub-taj",
+    "word": "taub taj",
+    "gloss": "chayote",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Niam muab taub taj kib nrog nqaij npuas.",
+    "english": "Mom stir-fries chayote with pork.",
+    "ok": null
+  },
+  {
+    "id": "ag-tauj-dub",
+    "word": "tauj dub",
+    "gloss": "lemongrass",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Nws muab tauj dub tso rau hauv cov kua zaub qaib.",
+    "english": "They put lemongrass in the chicken soup.",
+    "ok": null
+  },
+  {
+    "id": "ag-taum-pauv",
+    "word": "taum pauv",
+    "gloss": "soybean",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv siv taum pauv ua zaub mov.",
+    "english": "I use soybeans to make food.",
+    "ok": null
+  },
+  {
+    "id": "ag-tev",
+    "word": "tev",
+    "gloss": "to peel",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Thov tev daim tawv ntawm cov qos yaj ywm ua ntej hau.",
+    "english": "Please peel the potatoes before boiling them.",
+    "ok": null
+  },
+  {
+    "id": "ag-tob-ntoos",
+    "word": "tob ntoos",
+    "gloss": "papaya",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Niam ua zaub xam lav tob ntoos rau noj hmo.",
+    "english": "Mom makes papaya salad for dinner.",
+    "ok": null
+  },
+  {
+    "id": "ag-txhuv",
+    "word": "txhuv",
+    "gloss": "uncooked rice; rice grains",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Peb ntxuav txhuv ua ntej ua mov.",
+    "english": "We wash rice grains before cooking.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv",
+    "word": "txiv",
+    "gloss": "classifier for fruits",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv yuav peb txiv txiv lws suav tom khw.",
+    "english": "I buy three tomatoes at the store.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-as-ngoos",
+    "word": "txiv as ngoos",
+    "gloss": "grapes",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Cov txiv as ngoos no qab heev.",
+    "english": "These grapes are very tasty.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-cuab-thoj",
+    "word": "txiv cuab thoj",
+    "gloss": "guava",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Nws noj txiv cuab thoj tshiab tom qab noj su.",
+    "english": "They eat fresh guava after lunch.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-es-pauj",
+    "word": "txiv es pauj",
+    "gloss": "apple",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv noj ib lub txiv es pauj.",
+    "english": "I eat an apple.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-hmab-txiv-ntoo",
+    "word": "txiv hmab txiv ntoo",
+    "gloss": "fruit; fruits",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv noj txiv hmab txiv ntoo txhua hnub.",
+    "english": "I eat fruit every day.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-kab-ntxwv",
+    "word": "txiv kab ntxwv",
+    "gloss": "orange",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv haus kua txiv kab ntxwv thaum sawv ntxov.",
+    "english": "I drink orange juice in the morning.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-lws-suav",
+    "word": "txiv lws suav",
+    "gloss": "tomato",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Niam txiav txiv lws suav tso rau hauv cov zaub xam lav.",
+    "english": "Mom cuts tomatoes into the salad.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-maj-naus-ntev",
+    "word": "txiv maj naus ntev",
+    "gloss": "lemon",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv nyem txiv maj naus ntev rau hauv dej.",
+    "english": "I squeeze lemon into the water.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-maj-naus-pob-taub",
+    "word": "txiv maj naus pob taub",
+    "gloss": "lime",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv siv txiv maj naus pob taub ua kua txiv.",
+    "english": "I use lime to make juice.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-npaws-lij",
+    "word": "txiv npaws lij",
+    "gloss": "berries",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Cov menyuam nyiam noj txiv npaws lij.",
+    "english": "The children like eating berries.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-plhaub-tawv",
+    "word": "txiv plhaub tawv",
+    "gloss": "nuts",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv noj txiv plhaub tawv ua khoom txom ncauj.",
+    "english": "I eat nuts as a snack.",
+    "ok": null
+  },
+  {
+    "id": "ag-txiv-tsawb",
+    "word": "txiv tsawb",
+    "gloss": "banana",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv noj ib lub txiv tsawb thaum sawv ntxov.",
+    "english": "I eat a banana in the morning.",
+    "ok": null
+  },
+  {
+    "id": "ag-vaj-loog",
+    "word": "vaj loog",
+    "gloss": "garden; enclosed property",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Peb cog zaub hauv vaj loog.",
+    "english": "We grow vegetables in the garden.",
+    "ok": null
+  },
+  {
+    "id": "ag-zaub",
+    "word": "zaub",
+    "gloss": "vegetable; vegetables",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Peb yuav zaub tshiab tom khw los ua noj hmo no.",
+    "english": "We buy fresh vegetables from the store to cook tonight.",
+    "ok": null
+  },
+  {
+    "id": "ag-zaub-ntsuab",
+    "word": "zaub ntsuab",
+    "gloss": "baby bok choy; green vegetables",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Niam kib zaub ntsuab nrog qij rau noj hmo.",
+    "english": "Mom stir-fries baby bok choy with garlic for dinner.",
+    "ok": null
+  },
+  {
+    "id": "ag-zaub-qhwv",
+    "word": "zaub qhwv",
+    "gloss": "cabbage",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv muab zaub qhwv txiav nyias nyias rau hauv cov kua zaub.",
+    "english": "I put thinly sliced cabbage in the soup.",
+    "ok": null
+  },
+  {
+    "id": "ag-zaub-txhwv",
+    "word": "zaub txhwv",
+    "gloss": "cilantro",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Thov muab zaub txhwv me ntsis rau saum lub tais pho.",
+    "english": "Please put a little cilantro on top of the bowl of pho.",
+    "ok": null
+  },
+  {
+    "id": "ag-zaub-txig-ntses",
+    "word": "zaub txig ntses",
+    "gloss": "basil",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Niam muab zaub txig ntses tso rau hauv cov nqaij kib.",
+    "english": "Mom puts basil into the stir-fried meat.",
+    "ok": null
+  },
+  {
+    "id": "cook-ci",
+    "word": "ci",
+    "gloss": "to bake; to broil",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Peb ci nqaij qaib rau tom qab tsev.",
+    "english": "We grill chicken in the backyard.",
+    "ok": null
+  },
+  {
+    "id": "cook-cub",
+    "word": "cub",
+    "gloss": "to steam",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Niam cub mov rau tsev neeg noj.",
+    "english": "Mom steams rice for the family to eat.",
+    "ok": null
+  },
+  {
+    "id": "cook-fwj-txob",
+    "word": "fwj txob",
+    "gloss": "black pepper",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv nphoo fwj txob rau saum lub qe kib.",
+    "english": "I sprinkle black pepper over the fried egg.",
+    "ok": null
+  },
+  {
+    "id": "cook-hau",
+    "word": "hau",
+    "gloss": "to boil",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Niam hau qe rau peb noj tshais.",
+    "english": "Mom boils eggs for our breakfast.",
+    "ok": null
+  },
+  {
+    "id": "cook-hlais",
+    "word": "hlais",
+    "gloss": "to cut; to slice",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv hlais cov dos ua ntej pib ua noj.",
+    "english": "I slice the onions before starting to cook.",
+    "ok": null
+  }
+]

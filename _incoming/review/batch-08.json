@@ -1,0 +1,402 @@
+[
+  {
+    "id": "body-dab-teg",
+    "word": "dab teg",
+    "gloss": "wrist",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv dab teg mob tom qab ntaus pob.",
+    "english": "My wrist hurts after playing ball.",
+    "ok": null
+  },
+  {
+    "id": "body-dim-muag",
+    "word": "dim muag",
+    "gloss": "eyelid",
+    "set": "human-anatomy-face",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv dim muag o thaum sawv ntxov.",
+    "english": "My eyelid is swollen in the morning.",
+    "ok": null
+  },
+  {
+    "id": "body-duav",
+    "word": "duav",
+    "gloss": "waist",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv duav mob tom qab nqa khoom.",
+    "english": "My waist hurts after carrying things.",
+    "ok": null
+  },
+  {
+    "id": "body-hniav-txab",
+    "word": "hniav txab",
+    "gloss": "wisdom tooth",
+    "set": "human-anatomy-face",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv hniav txab tab tom loj tuaj.",
+    "english": "My wisdom tooth is growing in.",
+    "ok": null
+  },
+  {
+    "id": "body-kauj-tsaim",
+    "word": "kauj tsaim",
+    "gloss": "jaw",
+    "set": "human-anatomy-face",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv lub kauj tsaim mob thaum noj mov.",
+    "english": "My jaw hurts when I eat.",
+    "ok": null
+  },
+  {
+    "id": "body-lub-caj-pas",
+    "word": "lub caj pas",
+    "gloss": "throat",
+    "set": "human-anatomy-face",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv lub caj pas mob hnub no.",
+    "english": "My throat hurts today.",
+    "ok": null
+  },
+  {
+    "id": "body-ncej-qab",
+    "word": "ncej qab",
+    "gloss": "back of the thigh; hamstring",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv ncej qab mob tom qab khiav.",
+    "english": "My hamstring hurts after running.",
+    "ok": null
+  },
+  {
+    "id": "body-ntsiab-muag",
+    "word": "ntsiab muag",
+    "gloss": "pupil",
+    "set": "human-anatomy-face",
+    "where": "u-body (unit 38)",
+    "hmong": "Nws muaj ntsiab muag dub.",
+    "english": "She has dark pupils.",
+    "ok": null
+  },
+  {
+    "id": "body-pos-hniav",
+    "word": "pos hniav",
+    "gloss": "gums",
+    "set": "human-anatomy-face",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv pos hniav los ntshav me ntsis.",
+    "english": "My gums bleed a little.",
+    "ok": null
+  },
+  {
+    "id": "body-qab-xib-taws",
+    "word": "qab xib taws",
+    "gloss": "sole of the foot",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv qab xib taws mob heev.",
+    "english": "The sole of my foot hurts a lot.",
+    "ok": null
+  },
+  {
+    "id": "body-qhov-raws",
+    "word": "qhov raws",
+    "gloss": "bend behind the knee",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv qhov raws mob thaum kuv zaum.",
+    "english": "The bend behind my knee hurts when I sit.",
+    "ok": null
+  },
+  {
+    "id": "body-quav-npab",
+    "word": "quav npab",
+    "gloss": "bend of the arm; inner elbow",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv quav npab mob thaum kuv txav.",
+    "english": "The bend of my arm hurts when I move.",
+    "ok": null
+  },
+  {
+    "id": "body-sab-npab-nqia",
+    "word": "sab npab nqia",
+    "gloss": "forearm",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv sab npab nqia mob tom qab nqa khoom.",
+    "english": "My forearm hurts after carrying things.",
+    "ok": null
+  },
+  {
+    "id": "body-sab-npab-ntug",
+    "word": "sab npab ntug",
+    "gloss": "biceps",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv sab npab ntug muaj nqaij khov.",
+    "english": "My biceps are firm.",
+    "ok": null
+  },
+  {
+    "id": "body-tus-txha-caj-qaum",
+    "word": "tus txha caj qaum",
+    "gloss": "spine",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv tus txha caj qaum mob heev.",
+    "english": "My spine hurts a lot.",
+    "ok": null
+  },
+  {
+    "id": "body-xib-taws",
+    "word": "xib taws",
+    "gloss": "heel",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv xib taws mob thaum taug kev.",
+    "english": "My heel hurts when I walk.",
+    "ok": null
+  },
+  {
+    "id": "gen-kab-lia",
+    "word": "kab lia",
+    "gloss": "dimple",
+    "set": "human-anatomy-face",
+    "where": "u-body (unit 38)",
+    "hmong": "Nws muaj kab lia ntawm ob sab plhu.",
+    "english": "She has dimples on both cheeks.",
+    "ok": null
+  },
+  {
+    "id": "gen-taubteg",
+    "word": "taubteg",
+    "gloss": "fingerprint; fingertips",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv cov taubteg nyob ntawm daim iav.",
+    "english": "My fingerprints are on the glass.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-face-plaub",
+    "word": "plaub",
+    "gloss": "hair; fur (noun) — the element in “plaub hau”, the hair of the head",
+    "set": "human-anatomy-face",
+    "where": "u-body (unit 38)",
+    "hmong": "Tus aub cov plaub ntev heev.",
+    "english": "The dog's fur is very long.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-ankle",
+    "word": "pob taws",
+    "gloss": "ankle",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv pob taws o me ntsis.",
+    "english": "My ankle is a little swollen.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-belly",
+    "word": "plab",
+    "gloss": "belly / stomach",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv plab mob tom qab noj ntau.",
+    "english": "My stomach hurts after eating too much.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-calf",
+    "word": "plab hlaub",
+    "gloss": "calf",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv plab hlaub mob tom qab khiav.",
+    "english": "My calf hurts after running.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-foot",
+    "word": "ko taw",
+    "gloss": "foot",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv ko taw mob thaum taug kev.",
+    "english": "My foot hurts when I walk.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-hip",
+    "word": "ntsag",
+    "gloss": "hip",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv ntsag mob tom qab taug kev ntev.",
+    "english": "My hip hurts after walking a long distance.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-knee",
+    "word": "hauv caug",
+    "gloss": "knee",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv hauv caug mob thaum nce ntaiv.",
+    "english": "My knee hurts when climbing stairs.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-leg",
+    "word": "ceg",
+    "gloss": "leg",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv ceg mob tom qab ua si.",
+    "english": "My leg hurts after playing.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-navel",
+    "word": "ntaws",
+    "gloss": "navel / belly button",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Tus menyuam muaj ntaws me me.",
+    "english": "The baby has a small belly button.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-shin",
+    "word": "caj hlaub",
+    "gloss": "shin / lower leg",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv caj hlaub mob tom qab taug kev.",
+    "english": "My shin hurts after walking.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-thigh",
+    "word": "ncej puab",
+    "gloss": "thigh",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv ncej puab mob tom qab khiav.",
+    "english": "My thigh hurts after running.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-lower-body-toe",
+    "word": "ntiv taw",
+    "gloss": "toe",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv ntiv taw raug mob lawm.",
+    "english": "My toe is injured.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-arm",
+    "word": "caj npab",
+    "gloss": "arm",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv caj npab mob me ntsis.",
+    "english": "My arm hurts a little.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-back",
+    "word": "nrob qaum",
+    "gloss": "back",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv nrob qaum mob tom qab zaum ntev.",
+    "english": "My back hurts after sitting for a long time.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-breast",
+    "word": "mis",
+    "gloss": "breast",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Tus menyuam haus mis ntawm nws niam.",
+    "english": "The baby breastfeeds from its mother.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-chest",
+    "word": "hauv siab",
+    "gloss": "chest",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv hauv siab mob thaum kuv khiav.",
+    "english": "My chest hurts when I run.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-elbow",
+    "word": "luj tshib",
+    "gloss": "elbow",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv luj tshib raug mob thaum ua si.",
+    "english": "My elbow was injured while playing.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-finger",
+    "word": "ntiv tes",
+    "gloss": "finger",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv txiav kuv ntiv tes me ntsis.",
+    "english": "I cut my finger a little.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-hand",
+    "word": "tes",
+    "gloss": "hand",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv ntxuav tes ua ntej noj mov.",
+    "english": "I wash my hands before eating.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-nipple",
+    "word": "txiv mis",
+    "gloss": "nipple",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Tus menyuam mos muaj txiv mis me.",
+    "english": "The baby has small nipples.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-shoulder",
+    "word": "xub pwg",
+    "gloss": "shoulder",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv xub pwg mob tom qab nqa khoom.",
+    "english": "My shoulder hurts after carrying things.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-upper-body-thumb",
+    "word": "ntiv tes xoo",
+    "gloss": "thumb",
+    "set": "human-anatomy-upper-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Kuv ntiv tes xoo mob heev.",
+    "english": "My thumb hurts a lot.",
+    "ok": null
+  }
+]

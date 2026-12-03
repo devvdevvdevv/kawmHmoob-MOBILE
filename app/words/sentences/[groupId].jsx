@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { View, Text, Pressable, Animated } from 'react-native'
-import { Link, useLocalSearchParams } from 'expo-router'
+import { Link, Redirect, useLocalSearchParams, useRouter } from 'expo-router' // + useRouter (leave guard, 2026-11-26)
+import ConfirmModal from '../../../src/components/common/ConfirmModal.jsx' // "Are you sure?" on leaving (2026-11-26)
+import { useExitGuard } from '../../../src/hooks/useExitGuard.js'
 import TabScreen, { SCREEN_PADDING_X, useBottomClearance, useTopClearance } from '../../../src/components/TabScreen.jsx'
 import Breadcrumbs from '../../../src/components/common/Breadcrumbs.jsx'
 import Button from '../../../src/components/ui/Button.jsx'
@@ -8,8 +10,17 @@ import ProgressBar from '../../../src/components/progress/ProgressBar.jsx'
 import QuotaBadge from '../../../src/components/common/QuotaBadge.jsx'
 import QuotaWall from '../../../src/components/common/QuotaWall.jsx'
 import PaywallGate from '../../../src/components/common/PaywallGate.jsx'
+
+// Compare Rows
+
+import SentenceGrammar from '../../../src/components/sentences/SentenceGrammar.jsx'
+
+import CompareRows from '../../../src/components/sentences/CompareRows.jsx'
+
+
+
 import { isAdmin } from '../../../src/lib/admin.js'
-import Confetti from '../../../src/components/common/Confetti.jsx'
+// import Confetti from '../../../src/components/common/Confetti.jsx'  ← unused since 2026-11-13: confetti is milestones-only
 import { ResultStat, ResultEmblem } from '../../../src/components/common/ResultStats.jsx'
 import { useAuth } from '../../../src/context/AuthContext.jsx'
 import { useSubscription } from '../../../src/context/SubscriptionContext.jsx'
@@ -19,6 +30,7 @@ import { useDailyQuota } from '../../../src/hooks/useDailyQuota.js'
 import { quotaLimit } from '../../../src/lib/quotaLimits.js'
 import { useProgress } from '../../../src/hooks/useProgress.js'
 import { getUnit } from '../../../src/data/path.js'
+import { unitFromPathId, canEnterUnit, stepLockedBy } from '../../../src/lib/pathProgress.js'
 import {
   buildSentenceSession,
   isSentenceCorrect,
@@ -29,6 +41,7 @@ import {
   UNLOCKED_MIXED,
   sentenceGroupTitle,
   MIXED,
+  UNVERIFIED,
   SESSION_LENGTH,
   FULL_SESSION_LENGTH,
   MAX_MISSES,
@@ -37,7 +50,9 @@ import {
 } from '../../../src/lib/sentenceBuilder.js'
 import { tagOf, POS_STYLES, POS_ORDER } from '../../../src/lib/partsOfSpeech.js'
 import { grammarHint } from '../../../src/lib/grammarHints.js'
+import { useStruggleLog } from '../../../src/lib/struggleLog.js' // saved struggle log (2026-12-02)
 import SentenceWords from '../../../src/components/common/SentenceWords.jsx'
+import { useAdBeforeStart } from '../../../src/lib/ads' // the before-ad (2026-11-23)
 
 // SENTENCE BUILDER — read the English, tap the Hmong words back into order.
 //
@@ -81,7 +96,46 @@ const CARD = 'rounded-md bg-cream-100'
 //     precedence — not a thing to leave to chance.
 const SHEET = 'bg-cream-50 px-5 pb-8'
 
-export default function SentenceBuilder() {
+// ⚠️ THE UNVERIFIED DRAFTS ARE ADMIN ONLY, AND THIS WRAPPER IS THE ENFORCEMENT —
+// 2026-10-27, the author: "Why did you make the unverified sentences available for
+// non developer users to see … seperate the debugging".
+//
+// Hiding the card on the hub is only a suggestion. This is a URL: a deep link, a
+// typed address or a back-stack entry walks straight past a hidden menu item.
+// Exactly the lesson src/lib/admin.js states and AdminGate / PaywallGate are
+// built on — guard the destination, not the doorway.
+//
+// ⚠️ A WRAPPER, NOT AN EARLY RETURN INSIDE SentenceBuilder. Returning partway
+// down that component makes every hook below it conditional — rules-of-hooks,
+// twenty errors' worth. Deciding here whether the screen MOUNTS leaves its hooks
+// alone.
+//
+// A Redirect rather than AdminGate's dead-end screen, because every OTHER group
+// on this route is an ordinary drill; the hub is the right place to land, not a
+// locked door.
+export default function SentenceBuilderRoute() {
+  const { groupId } = useLocalSearchParams()
+  // One ad when this opens, free users only, never within 60s of another ad (src/lib/ads.js).
+  useAdBeforeStart()
+  const { user } = useAuth()
+  // Hooks first, before either early return.
+  const progress = useProgress()
+  const { isPro } = useSubscription()
+  if ((groupId || MIXED) === UNVERIFIED && !isAdmin(user)) {
+    return <Redirect href="/words/sentences" />
+  }
+  // ⚠️ A PATH UNIT'S SENTENCES WAIT FOR ITS QUIZ — 2026-11-22 (author: "cannot build
+  // sentence until you complete the quiz"). The unit screen shows the step locked; this
+  // is the enforcement for a deep link. Only `path-<unitId>` groups; admins pass.
+  const pathUnit = unitFromPathId(groupId)
+  if (pathUnit && !isAdmin(user)) {
+    const blocked = !canEnterUnit(pathUnit, progress, isPro) || stepLockedBy(pathUnit, progress, 'sentences')
+    if (blocked) return <Redirect href={`/path/${pathUnit.id}`} />
+  }
+  return <SentenceBuilder />
+}
+
+function SentenceBuilder() {
   // 'mixed' is the dojo — everything shuffled together. Any other id drills one
   // theme. The route is the ONLY difference between the two: every screen below
   // is identical either way, which is why there is one file rather than two.
@@ -211,6 +265,25 @@ export default function SentenceBuilder() {
   const [wordStats, setWordStats] = useState({ correct: 0, total: 0 })
   const [wordResult, setWordResult] = useState(null)
 
+  // ── STRUGGLE LOG — 2026-12-02 (guide Step 7; author: "add everything that I wanted") ──────────
+  // Every time a grammar hint fires, count it under the hint's id, e.g.
+  //   { 'tsis-tau-means-not-yet': { title, lessonHref, lessonLabel, count: 2 }, … }
+  // An OBJECT keyed by id (not a list) so the same mistake twice bumps one count instead of adding
+  // a second row. The finish screen shows the top few as "What tripped you up", each linking to its
+  // lesson. This session only — it is NOT saved yet (see notes/2026-12-02-sentence-builder-feedback.md).
+  const [struggles, setStruggles] = useState({})
+  // …and the SAVED version (2026-12-02, src/lib/struggleLog.js): the same hints, added to a running
+  // total that outlasts the session, shown on the sentence builder hub as "Mistakes you make most".
+  // `struggles` above is "this session"; this is "all time". Recorded in check(), next to it.
+  const struggleLog = useStruggleLog()
+
+  // ── "ARE YOU SURE?" ON LEAVING — 2026-11-26 (author: "if the user tries to leave the sentence
+  // builder page add an 'are you sure'"). The same guard the Foundations lessons use
+  // (useExitGuard): armed while a session is in progress, it catches the back gesture, the
+  // header back and Android's hardware back, and asks first. Hooks above the early returns.
+  const router = useRouter()
+  const exitGuard = useExitGuard(phase === 'active', () => router.back())
+
   const available = useMemo(() => exercisesInGroup(group, { freeOnly, unitIds }).length, [group, freeOnly, unitIds])
   const exercise = session[index]
 
@@ -247,6 +320,7 @@ export default function SentenceBuilder() {
     setPoints(0)
     setWordStats({ correct: 0, total: 0 })
     setWordResult(null)
+    setStruggles({}) // a new session starts with a clean log
     setPhase('active')
   }
 
@@ -268,7 +342,26 @@ export default function SentenceBuilder() {
     const words = wordAccuracy(placed, exercise)
     setResult(correct ? 'correct' : 'incorrect')
     // Only look for a reason when they got it wrong — and only report one.
-    setHint(correct ? null : grammarHint(placed, exercise))
+    // Was: setHint(correct ? null : grammarHint(placed, exercise)) — now kept in `found` so the
+    // struggle log below can use the same hint without working it out twice.
+    const found = correct ? null : grammarHint(placed, exercise)
+    setHint(found)
+    // Struggle log: copy the old log (...log), then set this hint's entry with its count + 1.
+    // `log[found.id]?.count || 0` is 0 the first time (no entry yet → undefined → 0).
+    if (found) {
+      setStruggles((log) => ({
+        ...log,
+        [found.id]: {
+          title: found.title,
+          lessonHref: found.lessonHref,
+          lessonLabel: found.lessonLabel,
+          count: (log[found.id]?.count || 0) + 1,
+        },
+      }))
+      // Saved log: recorded at Check (not at the end), so a session the learner quits halfway
+      // still counts the mistakes they made.
+      struggleLog.record(found)
+    }
     setWordResult(words)
     setWordStats((w) => ({ correct: w.correct + words.correct, total: w.total + words.total }))
     if (correct) {
@@ -322,7 +415,8 @@ export default function SentenceBuilder() {
     return (
       <TabScreen background="bg-cream-50">
         <Breadcrumbs items={crumbs} />
-        <QuotaWall />
+        {/* onReward — 2026-11-13: the rewarded ad gives 3 rounds back (ADS_ENABLED). */}
+        <QuotaWall onReward={() => quota.grant(3)} />
       </TabScreen>
     )
   }
@@ -386,15 +480,21 @@ export default function SentenceBuilder() {
     // very differently from a 90% SENTENCE-accuracy one, and this is the number
     // that says so.
     const wordPct = wordStats.total ? Math.round((100 * wordStats.correct) / wordStats.total) : 0
+    // Struggle log → a list for the screen. Object.entries turns { id: info } into [[id, info], …];
+    // sort puts the most-repeated mistake first; slice(0, 3) keeps the top three, because this screen
+    // doesn't scroll (scroll={false}) and a long list would push the buttons off it.
+    const topStruggles = Object.entries(struggles)
+      .sort((a, b) => b[1].count - a[1].count)
+      .slice(0, 3)
     return (
       <TabScreen scroll={false} background="bg-cream-50">
         <View style={sheetStyle} className={`flex-1 justify-center items-center ${SHEET}`}>
-          {perfect && <Confetti />}
+          {/* {perfect && <Confetti />} — confetti is for milestones only since 2026-11-13 (unit / lesson / story / Pro); a routine drill is not one. TO RESTORE: uncomment. */}
           <View className={`${CARD} w-full max-w-md p-7 items-center`}>
             <ResultEmblem perfect={perfect} />
 
             <Text className="font-serif text-3xl text-stone-900 mt-4 mb-1 text-center">
-              {failed ? 'Not this time' : perfect ? 'All correct! 🎉' : 'Session complete'}
+              {failed ? 'Not this time' : perfect ? 'All correct' /* was 'All correct! 🎉' — 2026-11-13 */ : 'Session complete'}
             </Text>
             <Text className="text-sm font-medium text-stone-600 mb-5 text-center">
               {failed
@@ -415,6 +515,31 @@ export default function SentenceBuilder() {
               <ResultStat icon="star" tone="blush" value={`${wordPct}%`} label="Word accuracy" />
               <ResultStat icon="trophy" tone="clay" value={points} label="Points" />
             </View>
+
+            {/* WHAT TRIPPED YOU UP — the struggle log (2026-12-02, see `struggles` above). Only when
+                a hint fired this session. Plain rows, same footprint as the rest of the card — no
+                banner (memory: no decorative banners). Each row links to the rule's lesson. */}
+            {topStruggles.length > 0 && (
+              <View className="w-full mb-5">
+                <Text className="text-xs font-semibold uppercase text-stone-500 mb-2 text-center">
+                  What tripped you up
+                </Text>
+                {topStruggles.map(([id, s]) => (
+                  <Link key={id} href={s.lessonHref} asChild>
+                    <Pressable
+                      className="flex-row items-center justify-between rounded-md bg-cream-100 px-4 py-2.5 mb-2 active:opacity-70"
+                      accessibilityRole="link"
+                      accessibilityLabel={`${s.title}, ${s.count} times. Open the ${s.lessonLabel}.`}
+                    >
+                      <Text className="flex-1 text-sm font-semibold text-stone-800 mr-2">{s.title}</Text>
+                      <Text className="text-sm font-semibold text-stone-600">
+                        {s.count > 1 ? `${s.count}× ` : ''}→
+                      </Text>
+                    </Pressable>
+                  </Link>
+                ))}
+              </View>
+            )}
 
             {perfect && (
               <View className="rounded-full bg-lime-200 px-3 py-1.5 mb-6">
@@ -462,7 +587,8 @@ export default function SentenceBuilder() {
 
   // ── active ────────────────────────────────────────────────────────────────
   const remaining = exercise.chips.filter((c) => !placed.some((p) => p.id === c.id))
-  const complete = placed.length === exercise.tokens.length
+  // Unused since Check became always-enabled (2026-11-25). Kept for a restore.
+  // const complete = placed.length === exercise.tokens.length
 
   // Was: <TabScreen> — fill + background so the cream reaches every edge (2026-09-25).
   return (
@@ -493,8 +619,9 @@ export default function SentenceBuilder() {
           ⚠️ The quota badge was deliberately mid-drill (2026-09-12: "seeing '1 left today'
           while playing is what makes the cap legible instead of a surprise"), so it stays
           — just on the same line as the counter rather than competing in the middle. */}
-      <View className="mb-4">
-        <View className="flex-row items-center justify-between gap-3 mb-2">
+      {/* Spaced out 2026-11-26 (author: "space everything out for the sentence builder, make the UI a bit better"): more room between every block and between chips. Was mb-4 here. */}
+      <View className="mb-6">
+        <View className="flex-row items-center justify-between gap-3 mb-2.5">
           <Text className="text-sm font-semibold text-stone-800">
             {index + 1} / {session.length}
           </Text>
@@ -518,7 +645,7 @@ export default function SentenceBuilder() {
             it is context worth reading. Here it was A HINT: naming the word the
             exercise teaches tells you one of the Hmong chips before you start,
             which is the answer leaking into the question. */}
-      <View className={`${CARD} p-4 mb-3 items-center`}>
+      <View className={`${CARD} px-5 py-6 mb-5 items-center`}>{/* was p-4 mb-3 (2026-11-26) */}
         <Text className="font-serif text-2xl text-stone-900 leading-snug text-center">
           {exercise.english}
         </Text>
@@ -530,13 +657,16 @@ export default function SentenceBuilder() {
         )}
       </View>
 
+
+
+
       {/* The tray. Dashed while empty so it reads as a slot to fill. */}
       <View
         // ⚠️ min-h DROPPED 112 → 88 to follow the chips down. It exists so the
         // tray does not jump in height when the first chip lands, so it has to
         // track roughly one row of chips — and a row just lost 12px of padding.
         // Left at 112 it would have opened a band of dead space above the bank.
-        className={`rounded-md p-4 mb-4 min-h-[88px] justify-center ${
+        className={`rounded-md p-5 mb-6 min-h-[96px] justify-center ${
           placed.length === 0
             ? 'border-2 border-dashed border-cream-400 bg-cream-50/60'
             : CARD
@@ -551,7 +681,7 @@ export default function SentenceBuilder() {
             {index === 0 ? 'Tap the words below to build the sentence.' : ' '}
           </Text>
         ) : (
-          <View className="flex-row flex-wrap gap-x-2.5 gap-y-2 justify-center">
+          <View className="flex-row flex-wrap gap-x-3 gap-y-4 justify-center">
             {placed.map((chip) => (
               <Chip key={chip.id} chip={chip} placed onPress={() => unplace(chip)} disabled={Boolean(result)} />
             ))}
@@ -573,7 +703,7 @@ export default function SentenceBuilder() {
         // always empty here. Keeping the space just pushes the verdict a bank's
         // height down the screen, away from where the eye already is.
         style={bankHeight && !result ? { minHeight: bankHeight } : undefined}
-        className={`flex-row flex-wrap gap-x-2.5 gap-y-2 justify-center ${result ? '' : 'mb-6'}`}
+        className={`flex-row flex-wrap gap-x-3 gap-y-4 justify-center ${result ? '' : 'mb-8'}`}
       >
         {remaining.map((chip) => (
           <Chip key={chip.id} chip={chip} onPress={() => place(chip)} disabled={Boolean(result)} />
@@ -581,8 +711,13 @@ export default function SentenceBuilder() {
       </View>
 
       {!result && (
-        <View className="gap-2">
-          <Button size="xl" onPress={check} disabled={!complete}>
+        <View className="gap-3">
+          {/* ALWAYS ENABLED — 2026-11-25 (author: "check needs to be open at all times to
+              prevent cheating … this applies for every other builder"). Unlocking only at the
+              answer's exact chip count told the learner how many words it had, and with decoy
+              chips that gives the answer away. Extra / missing chips are simply wrong.
+              Was: disabled={!complete} */}
+          <Button size="xl" onPress={check}>
             Check
           </Button>
           {placed.length > 0 && (
@@ -606,17 +741,36 @@ export default function SentenceBuilder() {
 
       {result && (
         <View
-          className={`rounded-md p-5 items-center ${
+          className={`rounded-md p-6 mt-2 items-center ${
             result === 'correct' ? 'bg-lime-200' : 'bg-cream-200 border border-cream-400'
           }`}
         >
           <Text
-            className={`text-base font-bold mb-2 text-center ${
+            className={`text-lg font-bold mb-3 text-center ${
               result === 'correct' ? 'text-lime-900' : 'text-stone-900'
             }`}
           >
             {result === 'correct' ? 'Correct ✓' : 'Not quite'}
           </Text>
+
+          
+            {/* CompareRows implementation */}
+
+          {result === "incorrect" && (
+
+            <View className="mb-4 w-full align-center justify-center">
+            
+              <CompareRows placed={placed} tokens={exercise.tokens} culprits={hint?.words || []} />
+              
+              <SentenceGrammar hmong={exercise.hmong} key={exercise.id}/>
+            </View>
+            
+
+          )}
+
+
+
+
           {/* Partial credit — how close the wrong build actually was. Skipped
               on a correct answer: "5 of 5 words" would just restate "Correct". */}
           {result === 'incorrect' && wordResult && (
@@ -626,12 +780,13 @@ export default function SentenceBuilder() {
           )}
           {/* The answer, with the punctuation the chips leave out. */}
           <Text
-            className={`font-serif text-2xl mb-1 text-center ${
+            className={`font-serif text-2xl mb-1.5 text-center ${
               result === 'correct' ? 'text-lime-900' : 'text-stone-900'
             }`}
           >
             {exercise.hmong}
           </Text>
+        
           <Text
             className={`text-sm text-center ${
               result === 'correct' ? 'text-lime-900/80' : 'text-stone-700'
@@ -649,7 +804,7 @@ export default function SentenceBuilder() {
               moved BELOW the button: the source line, the rule, the word-by-word
               breakdown. Nothing was removed, and the reading order still works — you
               read the answer, you continue, or you stay and look at why. */}
-          <View className="mt-4 w-full">
+          <View className="mt-5 w-full">
             <Button size="xl" onPress={next}>
               {index + 1 >= session.length ? 'Finish' : 'Next sentence'}
             </Button>
@@ -674,6 +829,17 @@ export default function SentenceBuilder() {
         </View>
       )}
       </View>
+      {/* The leave confirmation (2026-11-26, see useExitGuard above). */}
+      <ConfirmModal
+        visible={exitGuard.asking}
+        title="Leave this session?"
+        message="You'll lose your place in these sentences and this session's score."
+        confirmLabel="Leave"
+        cancelLabel="Keep going"
+        destructive
+        onConfirm={exitGuard.confirm}
+        onCancel={exitGuard.cancel}
+      />
     </TabScreen>
   )
 }
@@ -682,16 +848,20 @@ export default function SentenceBuilder() {
 // content. The tint and the label come from the part of speech, when the
 // vocabulary knows one; an untagged word gets neutral cream and no label, which
 // is the honest way to say "we're not sure".
+// ⚠️ FOUNDATIONS TILES — 2026-11-26 (author: "make the sentence builder have the same UI as the
+// words in reference / Foundations"). The chips now use the Foundations word tiles (TranslateStep,
+// WordBuildStep): rounded-xl, a 2px border with a thick 5px bottom edge, a white tile with dark
+// text in the bank, a clay outline and clay text once placed. The part-of-speech LABEL under the
+// word stays (it teaches); the part-of-speech TINTED BACKGROUNDS are gone so every tile matches.
+// Was: rounded-md, a 1px border, the background tinted by part of speech (POS_STYLES chip /
+// placed), text-2xl bold.
+const TILE = { borderWidth: 2, borderBottomWidth: 5, maxWidth: '100%' }
+
 function Chip({ chip, placed = false, onPress, disabled }) {
   const tag = tagOf(chip.text)
   const style = tag ? POS_STYLES[tag] : null
-  const skin = style
-    ? placed
-      ? style.placed
-      : style.chip
-    : placed
-      ? 'bg-cream-300 border-cream-500'
-      : 'bg-cream-100 border-cream-300'
+  // Was: const skin = style ? (placed ? style.placed : style.chip) : (placed ? 'bg-cream-300 border-cream-500' : 'bg-cream-100 border-cream-300')
+  const skin = placed ? 'bg-cream-100 border-clay-600' : 'bg-cream-50 border-stone-300'
 
   return (
     <Pressable
@@ -701,7 +871,7 @@ function Chip({ chip, placed = false, onPress, disabled }) {
       // drops those on native). Without it a chip whose LABEL is wider than the
       // row — "Classifier" is wider than most Hmong words — can push past the
       // edge instead of wrapping to the next line.
-      style={{ maxWidth: '100%' }}
+      style={TILE} // + the Foundations tile border (2026-11-26). Was: { maxWidth: '100%' }
       // ⚠️ py-2.5, NOT py-4 — reduced 2026-09-16. The chips read as too tall:
       // 16px above and below a 24px word is more air than word, and with nine
       // chips wrapping to three rows it pushed Check down the screen.
@@ -711,11 +881,13 @@ function Chip({ chip, placed = false, onPress, disabled }) {
       // word ("ib") becoming a sliver — and min-w is also what the part-of-
       // speech LABEL needs, since "Classifier" is wider than every Hmong token
       // in the set. Only the vertical padding was excessive.
-      className={`rounded-md border px-4 py-2.5 min-w-[76px] items-center justify-center active:opacity-70 ${skin}`}
+      // rounded-xl + no `border` class (the widths are in TILE), 2026-11-26. Was: rounded-md border …
+      className={`rounded-xl px-4 py-2.5 min-w-[76px] items-center justify-center active:opacity-70 ${skin}`}
       accessibilityRole="button"
       accessibilityLabel={`${placed ? 'Remove' : 'Add'} ${chip.text}${tag ? `, ${style.name}` : ''}`}
     >
-      <Text className="text-2xl font-bold text-stone-900 text-center">{chip.text}</Text>
+      {/* Foundations type: text-xl semibold; clay once placed (2026-11-26). Was: text-2xl font-bold text-stone-900 */}
+      <Text className={`text-xl font-semibold text-center ${placed ? 'text-clay-700' : 'text-stone-900'}`}>{chip.text}</Text>
       {style && (
         // NO `tracking-wider` here. letterSpacing puts the trailing gap INSIDE
         // the text box, so on Android the last letter of "CLASSIFIER" gets
@@ -735,7 +907,9 @@ function Legend() {
       {POS_ORDER.map((tag) => {
         const s = POS_STYLES[tag]
         return (
-          <View key={tag} className={`rounded-md border px-3 py-1.5 items-center ${s.chip}`}>
+          // Matches the Foundations tiles now (2026-11-26): plain tile, the label keeps its colour.
+          // Was: className={`rounded-md border px-3 py-1.5 items-center ${s.chip}`}
+          <View key={tag} style={TILE} className="rounded-xl bg-cream-50 border-stone-300 px-3 py-1.5 items-center">
             {/* Same no-letterSpacing rule as the chips — these are the key to
                 them, so they have to look identical. */}
             <Text className={`text-xs uppercase font-semibold text-center ${s.label}`}>

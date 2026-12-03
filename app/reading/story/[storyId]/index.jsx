@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, Fragment } from 'react'
 import { View, Text, Pressable, Modal, ScrollView, Animated, StyleSheet, BackHandler } from 'react-native'
 import { Link, useLocalSearchParams, useRouter } from 'expo-router'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -26,6 +26,10 @@ import { GENRES, stories } from '../../../../src/data/stories.js'
 import { defineToken } from '../../../../src/lib/defineToken.js'
 import { headwordOf } from '../../../../src/lib/wordLookup.js'
 import WordModal, { useSheetPalette } from '../../../../src/components/reading/WordSheet.jsx'
+// Story pictures + their full-screen viewer, 2026-11-22 (reading guide part 4).
+import StoryImage from '../../../../src/components/reading/StoryImage.jsx'
+import ImageLightbox from '../../../../src/components/reading/ImageLightbox.jsx'
+import { storyImage } from '../../../../src/data/storyImages.js'
 import { useReadingPrefs, textSizeStep } from '../../../../src/lib/readingPrefs.js'
 import TextSizeStepper from '../../../../src/components/common/TextSizeStepper.jsx'
 import { loadStoryProgress, saveStoryProgress } from '../../../../src/lib/readingProgress.js'
@@ -46,6 +50,7 @@ import { loadWarningAccepted, acceptWarning } from '../../../../src/lib/storyWar
 import { genreCoverColor } from '../../../../src/lib/genreCover.js'
 import LeaveReadingModal from '../../../../src/components/common/LeaveReadingModal.jsx'
 import { useNavGuard } from '../../../../src/context/NavGuardContext.jsx'
+import { useAdBeforeStart } from '../../../../src/lib/ads' // the before-ad (2026-11-23)
 
 // A stable stand-in for the removed daily quota. Module scope so its identity
 // never changes: an inline object would be a fresh value every render and would
@@ -121,6 +126,8 @@ const NO_QUOTA = { ready: false, exhausted: false, consume: () => {} }
 export default function StoryReader() {
 
   const { storyId } = useLocalSearchParams()
+  // One ad when this opens, free users only, never within 60s of another ad (src/lib/ads.js).
+  useAdBeforeStart()
   const router = useRouter()
   // `user` and `isPro` were only ever read by the quota below — both come back
   // with it. See the ⚠️ note at `const quotaApplies`.
@@ -256,6 +263,12 @@ export default function StoryReader() {
   // highlighting by TEXT would light up every copy of it at once, which tells
   // the reader the opposite of which one they pressed.
   const [defined, setDefined] = useState(null)
+
+  // ── Story pictures — 2026-11-22 ──────────────────────────────────────────
+  // Which picture the lightbox shows, or null = closed. ONE lightbox for every
+  // picture, driven by this one state, the same shape as `defined` and WordModal
+  // (guide: learning/reading/04-story-images-and-lightbox-guide.md, Decision 3).
+  const [viewing, setViewing] = useState(null)
 
   // ── The bookmark ─────────────────────────────────────────────────────────
   // Restores scroll position AND which lines were open. Leaving a story and
@@ -455,6 +468,20 @@ export default function StoryReader() {
   // no gap of page ground, and nothing tucked underneath either bar.
   const topClearance = HEADER_CONTENT_HEIGHT + insets.top
   const bottomClearance = TAB_BAR_HEIGHT + insets.bottom
+
+  // Story pictures, grouped by paragraph ONCE (not a filter per paragraph):
+  // { 0-based paragraph index: [pic, …] }. `after` in the data is the 1-based
+  // number in the margin; this is the one place it becomes an index. A picture the
+  // map doesn't have renders nothing and warns in dev (two files, one fact).
+  const picsUnder = {}
+  for (const ill of story.illustrations || []) {
+    const source = storyImage(story.id, ill.id)
+    if (!source) {
+      if (__DEV__) console.warn(`[reading] ${story.id}: illustration "${ill.id}" has no entry in storyImages.js`)
+      continue
+    }
+    ;(picsUnder[ill.after - 1] ||= []).push({ ...ill, source })
+  }
 
   return (
     // The frame. Padding, not margin: the padded area is where the two overlays
@@ -775,7 +802,12 @@ export default function StoryReader() {
             // A flex-row with a fixed-width numeral column is what puts the
             // number in the MARGIN. Rendering it above the text instead would
             // interrupt the prose it is meant to index.
-            <View key={p} className="flex-row gap-3">
+            // Story pictures (2026-11-22): the map returns the paragraph AND its
+            // pictures, so it's wrapped in a keyed Fragment. The key MOVED here from
+            // the paragraph View (a bare <> can't take a key). Pictures sit outside
+            // the numbered row, full text width and unnumbered: a picture isn't a line.
+            <Fragment key={p}>
+            <View className="flex-row gap-3">
 
               {/* Was: className="w-5 pt-1.5 font-serif …" — the fixed 6px
                   nudge only lined up with 21/36 body text, so it now comes
@@ -958,6 +990,11 @@ export default function StoryReader() {
               })}
               </View>
             </View>
+
+            {picsUnder[p]?.map((pic) => (
+              <StoryImage key={pic.id} pic={pic} onOpen={() => setViewing(pic)} />
+            ))}
+            </Fragment>
           ))}
         </View>
 
@@ -994,6 +1031,9 @@ export default function StoryReader() {
       {/* fromStory (2026-09-26): "Open in dictionary" tags the link, so the word page
           offers "Back to the story". Was: <WordModal defined={defined} onClose={…} /> */}
       <WordModal defined={defined} onClose={() => setDefined(null)} fromStory={story.id} />
+
+      {/* The one picture viewer (2026-11-22). Outside the paper, like WordModal. */}
+      <ImageLightbox image={viewing} onClose={() => setViewing(null)} />
 
       <GlossaryModal
         visible={showGlossary}

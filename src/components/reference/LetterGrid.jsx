@@ -86,6 +86,13 @@ export default function LetterGrid({ items }) {
           {it.sound ? (
             <Text className="text-xs text-stone-500 mt-1 text-center">{it.sound}</Text>
           ) : null}
+          {/* it.note — 2026-11-22 (author: "for the reference, include the descriptions I
+              explained … for each word if it can fit"). The author's consonant explanation,
+              tile-sized (consonantNote() in src/data/consonantPractice.js). Consonants only;
+              the Reference screen adds it. Tiles grow taller to fit (minHeight, not height). */}
+          {it.note ? (
+            <Text className="text-[11px] font-medium text-stone-700 mt-1 text-center leading-tight">{it.note}</Text>
+          ) : null}
         </View>
       ))}
     </View>

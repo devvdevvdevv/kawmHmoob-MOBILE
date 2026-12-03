@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState, useCallback, useRef } from 'react'
 import { useAuth } from './AuthContext.jsx'
 import { supabase } from '../lib/supabase.js'
 import { loadJSON, saveJSON } from '../lib/storage.js'
+import { emitXpGain } from '../lib/xpEvents.js'
 
 const ProgressContext = createContext(null)
 
@@ -83,6 +84,24 @@ export function ProgressProvider({ children }) {
     return () => { active = false }
   }, [userId])
 
+  // ── ANNOUNCE XP GAINS — 2026-11-13 (author: "show points as they land") ──────
+  // Every XP change in the app is one of the setState calls below, so watching the
+  // total here catches all of them without touching each caller.
+  //
+  // ⚠️ THE BASELINE IS TAKEN WHEN HYDRATION FINISHES, and dropped whenever it
+  // restarts (setHydrated(false) on every userId change). Without that, loading
+  // saved progress — 0 → 1,240 — or signing in would announce itself as a gain.
+  // Hydration sets state and `hydrated` in the same tick, so the first hydrated
+  // render already holds the loaded total.
+  const xpBaseline = useRef(null)
+  useEffect(() => {
+    if (!hydrated) { xpBaseline.current = null; return }
+    if (xpBaseline.current === null) { xpBaseline.current = state.xp; return }
+    const delta = state.xp - xpBaseline.current
+    xpBaseline.current = state.xp
+    if (delta > 0) emitXpGain(delta)
+  }, [state.xp, hydrated])
+
   useEffect(() => {
     if (!hydrated) return
     const t = setTimeout(() => {
@@ -155,13 +174,16 @@ export function ProgressProvider({ children }) {
   const value = useMemo(
     () => ({
       ...state,
+      // True once this user's saved progress has loaded. Anything that WRITES on its own
+      // (PathRewards) must wait for it, or it acts on initialState while the load is in flight.
+      hydrated,
       markLessonComplete,
       markStepComplete,
       recordQuizScore,
       setVocabStatus,
       exportData,
     }),
-    [state, markLessonComplete, markStepComplete, recordQuizScore, setVocabStatus, exportData]
+    [state, hydrated, markLessonComplete, markStepComplete, recordQuizScore, setVocabStatus, exportData]
   )
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
@@ -200,11 +222,13 @@ export function selectNewWords(words, schedule, limit = DAILY_NEW_LIMIT) {
   return limit == null ? fresh : fresh.slice(0, limit)
 }
 
-// A day's session is capped at 25 words. Uncapped, a backlog of 300 due reviews
-// became one unfinishable session and the whole feature stopped being "a few words
-// a day". Reviews still come first (they're actually due); new words fill whatever
-// room is left.
-export const SESSION_LIMIT = 25
+// A day's session is capped. Uncapped, a backlog of 300 due reviews became one
+// unfinishable session and the whole feature stopped being "a few words a day".
+// Reviews still come first (they're actually due); new words fill whatever room is left.
+// ⚠️ 25 → 10 — 2026-11-22 (author: "make the today's session only have 10 words").
+// Every screen reads this one constant (Words hub, session, Home's due count, Review),
+// so they all agree. Was: export const SESSION_LIMIT = 25
+export const SESSION_LIMIT = 10
 
 // Same day → same order, on every screen and every re-render. The Words hub, the
 // home card, and the session screen each call selectSession independently, so an

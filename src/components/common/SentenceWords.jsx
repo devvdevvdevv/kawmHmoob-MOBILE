@@ -22,15 +22,26 @@ import { lookupWord } from '../../lib/wordLookup.js'
 //
 // Static classNames / style objects only — a function style renders invisible on
 // native in this app.
-export default function SentenceWords({ tokens = [], tone = 'neutral' }) {
+// `defaultOpen` — 2026-11-22: the vocab-practice steps (ComprehensionStep, TranslateStep)
+// open it straight away, since the word list replaces their Check button. The sentence
+// builder keeps it closed (the default).
+// `glosses` — 2026-11-22 (author: "nyob, in this context, for 'kuv nyob zoo' … means state of
+// feeling"): { word: meaning } for THIS sentence. A word listed there shows that meaning
+// instead of the dictionary's first one (which, for nyob, is "to be located"). The row
+// still links to the word's dictionary card.
+export default function SentenceWords({ tokens = [], tone = 'neutral', defaultOpen = false, glosses = null }) {
   const router = useRouter()
   if (!tokens.length) return null
-  const rows = tokens.map((t) => ({ token: t, entry: lookupWord(t) }))
+  const rows = tokens.map((t) => {
+    const entry = lookupWord(t)
+    const own = glosses?.[String(t).toLowerCase()]
+    return { token: t, entry: own ? { ...(entry || {}), english: own } : entry }
+  })
   const soft = tone === 'correct' ? 'text-lime-900/80' : 'text-stone-600'
 
   return (
     <View className="w-full mt-4 rounded-md bg-cream-50 px-4">
-      <Collapsible title={`Words in this sentence (${rows.length})`}>
+      <Collapsible title={`Words in this sentence (${rows.length})`} defaultOpen={defaultOpen}>
         <View className="gap-1.5">
           {rows.map(({ token, entry }, i) => {
             const canOpen = Boolean(entry?.id && entry?.category)

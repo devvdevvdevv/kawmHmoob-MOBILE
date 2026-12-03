@@ -1,10 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useCallback } from 'react' // + useCallback for the after-ad (2026-11-23)
 import { View, Text, Pressable } from 'react-native'
-import { Link, useLocalSearchParams } from 'expo-router'
+import { Link, useLocalSearchParams, useFocusEffect } from 'expo-router' // + useFocusEffect (2026-11-23)
+import { useAds } from '../../../src/lib/ads' // the after-ad for path steps (2026-11-23)
 import TabScreen from '../../../src/components/TabScreen.jsx'
 import Breadcrumbs from '../../../src/components/common/Breadcrumbs.jsx'
 import Collapsible from '../../../src/components/common/Collapsible.jsx'
 import IntroBody from '../../../src/components/learn/IntroBody.jsx'
+// import GrammarContextCard from '../../../src/components/path/GrammarContextCard.jsx' // 2026-11-27 — commented out 2026-12-02, see the card's spot below
 import TextSizeStepper from '../../../src/components/common/TextSizeStepper.jsx'
 import { useReadingPrefs, textSizeStep } from '../../../src/lib/readingPrefs.js'
 import { unitIntro } from '../../../src/lib/pathIntro.js'
@@ -16,12 +18,18 @@ import { useProgress } from '../../../src/hooks/useProgress.js'
 import { useSubscription } from '../../../src/context/SubscriptionContext.jsx'
 import { useAuth } from '../../../src/context/AuthContext.jsx'
 import { isAdmin } from '../../../src/lib/admin.js'
-import { getUnit, livePath, unitWords } from '../../../src/data/path.js'
+import { getUnit, livePath, unitWords, unitFlashcardCategory } from '../../../src/data/path.js'
+import { getCategory } from '../../../src/data/vocabulary.js'
 import { bestScoresByQuiz } from '../../../src/lib/quizProgress.js'
 import {
   STEPS, PASS_MARK, stepAvailability, stepsDone, unitStatus, isUnitComplete,
-  flashcardCount, stepHref, pathQuizId, unitLessonId, lockedForLearner,
+  flashcardCount, stepHref, pathQuizId, unitLessonId, lockedForLearner, stepLockedBy,
 } from '../../../src/lib/pathProgress.js'
+
+// Steps done per unit, the last time each unit's screen was on screen (the after-ad compares
+// against it). Module state: a fresh app start never opens with an ad.
+// (Moved below the imports 2026-11-27 — it sat between them and tripped import/first.)
+const lastDoneCount = new Map()
 
 // ONE UNIT — the five-step mini-lesson. Each step opens the app's own screen for
 // that job, scoped to this unit's words; this screen is only the frame around
@@ -46,10 +54,32 @@ export default function UnitScreen() {
   // Unlocking the next unit does NOT read this — it is derived from the steps
   // themselves (lib/pathProgress.js) — so a missed or duplicated reward can
   // never lock or unlock anything.
+  //
+  // Since 2026-11-02 this is a BACKUP: src/components/path/PathRewards.jsx (root-mounted)
+  // pays every finished unit wherever the learner is. This one stays so the reward lands
+  // the instant the screen shows "Completed"; the id check above makes the pair safe.
   const { markLessonComplete } = progress
   useEffect(() => {
     if (unit && complete && !rewarded) markLessonComplete(unitLessonId(unit.id))
   }, [unit, complete, rewarded, markLessonComplete])
+
+  // ── THE AFTER-AD FOR PATH STEPS — 2026-11-23 (author: ads after every completed lesson,
+  // paths included, free users only; see src/lib/ads.js). One place covers every step
+  // type (flashcards, quiz, sentences, reading, lesson): when the learner comes BACK to
+  // this screen with more steps done than last time it was on screen, it's a completion.
+  // Only while this screen is FOCUSED, so it never fires mid-step (e.g. over quiz results).
+  // The first visit only records the count. The 60s ad gap in ads.js stops a double ad
+  // when a step already showed its own (a lesson's celebration).
+  const { noteCompletion } = useAds()
+  const doneCount = unit ? Object.values(stepsDone(unit, progress)).filter(Boolean).length : 0
+  useFocusEffect(
+    useCallback(() => {
+      if (!unit) return
+      const prev = lastDoneCount.get(unit.id)
+      lastDoneCount.set(unit.id, doneCount)
+      if (prev != null && doneCount > prev) noteCompletion()
+    }, [unit, doneCount, noteCompletion])
+  )
 
   const crumbs = [
     { label: 'Home', to: '/' },
@@ -113,6 +143,8 @@ export default function UnitScreen() {
   const cards = flashcardCount(unit, progress)
   const best = bestScoresByQuiz(progress.quizScores)[pathQuizId(unit.id)]
   const next = live[index + 1]
+  // The unit's own word set, for the "full flashcards" button on a finished unit.
+  const fullSet = complete ? getCategory(unitFlashcardCategory(unit)) : null
 
   const detail = (key) => {
     if (key === 'flashcards') return `${cards.studied} of ${cards.total} words studied`
@@ -159,6 +191,19 @@ export default function UnitScreen() {
               <Button size="md" className="mt-4">Go to {next.title}</Button>
             </Link>
           )}
+          {/* THE FULL FLASHCARDS — 2026-11-22 (author: "paths … connect to the
+              relevant flashcards dedicated. See the full flashcards type of button
+              once everything is completed"). Only on a FINISHED unit: it opens the
+              unit's own word set (unitFlashcardCategory, the set most of its words
+              come from) straight into Study Mode, every card in the set, not just the
+              unit's capped slice. ?fromPath brings a "Back to <unit>" button there. */}
+          {fullSet && (
+            <Link href={`/vocabulary/${fullSet.id}?mode=study&fromPath=${unit.id}`} asChild>
+              <Button size="md" variant="secondary" className="mt-3">
+                See the full {fullSet.title} flashcards · {fullSet.words.length}
+              </Button>
+            </Link>
+          )}
         </View>
       )}
 
@@ -176,19 +221,41 @@ export default function UnitScreen() {
           as they did before. */}
       <UnitIntro unit={unit} />
 
+      {/* GRAMMAR IN CONTEXT — 2026-11-27. The unit's pattern + common mistake (the author's
+          rulings), as a fold-out under the intro: open on the first visit, closed after.
+          Renders nothing for a unit without an entry in src/data/grammarContext.js. */}
+      {/* COMMENTED OUT 2026-12-02 (author: "comment out all grammar in context").
+          TO RESTORE: uncomment this line and the import at the top of the file. */}
+      {/* <GrammarContextCard unitId={unit.id} /> */}
+
       <View className="gap-3">
-        {STEPS.map((s, i) => (
-          <StepRow
-            key={s.key}
-            n={i + 1}
-            step={s}
-            available={avail[s.key]}
-            done={done[s.key]}
-            detail={detail(s.key)}
-            href={stepHref(unit.id, s.key)}
-          />
-        ))}
+        {/* Steps unlock in order — 2026-11-22 (see stepLockedBy in pathProgress.js).
+            `blockedBy` is the earlier step still to do. Admins get through (debugging,
+            the 2026-09-25 rule) but still see which step would block a learner. */}
+        {STEPS.map((s, i) => {
+          const blocker = stepLockedBy(unit, progress, s.key)
+          return (
+            <StepRow
+              key={s.key}
+              n={i + 1}
+              step={s}
+              available={avail[s.key]}
+              done={done[s.key]}
+              detail={detail(s.key)}
+              href={stepHref(unit.id, s.key)}
+              blockedBy={blocker && !admin ? blocker : null}
+              adminBlockedBy={blocker && admin ? blocker : null}
+            />
+          )
+        })}
       </View>
+
+      {/* EXTRA PRACTICE — 2026-11-22 (author: "add the 'choose the right' as an
+          additional thing within the paths directly"). The unit's lesson's "pick the
+          right one" checks, as their own row under the numbered steps. Unnumbered and
+          NOT required: finishing the unit doesn't depend on it, so it can't lock or
+          re-lock anything. Shown for any unit whose lesson has practice steps. */}
+      <ExtraPracticeRow extra={unitIntro(unit)?.extraPractice} completedSteps={progress.completedSteps} />
 
       {/* Hidden 2026-09-27 (author: "comment this out"). The rule still holds —
           a skipped step never blocks completion. TO RESTORE: uncomment.
@@ -322,6 +389,9 @@ function UnitIntro({ unit }) {
 
             Appears only where `practiceHref` exists — today only the pronouns
             lesson has a multi-question practice step. See pathIntro.js. */}
+        {/* ⚠️ MOVED OUT OF THE INTRO — 2026-11-22. The drill is now the "Extra practice"
+            row under the numbered steps (ExtraPracticeRow), for every unit with practice,
+            not just pronouns. One door, not two. TO RESTORE this button: uncomment.
         {intro.practiceHref ? (
           <Link href={intro.practiceHref} asChild>
             <Pressable className="rounded-md bg-clay-600 px-4 py-3 mt-1 mb-3 flex-row items-center justify-between gap-2 active:opacity-90">
@@ -336,41 +406,85 @@ function UnitIntro({ unit }) {
               <Icon name="arrowRight" size={16} tone="onDark" />
             </Pressable>
           </Link>
-        ) : null}
+        ) : null} */}
       </Collapsible>
     </View>
   )
 }
 
-function StepRow({ n, step, available, done, detail, href }) {
+// `blockedBy` (2026-11-22): the earlier step a learner must finish first → the row
+// shows a lock and "Finish <step> first", and isn't a link. `adminBlockedBy`: the
+// same fact for an admin, who stays able to open it but is told it's normally locked.
+function StepRow({ n, step, available, done, detail, href, blockedBy = null, adminBlockedBy = null }) {
+  const open = available && !blockedBy
   const body = (
-    <View className={`rounded-md bg-cream-50 p-4 flex-row items-center gap-4 ${available ? '' : 'opacity-60'}`}>
+    <View className={`rounded-md bg-cream-50 p-4 flex-row items-center gap-4 ${open ? '' : 'opacity-60'}`}>
       <View
         className={`h-11 w-11 rounded-full items-center justify-center ${
-          done ? 'bg-success-200' : available ? 'bg-clay-600/15' : 'bg-cream-200'
+          done ? 'bg-success-200' : open ? 'bg-clay-600/15' : 'bg-cream-200'
         }`}
       >
         {done
           ? <Icon name="check" size={20} tone="accent" />
-          : <Text className="font-serif text-lg text-stone-800">{n}</Text>}
+          : blockedBy && available
+            ? <Icon name="lock" size={18} tone="muted" />
+            : <Text className="font-serif text-lg text-stone-800">{n}</Text>}
       </View>
       <View className="flex-1">
         <Text className="font-serif text-lg text-stone-900">{step.title}</Text>
         <Text className="text-sm font-medium text-stone-600 mt-0.5">
-          {available ? step.blurb : 'Not ready yet for this unit.'}
+          {!available
+            ? 'Not ready yet for this unit.'
+            : blockedBy
+              ? `Finish ${blockedBy.title} first.`
+              : step.blurb}
         </Text>
-        {available && !!detail && (
+        {open && !!detail && (
           <Text className="text-xs font-semibold text-clay-700 mt-1">{detail}</Text>
         )}
+        {open && adminBlockedBy && (
+          <Text className="text-xs font-semibold text-stone-500 mt-1">
+            Admin: a learner would need {adminBlockedBy.title} first.
+          </Text>
+        )}
       </View>
-      {available && <Icon name="arrowRight" size={18} tone={done ? 'muted' : 'accent'} />}
+      {open && <Icon name="arrowRight" size={18} tone={done ? 'muted' : 'accent'} />}
     </View>
   )
-  if (!available) return body
+  if (!open) return body
   return (
     <Link href={href} asChild>
       <Pressable className="active:opacity-80">{body}</Pressable>
     </Link>
+  )
+}
+
+// The "choose the right one" row (2026-11-22). Looks like a step row, but leads
+// with a bolt instead of a number (it isn't a numbered step), and says "Extra".
+// ✓ once every practice step of the lesson is in completedSteps (lesson step ids are
+// stored there as-is; see lessonProgress in data/lessons.js).
+function ExtraPracticeRow({ extra, completedSteps = [] }) {
+  if (!extra) return null
+  const done = extra.stepIds.length > 0 && extra.stepIds.every((id) => completedSteps.includes(id))
+  const count = `${extra.questionCount} question${extra.questionCount === 1 ? '' : 's'}`
+  return (
+    <View className="mt-5">
+      <Eyebrow className="mb-2">Extra practice</Eyebrow>
+      <Link href={extra.href} asChild>
+        <Pressable className="rounded-md bg-cream-50 p-4 flex-row items-center gap-4 active:opacity-80">
+          <View className={`h-11 w-11 rounded-full items-center justify-center ${done ? 'bg-success-200' : 'bg-clay-600/15'}`}>
+            <Icon name={done ? 'check' : 'zap'} size={20} tone="accent" />
+          </View>
+          <View className="flex-1">
+            <Text className="font-serif text-lg text-stone-900">{extra.title}</Text>
+            <Text className="text-sm font-medium text-stone-600 mt-0.5">
+              Pick the right one · {count} · optional
+            </Text>
+          </View>
+          <Icon name="arrowRight" size={18} tone={done ? 'muted' : 'accent'} />
+        </Pressable>
+      </Link>
+    </View>
   )
 }
 

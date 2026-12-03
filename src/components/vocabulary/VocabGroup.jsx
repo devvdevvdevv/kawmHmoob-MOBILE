@@ -25,6 +25,8 @@ export default function VocabGroup() {
   const group = getCategoryGroup(groupId)
   const { vocabProgress, quizScores } = useProgress()
   const bestByQuiz = useMemo(() => bestScoresByQuiz(quizScores), [quizScores])
+  // Free-first sort (2026-11-23), above the early return because it's a hook.
+  const { isPro } = useSubscription()
 
   if (!group) {
     return (
@@ -91,7 +93,15 @@ export default function VocabGroup() {
           shows no headings at all — a lone "Primary" label says nothing.
           Was: a single items.map() in data order. */}
       {TIERS.map((tier) => {
-        const inTier = items.filter((c) => (c.tier || 'primary') === tier.id)
+        // FREE FIRST — 2026-11-23 (author: "if a vocab group is free and not locked, push it to
+        // the top of the page"). Sets this learner can open come first, locked ones after,
+        // each keeping its old order (a stable sort). A Pro learner sees the old order.
+        // Was: const inTier = items.filter((c) => (c.tier || 'primary') === tier.id)
+        const inTier = items
+          .filter((c) => (c.tier || 'primary') === tier.id)
+          .map((c, i) => ({ c, i, open: canOpenCategory(c.id, isPro) }))
+          .sort((a, b) => (b.open - a.open) || (a.i - b.i))
+          .map((x) => x.c)
         if (!inTier.length) return null
         const labelled = items.some((c) => (c.tier || 'primary') !== tier.id)
         return (

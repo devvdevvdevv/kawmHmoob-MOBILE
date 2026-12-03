@@ -71,7 +71,7 @@ export default function LegacyReading() {
       </View>
 
       {/* Coming-soon state (this is the page's content for now, like an honest placeholder) */}
-      <View className="rounded-md border-2 border-dashed border-cream-300 bg-cream-50 p-8 items-center mb-8">
+      <View className="rounded-md border-2 border-dashed border-cream-300 bg-cream-50 p-6 items-center mb-8">
         <Text className="text-5xl mb-3">📖</Text>
         <Text className="font-serif text-2xl text-stone-900 mb-2 text-center">Coming soon</Text>
         <Text className="text-sm font-medium text-stone-600 text-center leading-relaxed">

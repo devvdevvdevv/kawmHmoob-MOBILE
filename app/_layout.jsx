@@ -31,11 +31,13 @@ import GlobalHeader from '../src/components/GlobalHeader.jsx'
 import DrawerHost from '../src/components/Drawer/DrawerHost.jsx'
 import WelcomeTour from '../src/components/onboarding/WelcomeTour.jsx'
 import CelebrationOverlay from '../src/components/common/CelebrationOverlay.jsx'
+import XpToast from '../src/components/common/XpToast.jsx'
 import ErrorBoundary from '../src/components/common/ErrorBoundary.jsx'
 import { QuizSettingsProvider } from '../src/context/QuizSettingsContext.jsx'
 import { NavGuardProvider, NavGuardHost } from '../src/context/NavGuardContext.jsx'
 import { PathLockProvider, PathLockHost } from '../src/context/PathLockContext.jsx'
 import QuizSettingsHost from '../src/components/quiz/QuizSettingsHost.jsx'
+import PathRewards from '../src/components/path/PathRewards.jsx'
 import * as SplashScreen from 'expo-splash-screen'
 import '../global.css'
 
@@ -158,6 +160,9 @@ export default function RootLayout() {
                         <NavGuardProvider>
                           {/* The path's lock / Pro modal (2026-09-28) — see PathLockContext. */}
                           <PathLockProvider>
+                            {/* Pays every finished path unit its XP, wherever the
+                                learner is (2026-11-02) — see PathRewards. */}
+                            <PathRewards />
                             <ThemedShell />
                           </PathLockProvider>
                         </NavGuardProvider>
@@ -223,6 +228,8 @@ function ThemedShell() {
       <PathLockHost />
       {/* Celebration (confetti + "complete!") — LAST so it's above the bars */}
       <CelebrationOverlay />
+      {/* "+N XP" as points land — 2026-11-13. See XpToast.jsx. */}
+      <XpToast />
       {/* Forces new (un-onboarded) accounts through onboarding */}
       <OnboardingGate />
     </View>

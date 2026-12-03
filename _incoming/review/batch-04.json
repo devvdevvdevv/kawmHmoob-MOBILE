@@ -1,0 +1,402 @@
+[
+  {
+    "id": "misc-dua",
+    "word": "dua",
+    "gloss": "again; another time · more; additional · pass; go past · than — comparative marker",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Kuv yuav sim dua tagkis.",
+    "english": "I will try again tomorrow.",
+    "ok": null
+  },
+  {
+    "id": "misc-khaws",
+    "word": "khaws",
+    "gloss": "to keep, to save up — and to pick something up off the ground.",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Kuv khaws nyiaj cia txhua hli.",
+    "english": "I save money every month.",
+    "ok": null
+  },
+  {
+    "id": "misc-khiav",
+    "word": "khiav",
+    "gloss": "run · operate; function — of a machine or process · flee; escape",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Tus menyuam khiav mus tom tsev.",
+    "english": "The child ran home.",
+    "ok": null
+  },
+  {
+    "id": "misc-nqes",
+    "word": "nqes",
+    "gloss": "to go down, to descend — going downhill",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Peb nqes roob mus tsev.",
+    "english": "We go down the mountain to go home.",
+    "ok": null
+  },
+  {
+    "id": "misc-poob",
+    "word": "poob",
+    "gloss": "fall; drop · lose; misplace · fail; be defeated",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Kuv poob kuv tus yuam sij lawm.",
+    "english": "I lost my key.",
+    "ok": null
+  },
+  {
+    "id": "misc-puag",
+    "word": "puag",
+    "gloss": "to hug, to hold; also far over, away",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Niam puag tus menyuam pw.",
+    "english": "Mother holds the sleeping child.",
+    "ok": null
+  },
+  {
+    "id": "misc-taug",
+    "word": "taug",
+    "gloss": "to walk along; in \"taug kev\", to travel on foot",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Peb taug kev mus tom khw.",
+    "english": "We walk to the market.",
+    "ok": null
+  },
+  {
+    "id": "misc-tawm",
+    "word": "tawm",
+    "gloss": "go out; come out; exit · leave; depart · appear; come out; be released",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Peb tawm hauv tsev thaum sawv ntxov.",
+    "english": "We leave the house in the morning.",
+    "ok": null
+  },
+  {
+    "id": "misc-tua",
+    "word": "tua",
+    "gloss": "kill; slaughter an animal (transitive verb) · shoot; fire something — a gun, a bow, an arr",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Kuv tua lub teeb ua ntej pw.",
+    "english": "I turn off the light before sleeping.",
+    "ok": null
+  },
+  {
+    "id": "misc-tuaj",
+    "word": "tuaj",
+    "gloss": "come (motion verb) · arrive (motion verb) · come to be; arise (directional / resultative v",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Kuv tus phooj ywg tuaj xyuas kuv.",
+    "english": "My friend came to visit me.",
+    "ok": null
+  },
+  {
+    "id": "misc-txaus",
+    "word": "txaus",
+    "gloss": "enough; sufficient · reach; arrive at · enough to cause — resultative, as in \"txaus ntshai",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Qhov no txaus lawm.",
+    "english": "This is enough.",
+    "ok": null
+  },
+  {
+    "id": "misc-yoj",
+    "word": "yoj",
+    "gloss": "to swing, to sway back and forth",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Tus menyuam yoj ntawm lub rooj zaum.",
+    "english": "The child swings on the chair.",
+    "ok": null
+  },
+  {
+    "id": "phr-kiav-turn",
+    "word": "kiav",
+    "gloss": "to turn; to veer, to change direction (verb)",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Nws kiav mus rau sab laug.",
+    "english": "He turned to the left.",
+    "ok": null
+  },
+  {
+    "id": "phr-kwv-carry",
+    "word": "kwv",
+    "gloss": "to carry something on your shoulder (transitive verb)",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Nws kwv ib lub hnab rau saum xub pwg.",
+    "english": "He carries a bag on his shoulder.",
+    "ok": null
+  },
+  {
+    "id": "phr-rov-qab",
+    "word": "rov qab",
+    "gloss": "back; to return, to go back",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Peb yuav rov qab los tagkis.",
+    "english": "We will come back tomorrow.",
+    "ok": null
+  },
+  {
+    "id": "phr-tshuab-blow",
+    "word": "tshuab",
+    "gloss": "to blow — air, with the mouth, a fan, or the wind (verb)",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Cua tshuab heev hnub no.",
+    "english": "The wind blows hard today.",
+    "ok": null
+  },
+  {
+    "id": "bld-khw",
+    "word": "khw",
+    "gloss": "shop; store",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv mus khw yuav khaub ncaws.",
+    "english": "I go to the store to buy clothes.",
+    "ok": null
+  },
+  {
+    "id": "bld-khw-loj-muag-khoom",
+    "word": "khw loj muag khoom",
+    "gloss": "shopping mall",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Peb mus khw loj muag khoom hnub rau.",
+    "english": "We go to the shopping mall on Saturday.",
+    "ok": null
+  },
+  {
+    "id": "bld-khw-muag-khoom",
+    "word": "khw muag khoom",
+    "gloss": "market; store",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Peb yuav zaub tom khw muag khoom.",
+    "english": "We buy vegetables at the store.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-cia-nyiaj",
+    "word": "tsev cia nyiaj",
+    "gloss": "bank",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv mus tsev cia nyiaj hnub no.",
+    "english": "I am going to the bank today.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-kawm-ntawv",
+    "word": "tsev kawm ntawv",
+    "gloss": "school",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv cov menyuam mus tsev kawm ntawv thaum sawv ntxov.",
+    "english": "My children go to school in the morning.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-kho-mob",
+    "word": "tsev kho mob",
+    "gloss": "hospital",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Nws mus tsev kho mob naghmo.",
+    "english": "She went to the hospital yesterday.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-noj-haus",
+    "word": "tsev noj haus",
+    "gloss": "cafe; restaurant",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Peb noj su tom tsev noj haus.",
+    "english": "We have lunch at the restaurant.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-noj-mov",
+    "word": "tsev noj mov",
+    "gloss": "restaurant",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Peb ntsib peb cov phooj ywg tom tsev noj mov.",
+    "english": "We meet our friends at the restaurant.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-nyeem-ntawv",
+    "word": "tsev nyeem ntawv",
+    "gloss": "library — literally the \"nyeem\" (reading) house",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv nyeem ntawv hauv tsev nyeem ntawv.",
+    "english": "I read at the library.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-teev-ntuj",
+    "word": "tsev teev ntuj",
+    "gloss": "church",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Lawv mus tsev teev ntuj txhua hnub xya.",
+    "english": "They go to church every Sunday.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-tsim-khoom",
+    "word": "tsev tsim khoom",
+    "gloss": "factory",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv txiv ua haujlwm hauv tsev tsim khoom.",
+    "english": "My father works in a factory.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-tub-ceev-xwm",
+    "word": "tsev tub ceev xwm",
+    "gloss": "police station",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv pom tsev tub ceev xwm nyob tom hauv ntej.",
+    "english": "I see the police station up ahead.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-xa-ntawv",
+    "word": "tsev xa ntawv",
+    "gloss": "post office",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv mus tsev xa ntawv xa ib tsab ntawv.",
+    "english": "I go to the post office to mail a letter.",
+    "ok": null
+  },
+  {
+    "id": "bld-tuam-tsev",
+    "word": "tuam tsev",
+    "gloss": "building",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Lub tuam tsev no loj heev.",
+    "english": "This building is very large.",
+    "ok": null
+  },
+  {
+    "id": "buildings-garage",
+    "word": "nkaslas",
+    "gloss": "garage",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv lub tsheb nyob hauv nkaslas.",
+    "english": "My car is in the garage.",
+    "ok": null
+  },
+  {
+    "id": "buildings-qab-vaj",
+    "word": "qab vaj tsib taug",
+    "gloss": "yard",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Cov menyuam ua si hauv qab vaj tsib taug.",
+    "english": "The children play in the yard.",
+    "ok": null
+  },
+  {
+    "id": "buildings-tsev-asphavmeem",
+    "word": "tsev asphavmeem",
+    "gloss": "apartment",
+    "set": "buildings",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv nyob hauv ib lub tsev asphavmeem.",
+    "english": "I live in an apartment.",
+    "ok": null
+  },
+  {
+    "id": "misc-phab-ntsa",
+    "word": "phab ntsa",
+    "gloss": "a wall",
+    "set": "household-rooms",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Muaj ib daim duab ntawm phab ntsa.",
+    "english": "There is a picture on the wall.",
+    "ok": null
+  },
+  {
+    "id": "misc-qhov-rais",
+    "word": "qhov rais",
+    "gloss": "window",
+    "set": "household-rooms",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv qhib qhov rais thaum sawv ntxov.",
+    "english": "I open the window in the morning.",
+    "ok": null
+  },
+  {
+    "id": "misc-qhov-rooj",
+    "word": "qhov rooj",
+    "gloss": "door",
+    "set": "household-rooms",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Thov kaw qhov rooj kom zoo.",
+    "english": "Please close the door properly.",
+    "ok": null
+  },
+  {
+    "id": "np-chav-da-dej",
+    "word": "chav da dej",
+    "gloss": "a bathroom (room + bathe)",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Chav da dej nyob qhov twg?",
+    "english": "Where is the bathroom?",
+    "ok": null
+  },
+  {
+    "id": "np-chav-ua-noj",
+    "word": "chav ua noj",
+    "gloss": "a kitchen (room + cook)",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Niam nyob hauv chav ua noj.",
+    "english": "Mom is in the kitchen.",
+    "ok": null
+  },
+  {
+    "id": "np-dej-haus",
+    "word": "dej haus",
+    "gloss": "drinking water (water + drink)",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Koj puas muaj dej haus?",
+    "english": "Do you have drinking water?",
+    "ok": null
+  },
+  {
+    "id": "np-kws-qhia-ntawv",
+    "word": "kws qhia ntawv",
+    "gloss": "a teacher (expert + teach)",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv niam yog kws qhia ntawv.",
+    "english": "My mother is a teacher.",
+    "ok": null
+  }
+]

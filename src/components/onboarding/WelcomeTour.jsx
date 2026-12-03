@@ -7,6 +7,7 @@ import { useTheme } from '../../context/ThemeContext.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { THEME_TOKENS } from '../../lib/themes.js'
 import { useOnce } from '../../lib/useOnce.js'
+import Icon from '../ui/Icon.jsx'
 
 // First-run tour. A multi-step modal that teaches the ONE fundamental (a Hmong
 // word = consonant + vowel + tone) and says what each tab/section is for, so a
@@ -23,44 +24,44 @@ const HIDE_ON = ['/login', '/register', '/onboarding']
 // only for guests (see below).
 const BASE_STEPS = [
   {
-    emoji: '👋',
+    icon: 'star', // was emoji '👋' — 2026-11-13
     title: 'Nyob zoo!',
     body: 'Welcome to KawmHmong — learn to read, speak, and understand Hmong. Here’s a 30-second tour so you know where everything is.',
   },
   {
-    emoji: '🧩',
+    icon: 'layers', // was emoji '🧩' — 2026-11-13
     title: 'How a Hmong word works',
     body: 'Every Hmong word is three pieces: a consonant + a vowel + a tone (the pitch). "Nplooj" = Npl + oo + j. The whole app is built around teaching those three pieces, then putting them together.',
   },
   {
-    emoji: '📖',
+    icon: 'bookOpen', // was emoji '📖' — 2026-11-13
     title: 'Learn',
     body: 'Structured lessons, start to finish — the alphabet first (consonants, vowels, tones), then grammar, numbers, and readings. Each lesson walks you through an intro, examples you can hear, and a quick quiz.',
   },
   {
-    emoji: '🎤',
+    icon: 'mic', // was emoji '🎤' — 2026-11-13
     title: 'Speak',
     body: 'Hear a native recording, then practice saying it out loud. This is where you train your ear and mouth on the tones — the part English speakers find hardest.',
   },
   {
-    emoji: '🃏',
+    icon: 'book', // was emoji '🃏' — 2026-11-13
     title: 'Words',
     body: 'Your daily flashcard practice. Words are spaced out so they come back right before you’d forget them, and quizzes test what you’ve studied. A few minutes a day is the whole idea.',
   },
   {
-    emoji: '🔡',
+    icon: 'grid', // was emoji '🔡' — 2026-11-13
     title: 'Reference',
     body: 'Look anything up — every consonant, vowel, tone, and grammar table on tabs, each with audio. For when you know the concept and just need the word.',
   },
   {
-    emoji: '☰',
+    glyph: '☰', // kept as text: it is the menu button the slide points at
     title: 'Home & the menu',
     body: 'Home is your dashboard — streak, XP, and what to do today. Tap the ☰ menu (top-left) for your account, settings, theme (light / dark / starry), and the leaderboard.',
   },
 ]
 
 const ACCOUNT_STEP = {
-  emoji: '✨',
+  icon: 'check', // was emoji '✨' — 2026-11-13
   title: 'Save your progress',
   // Was: '...keeps your streak, saved words, and XP synced everywhere.' Saved words
   // do NOT sync (NotebookContext is local-only) — restore when they do.
@@ -117,7 +118,12 @@ export default function WelcomeTour() {
             </Pressable>
           )}
 
-          <Text style={{ fontSize: 48, marginBottom: 12 }}>{s.emoji}</Text>
+          {/* Was: <Text style={{ fontSize: 48, marginBottom: 12 }}>{s.emoji}</Text> — 2026-11-13. */}
+          <View style={{ marginBottom: 14 }}>
+            {s.icon
+              ? <Icon name={s.icon} size={36} tone="accent" />
+              : <Text style={{ fontSize: 34, color: titleColor }}>{s.glyph}</Text>}
+          </View>
           <Text className="font-serif" style={{ color: titleColor, fontSize: 28, fontWeight: '700', marginBottom: 12 }}>
             {s.title}
           </Text>

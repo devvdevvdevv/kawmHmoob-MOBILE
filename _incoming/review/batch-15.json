@@ -1,0 +1,402 @@
+[
+  {
+    "id": "geo-tus-dej",
+    "word": "tus dej",
+    "gloss": "river",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tus dej nyob ze.",
+    "english": "There is a river nearby.",
+    "ok": null
+  },
+  {
+    "id": "geo-yawp",
+    "word": "Yawp",
+    "gloss": "Europe",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Nws tus phooj ywg nyob hauv Yawp.",
+    "english": "Her friend lives in Europe.",
+    "ok": null
+  },
+  {
+    "id": "misc-hav-zoov",
+    "word": "hav zoov",
+    "gloss": "forest",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Muaj tsiaj ntau nyob hauv hav zoov.",
+    "english": "There are many animals in the forest.",
+    "ok": null
+  },
+  {
+    "id": "misc-nas",
+    "word": "nas",
+    "gloss": "mouse, rat",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tus nas nyob hauv chav ua mov.",
+    "english": "There is a mouse in the kitchen.",
+    "ok": null
+  },
+  {
+    "id": "misc-toj",
+    "word": "toj",
+    "gloss": "hill",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Peb nce toj txhua tagkis.",
+    "english": "We climb the hill every morning.",
+    "ok": null
+  },
+  {
+    "id": "nat-dej-khov",
+    "word": "dej khov",
+    "gloss": "ice",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Kuv muab dej khov rau hauv khob.",
+    "english": "I put ice into the cup.",
+    "ok": null
+  },
+  {
+    "id": "nat-duab-ci",
+    "word": "duab ci",
+    "gloss": "light; brightness",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Lub hnub muaj duab ci heev.",
+    "english": "The sunlight is very bright.",
+    "ok": null
+  },
+  {
+    "id": "nat-huab-cua",
+    "word": "huab cua",
+    "gloss": "air; weather",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Huab cua hnub no zoo heev.",
+    "english": "The weather is beautiful today.",
+    "ok": null
+  },
+  {
+    "id": "nat-kev-ceev",
+    "word": "kev ceev",
+    "gloss": "speed",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Lub tsheb no muaj kev ceev siab.",
+    "english": "This car has a high speed.",
+    "ok": null
+  },
+  {
+    "id": "nat-kev-kub",
+    "word": "kev kub",
+    "gloss": "heat; temperature",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Kev kub hauv tsev siab heev.",
+    "english": "The heat inside the house is intense.",
+    "ok": null
+  },
+  {
+    "id": "nat-kev-tsaus-ntuj",
+    "word": "kev tsaus ntuj",
+    "gloss": "darkness",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Peb ntshai kev tsaus ntuj heev.",
+    "english": "We are very afraid of darkness.",
+    "ok": null
+  },
+  {
+    "id": "nat-nrov",
+    "word": "nrov",
+    "gloss": "loud",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Lub tsheb no nrov heev.",
+    "english": "This car is very loud.",
+    "ok": null
+  },
+  {
+    "id": "nat-suab",
+    "word": "suab",
+    "gloss": "sound; noise",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Kuv hnov ib lub suab txawv.",
+    "english": "I hear a strange sound.",
+    "ok": null
+  },
+  {
+    "id": "nat-suab-ncha",
+    "word": "suab ncha",
+    "gloss": "echo",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Suab ncha rov los ntawm roob.",
+    "english": "An echo comes back from the mountain.",
+    "ok": null
+  },
+  {
+    "id": "nat-zog-hluav-taws-xob",
+    "word": "zog hluav taws xob",
+    "gloss": "energy; electricity",
+    "set": "nature",
+    "where": "Nature & Animals",
+    "hmong": "Peb siv zog hluav taws xob txhua hnub.",
+    "english": "We use electricity every day.",
+    "ok": null
+  },
+  {
+    "id": "weather-cua-dej-khov",
+    "word": "cua dej khov",
+    "gloss": "ice storm",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Cua dej khov ua rau txoj kev nplua.",
+    "english": "The ice storm made the road slippery.",
+    "ok": null
+  },
+  {
+    "id": "weather-cua-hlob",
+    "word": "cua hlob",
+    "gloss": "storm; strong wind",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Cua hlob ua rau ntoo co heev.",
+    "english": "The strong wind shook the trees.",
+    "ok": null
+  },
+  {
+    "id": "weather-cua-khaub-zeeg",
+    "word": "cua khaub zeeg",
+    "gloss": "tornado",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Cua khaub zeeg ua rau tsev puas.",
+    "english": "The tornado damaged houses.",
+    "ok": null
+  },
+  {
+    "id": "weather-foo-kev-kub",
+    "word": "foo kev kub",
+    "gloss": "heat wave",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Foo kev kub kav tau ob peb hnub.",
+    "english": "The heat wave lasted several days.",
+    "ok": null
+  },
+  {
+    "id": "weather-huab",
+    "word": "huab",
+    "gloss": "cloud",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib lub huab loj saum ntuj.",
+    "english": "There is a large cloud overhead.",
+    "ok": null
+  },
+  {
+    "id": "weather-kub",
+    "word": "kub",
+    "gloss": "hot",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Hnub no huab cua kub heev.",
+    "english": "The weather is very hot today.",
+    "ok": null
+  },
+  {
+    "id": "weather-lawg",
+    "word": "lawg",
+    "gloss": "hail",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Naghmo muaj lawg poob ntau.",
+    "english": "There was a lot of hail last night.",
+    "ok": null
+  },
+  {
+    "id": "weather-los-daus",
+    "word": "los daus",
+    "gloss": "to snow; snow",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Lub caij ntuj no yuav los daus.",
+    "english": "It will snow in winter.",
+    "ok": null
+  },
+  {
+    "id": "weather-los-nag",
+    "word": "los nag",
+    "gloss": "to rain; rain",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Hnub no yuav los nag.",
+    "english": "It is going to rain today.",
+    "ok": null
+  },
+  {
+    "id": "weather-no",
+    "word": "no",
+    "gloss": "cold",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Hmo no huab cua no heev.",
+    "english": "The weather is very cold tonight.",
+    "ok": null
+  },
+  {
+    "id": "weather-nplaum",
+    "word": "nplaum",
+    "gloss": "sticky",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Huab cua kub thiab nplaum heev.",
+    "english": "The hot air feels very sticky.",
+    "ok": null
+  },
+  {
+    "id": "weather-pog-huab",
+    "word": "pog huab",
+    "gloss": "fog",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Tagkis no muaj pog huab heev.",
+    "english": "There is heavy fog this morning.",
+    "ok": null
+  },
+  {
+    "id": "weather-pos-huab",
+    "word": "pos huab",
+    "gloss": "cloudy; foggy",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Tagkis no pos huab heev.",
+    "english": "It is very cloudy this morning.",
+    "ok": null
+  },
+  {
+    "id": "weather-qhuav",
+    "word": "qhuav",
+    "gloss": "dry",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Lub caij ntuj no huab cua qhuav.",
+    "english": "The air is dry in winter.",
+    "ok": null
+  },
+  {
+    "id": "weather-sov",
+    "word": "sov",
+    "gloss": "warm",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Hnub no huab cua sov heev.",
+    "english": "The weather is very warm today.",
+    "ok": null
+  },
+  {
+    "id": "weather-tshav-ntuj",
+    "word": "tshav ntuj",
+    "gloss": "sunny; sunshine",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Hnub no tshav ntuj zoo nkauj heev.",
+    "english": "The sunshine is beautiful today.",
+    "ok": null
+  },
+  {
+    "id": "weather-tuaj-cua",
+    "word": "tuaj cua",
+    "gloss": "windy",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Hnub no tuaj cua heev.",
+    "english": "It is very windy today.",
+    "ok": null
+  },
+  {
+    "id": "weather-txias",
+    "word": "txias",
+    "gloss": "cool",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Tagkis no huab cua txias.",
+    "english": "The weather is cool this morning.",
+    "ok": null
+  },
+  {
+    "id": "weather-vaum",
+    "word": "vaum",
+    "gloss": "humid",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Hnub no huab cua vaum heev.",
+    "english": "The weather is very humid today.",
+    "ok": null
+  },
+  {
+    "id": "weather-xob-laim",
+    "word": "xob laim",
+    "gloss": "lightning",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Xob laim ci saum ntuj tsaus.",
+    "english": "Lightning flashed across the dark sky.",
+    "ok": null
+  },
+  {
+    "id": "weather-xob-laim-xob-nroo",
+    "word": "xob laim xob nroo",
+    "gloss": "thunderstorm",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Xob laim xob nroo pib tsaus ntuj.",
+    "english": "The thunderstorm began at night.",
+    "ok": null
+  },
+  {
+    "id": "weather-xob-nroo",
+    "word": "xob nroo",
+    "gloss": "thunder",
+    "set": "weather",
+    "where": "Nature & Animals",
+    "hmong": "Xob nroo nrov heev hmo no.",
+    "english": "The thunder is very loud tonight.",
+    "ok": null
+  },
+  {
+    "id": "bld-chav-tsev-nyob",
+    "word": "chav tsev nyob",
+    "gloss": "apartment",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Nws xauj ib chav tsev nyob.",
+    "english": "She rents an apartment.",
+    "ok": null
+  },
+  {
+    "id": "bld-chav-ua-yeeb-yam",
+    "word": "chav ua yeeb yam",
+    "gloss": "art gallery",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Peb mus saib duab hauv chav ua yeeb yam.",
+    "english": "We go see paintings at the art gallery.",
+    "ok": null
+  },
+  {
+    "id": "bld-chaw-so",
+    "word": "chaw so",
+    "gloss": "dormitory; resting place",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Cov tub ntxhais kawm nyob hauv chaw so.",
+    "english": "The students stay in the dormitory.",
+    "ok": null
+  }
+]

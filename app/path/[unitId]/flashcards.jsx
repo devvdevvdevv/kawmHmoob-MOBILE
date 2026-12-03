@@ -12,6 +12,7 @@ import { useAuth } from '../../../src/context/AuthContext.jsx'
 import { isAdmin } from '../../../src/lib/admin.js'
 import { getUnit, unitWords } from '../../../src/data/path.js'
 import { canEnterUnit, flashcardCount } from '../../../src/lib/pathProgress.js'
+import { useAdBeforeStart } from '../../../src/lib/ads' // the before-ad (2026-11-23)
 
 // Step 1 — the unit's words as flashcards.
 //
@@ -26,6 +27,8 @@ import { canEnterUnit, flashcardCount } from '../../../src/lib/pathProgress.js'
 // is no separate "flashcards done" flag to keep in sync.
 export default function UnitFlashcards() {
   const { unitId } = useLocalSearchParams()
+  // One ad when this opens, free users only, never within 60s of another ad (src/lib/ads.js).
+  useAdBeforeStart()
   const unit = getUnit(String(unitId))
   const progress = useProgress()
   const { isPro } = useSubscription()
@@ -59,7 +62,14 @@ export default function UnitFlashcards() {
       </View>
 
       {/* key=word.id: a fresh card per word, so a flipped card never carries over. */}
-      {word && <Flashcard key={word.id} word={word} onAdvance={() => !last && setI(i + 1)} />}
+      {/* bigMarks, 2026-11-22 (author: "make the mark learning / known buttons match how
+          they are in the review"). Was: no bigMarks (the small centred pair). */}
+      {/* advanceOnLearning={false} — 2026-11-22 (author: "for paths make it so that when a
+          user presses learning it doesn't move them to the next"). Learning only marks the
+          word now; the learner stays on the card and moves on with the deck's own arrows.
+          Same as Review and the daily session. Known never advanced here (its default).
+          Was: <Flashcard key={word.id} word={word} onAdvance={() => !last && setI(i + 1)} bigMarks /> */}
+      {word && <Flashcard key={word.id} word={word} onAdvance={() => !last && setI(i + 1)} advanceOnLearning={false} bigMarks />}
 
       <View className="flex-row justify-between items-center mt-5 gap-3">
         <Pressable

@@ -20,7 +20,7 @@ the last one.**
 ```
 Play Console
   Subscription            "KawmHmong Pro"          ← ONE thing users subscribe to
-    ├─ Base plan          monthly · $7.99          ← billing period + price
+    ├─ Base plan          monthly · $4.99          ← billing period + price (was $7.99 until 2026-11-01)
     └─ Base plan          yearly  · $XX.XX
          └─ Offer         7 days free              ← optional intro/trial
                     │

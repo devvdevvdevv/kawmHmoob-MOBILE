@@ -1,0 +1,402 @@
+[
+  {
+    "id": "politeness-please",
+    "word": "thov",
+    "gloss": "please",
+    "set": "politeness",
+    "where": "u-greetings (unit 1, FREE)",
+    "hmong": "Thov pab kuv os.",
+    "english": "Please help me.",
+    "ok": null
+  },
+  {
+    "id": "pronouns-we",
+    "word": "peb",
+    "gloss": "we (three or more)",
+    "set": "pronouns",
+    "where": "u-pronouns (unit 2, FREE)",
+    "hmong": "Peb mus noj mov ua ke.",
+    "english": "We go eat together.",
+    "ok": null
+  },
+  {
+    "id": "pronouns-we-two",
+    "word": "wb",
+    "gloss": "we two (you and I)",
+    "set": "pronouns",
+    "where": "u-pronouns (unit 2, FREE)",
+    "hmong": "Wb mus tom khw ua ke.",
+    "english": "The two of us go to the market together.",
+    "ok": null
+  },
+  {
+    "id": "pronouns-you-plural",
+    "word": "nej",
+    "gloss": "you (three or more)",
+    "set": "pronouns",
+    "where": "u-pronouns (unit 2, FREE)",
+    "hmong": "Nej cov khoom nyob qhov twg?",
+    "english": "Where are your things?",
+    "ok": null
+  },
+  {
+    "id": "pronouns-you-two",
+    "word": "neb",
+    "gloss": "you two",
+    "set": "pronouns",
+    "where": "u-pronouns (unit 2, FREE)",
+    "hmong": "Neb tsev nyob qhov twg?",
+    "english": "Where is the house of you two?",
+    "ok": null
+  },
+  {
+    "id": "cn-aub",
+    "word": "aub",
+    "gloss": "dog — tus: ib tus aub",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Kuv tus aub nyiam noj nqaij.",
+    "english": "My dog likes to eat meat.",
+    "ok": null
+  },
+  {
+    "id": "cn-dab-neeg",
+    "word": "dab neeg",
+    "gloss": "story — zaj: ib zaj dab neeg",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Pog hais ib zaj dab neeg rau peb.",
+    "english": "Grandma tells us a story.",
+    "ok": null
+  },
+  {
+    "id": "cn-daim-ntawv",
+    "word": "daim ntawv",
+    "gloss": "sheet of paper — daim: ib daim ntawv",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Kuv muaj ib daim ntawv dawb.",
+    "english": "I have a white sheet of paper.",
+    "ok": null
+  },
+  {
+    "id": "cn-dej",
+    "word": "dej",
+    "gloss": "water — khob (a cup of): ib khob dej",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Kuv haus ib khob dej.",
+    "english": "I drink a cup of water.",
+    "ok": null
+  },
+  {
+    "id": "cn-kev",
+    "word": "kev",
+    "gloss": "road, path — txoj: ib txoj kev",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Txoj kev no ntev heev.",
+    "english": "This road is very long.",
+    "ok": null
+  },
+  {
+    "id": "cn-khau",
+    "word": "khau",
+    "gloss": "shoes — nkawm (a pair): ib nkawm khau",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Kuv muaj ib nkawm khau tshiab.",
+    "english": "I have a new pair of shoes.",
+    "ok": null
+  },
+  {
+    "id": "cn-menyuam",
+    "word": "menyuam",
+    "gloss": "child — tus: ob tus menyuam",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Kuv muaj ob tus menyuam.",
+    "english": "I have two children.",
+    "ok": null
+  },
+  {
+    "id": "cn-neeg",
+    "word": "neeg",
+    "gloss": "person — leej or tus: ib leej neeg",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Muaj peb leej neeg nyob hauv lub tsev.",
+    "english": "There are three people in the house.",
+    "ok": null
+  },
+  {
+    "id": "cn-nplej",
+    "word": "nplej",
+    "gloss": "rice, uncooked — hnab (a bag of): ib hnab nplej",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Niam yuav ib hnab nplej.",
+    "english": "Mom buys a bag of rice.",
+    "ok": null
+  },
+  {
+    "id": "cn-nplooj-ntawv",
+    "word": "nplooj ntawv",
+    "gloss": "page — nplooj: ib nplooj ntawv",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Thov nyeem nplooj ntawv no rau kuv.",
+    "english": "Please read this page to me.",
+    "ok": null
+  },
+  {
+    "id": "cn-nqaij",
+    "word": "nqaij",
+    "gloss": "meat — thooj (a chunk of): ib thooj nqaij",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Muab ib thooj nqaij rau tus aub.",
+    "english": "Give a chunk of meat to the dog.",
+    "ok": null
+  },
+  {
+    "id": "cn-ntoo",
+    "word": "ntoo",
+    "gloss": "tree — tsob: ib tsob ntoo",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Muaj ib tsob ntoo loj ze peb lub tsev.",
+    "english": "There is a big tree near our house.",
+    "ok": null
+  },
+  {
+    "id": "cn-phau-ntawv",
+    "word": "phau ntawv",
+    "gloss": "book — phau: ib phau ntawv",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Kuv nyeem ib phau ntawv txhua hnub.",
+    "english": "I read a book every day.",
+    "ok": null
+  },
+  {
+    "id": "cn-riam",
+    "word": "riam",
+    "gloss": "knife — rab: ib rab riam",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Rab riam no ntse heev.",
+    "english": "This knife is very sharp.",
+    "ok": null
+  },
+  {
+    "id": "cn-rooj",
+    "word": "rooj",
+    "gloss": "table; door — lub: ib lub rooj",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Muab phau ntawv rau saum lub rooj.",
+    "english": "Put the book on the table.",
+    "ok": null
+  },
+  {
+    "id": "cn-tes",
+    "word": "tes",
+    "gloss": "hand — txhais (one of a pair): ib txhais tes",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Kuv txhais tes mob.",
+    "english": "My hand hurts.",
+    "ok": null
+  },
+  {
+    "id": "cn-tsev",
+    "word": "tsev",
+    "gloss": "house, home — lub: ib lub tsev",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Peb lub tsev nyob ze tom khw.",
+    "english": "Our house is near the market.",
+    "ok": null
+  },
+  {
+    "id": "cn-tsheb",
+    "word": "tsheb",
+    "gloss": "car, vehicle — lub: ib lub tsheb",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Kuv txiv muaj ib lub tsheb tshiab.",
+    "english": "My father has a new car.",
+    "ok": null
+  },
+  {
+    "id": "cn-yim-neeg",
+    "word": "yim neeg",
+    "gloss": "household — yim: ib yim neeg",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Ib yim neeg nyob hauv lub tsev no.",
+    "english": "One household lives in this house.",
+    "ok": null
+  },
+  {
+    "id": "cn-zeb",
+    "word": "zeb",
+    "gloss": "stone, rock — pob: ib pob zeb",
+    "set": "common-nouns",
+    "where": "u-common-nouns (unit 4, FREE)",
+    "hmong": "Nws muab ib pob zeb rau kuv.",
+    "english": "He gave me a stone.",
+    "ok": null
+  },
+  {
+    "id": "gen-cim-xeeb",
+    "word": "cim xeeb",
+    "gloss": "mind; memory",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Nws lub cim xeeb zoo heev.",
+    "english": "Her memory is very good.",
+    "ok": null
+  },
+  {
+    "id": "gen-kwv-yees",
+    "word": "kwv yees",
+    "gloss": "to estimate; approximately",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv kwv yees li kaum feeb.",
+    "english": "I estimate about ten minutes.",
+    "ok": null
+  },
+  {
+    "id": "gen-meej-pem",
+    "word": "meej pem",
+    "gloss": "clear; understandable",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Nws piav meej pem heev.",
+    "english": "She explains things very clearly.",
+    "ok": null
+  },
+  {
+    "id": "gen-qauv",
+    "word": "qauv",
+    "gloss": "pattern; role model",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Nws yog ib qho qauv zoo.",
+    "english": "She is a good role model.",
+    "ok": null
+  },
+  {
+    "id": "gen-ras",
+    "word": "ras",
+    "gloss": "to recall; to remember",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv ras tsis tau nws lub npe.",
+    "english": "I cannot recall his name.",
+    "ok": null
+  },
+  {
+    "id": "gen-sablaj",
+    "word": "sablaj",
+    "gloss": "to brainstorm; to discuss; to plan",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Peb sablaj ua ntej pib haujlwm.",
+    "english": "We discuss before starting work.",
+    "ok": null
+  },
+  {
+    "id": "misc-cim",
+    "word": "cim",
+    "gloss": "a mark, a sign, an emblem — and to memorise, to fix in mind: \"cim tseg\".",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv cim nws lub npe tseg.",
+    "english": "I memorized his name.",
+    "ok": null
+  },
+  {
+    "id": "misc-kawm-ntawv",
+    "word": "kawm ntawv",
+    "gloss": "to study; to go to school",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv kawm ntawv txhua hnub.",
+    "english": "I study every day.",
+    "ok": null
+  },
+  {
+    "id": "misc-nco",
+    "word": "nco",
+    "gloss": "to miss, to remember",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv nco kuv tsev neeg heev.",
+    "english": "I miss my family very much.",
+    "ok": null
+  },
+  {
+    "id": "misc-nco-qab",
+    "word": "nco qab",
+    "gloss": "to remember",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv nco qab koj lub npe.",
+    "english": "I remember your name.",
+    "ok": null
+  },
+  {
+    "id": "misc-ntseeg",
+    "word": "ntseeg",
+    "gloss": "believe; trust (verb) · txoj kev ntseeg = faith; religion; belief (compound noun)",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv ntseeg kuv tus phooj ywg.",
+    "english": "I trust my friend.",
+    "ok": null
+  },
+  {
+    "id": "misc-paub",
+    "word": "paub",
+    "gloss": "know; be aware of · know how to; understand · recognise; find out",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv paub yuav ua li cas.",
+    "english": "I know how to do it.",
+    "ok": null
+  },
+  {
+    "id": "misc-paub-li-mas",
+    "word": "paub li mas",
+    "gloss": "\"I should have known\" — an expression of realisation or regret",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Paub li mas, kuv yuav tsum tau nug.",
+    "english": "I should have known to ask.",
+    "ok": null
+  },
+  {
+    "id": "misc-tsav",
+    "word": "tsav",
+    "gloss": "to drive — \"tsav tsheb\"",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv kawm tsav tsheb nrog kuv txiv.",
+    "english": "I am learning to drive with my father.",
+    "ok": null
+  },
+  {
+    "id": "misc-tseeb",
+    "word": "tseeb",
+    "gloss": "true, certain — \"paub tseeb\", to know for certain",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv paub tseeb tias nws yuav tuaj.",
+    "english": "I know for certain that he will come.",
+    "ok": null
+  }
+]

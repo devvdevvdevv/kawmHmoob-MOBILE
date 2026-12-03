@@ -14,7 +14,7 @@ import Breadcrumbs from '../common/Breadcrumbs.jsx'
 import ProgressBar from '../progress/ProgressBar.jsx'
 import VocabRow, { RowIcon, ProBadge, VOCAB_CARD } from './VocabRow.jsx'
 import { canOpenCategory } from '../../lib/vocabAccess.js'
-import QuizChip from './QuizChip.jsx'
+// import QuizChip from './QuizChip.jsx'  ← only the Drills section used it (commented out 2026-11-22)
 import Icon from '../ui/Icon.jsx'
 import { useThemeColor } from '../../lib/themeColor.js'
 import { accentFor, accentForCategory } from '../../lib/vocabAccent.js'
@@ -41,10 +41,20 @@ export default function VocabCategoryGrid() {
 
   const bestByQuiz = useMemo(() => bestScoresByQuiz(quizScores), [quizScores])
 
+  // Themes with an open set first, fully locked ones after, stable (2026-11-23, see the list below).
+  const groupsFreeFirst = useMemo(
+    () => categoryGroups
+      .map((g, i) => ({ g, i, open: g.items.some((c) => canOpenCategory(c.id, isPro)) }))
+      .sort((a, b) => (b.open - a.open) || (a.i - b.i))
+      .map((x) => x.g),
+    [isPro]
+  )
+
   // Non-vocab quizzes (Alphabet, Tones, Grammar, Speak) — no word deck behind
   // them, so they can't live in a theme. Without this section, retiring the quiz
   // menu would strand them.
-  const drills = useMemo(() => quizzes.filter((q) => !q.id.startsWith('vocab-')), [])
+  // Drills section commented out 2026-11-22 (see it below). Restore with it:
+  // const drills = useMemo(() => quizzes.filter((q) => !q.id.startsWith('vocab-')), [])
 
   const quota = useDailyQuota('quiz', quotaLimit('quiz', user.isGuest), {
     enabled: !isPro,
@@ -158,7 +168,11 @@ export default function VocabCategoryGrid() {
           </View>
 
           <View className="gap-3">
-            {categoryGroups.map((group) => (
+            {/* FREE FIRST — 2026-11-23 (author: "if a vocab group is free and not locked, push
+                it to the top of the page in the words vocab groups"). Themes with at least one
+                set this learner can open come first; fully locked themes after; each keeps its
+                old order. Was: categoryGroups.map((group) => … */}
+            {groupsFreeFirst.map((group) => (
               <GroupCard
                 key={group.id}
                 group={group}
@@ -170,6 +184,12 @@ export default function VocabCategoryGrid() {
         </>
       )}
 
+      {/* ⚠️ DRILLS SECTION COMMENTED OUT — 2026-11-22 (author: "please comment out the
+          drills in words … within the vocabulary: Drills. Quizzes with no word deck:
+          alphabet, tones, grammar."). Only this list on the Vocabulary page is hidden;
+          the quizzes themselves (/quiz/<id>) are untouched and still open from
+          anywhere else that links to them.
+          TO RESTORE: uncomment this block (and `drills` above, if it was commented out).
       {!q && drills.length > 0 && (
         <View className="mt-10">
           <Text className="font-serif text-2xl text-stone-900 mb-1">Drills</Text>
@@ -190,7 +210,7 @@ export default function VocabCategoryGrid() {
             ))}
           </View>
         </View>
-      )}
+      )} */}
     </View>
   )
 }
@@ -200,7 +220,7 @@ function SearchResults({ results, groupOf, groupIdOf, query }) {
   const { isPro } = useSubscription() // Pro-set badges, 2026-09-25
   if (results.length === 0) {
     return (
-      <View className="rounded-md bg-cream-100 p-8 items-center">
+      <View className="rounded-md bg-cream-100 p-6 items-center">
         <Text className="font-serif text-xl text-stone-900 mb-1">No categories match</Text>
         <Text className="text-sm font-medium text-stone-700 text-center">
           Nothing for &ldquo;{query.trim()}&rdquo;. Try something broader —
@@ -252,26 +272,32 @@ function GroupCard({ group, bestByQuiz, vocabProgress }) {
   const pct = words > 0 ? Math.round((studied / words) * 100) : 0
 
   return (
+    // ⚠️ ONE SIZE STEP UP — 2026-11-13 (author: "make the Hmong Vocab Hub displays a bit
+    // bigger"). Same layout; every token one step larger. A className token cannot be
+    // commented out, so this is the record of what it was:
+    //   card p-4 · medallion h-16 w-16 · emoji text-3xl · title text-xl · blurb text-sm
+    //   · counts text-xs · percentage text-lg · arrows 18/20
+    // TO RESTORE: put those back on the matching lines below.
     <Link href={`/vocabulary/group/${group.id}`} asChild>
-      <Pressable className={`${VOCAB_CARD} p-4 active:bg-cream-100`}>
+      <Pressable className={`${VOCAB_CARD} p-5 active:bg-cream-100`}>
         <View className="flex-row items-center gap-4">
           <View
-            className={`h-16 w-16 rounded-full ${accent.medallion} border ${accent.ring} items-center justify-center`}
+            className={`h-20 w-20 rounded-full ${accent.medallion} border ${accent.ring} items-center justify-center`}
           >
-            <Text className="text-3xl">{group.emoji}</Text>
+            <Text className="text-4xl">{group.emoji}</Text>
           </View>
 
           <View className="flex-1">
-            <Text className="font-serif text-xl text-stone-900">{group.title}</Text>
+            <Text className="font-serif text-2xl text-stone-900">{group.title}</Text>
             {!!group.blurb && (
               <Text
-                className="text-sm font-medium text-stone-700 mt-0.5 leading-snug"
+                className="text-base font-medium text-stone-700 mt-0.5 leading-snug"
                 numberOfLines={2}
               >
                 {group.blurb}
               </Text>
             )}
-            <Text className="text-xs text-stone-600 mt-1.5">
+            <Text className="text-sm text-stone-600 mt-1.5">
               {items.length} categor{items.length === 1 ? 'y' : 'ies'} · {words} words
               {quizzed > 0 ? ` · ${quizzed} quizzed` : ''}
             </Text>
@@ -282,11 +308,11 @@ function GroupCard({ group, bestByQuiz, vocabProgress }) {
               until you read its caption. */}
           {studied > 0 ? (
             <View className="items-end">
-              <Text className="font-serif text-lg text-stone-900">{pct}%</Text>
-              <Icon name="arrowRight" size={18} tone="accent" />
+              <Text className="font-serif text-xl text-stone-900">{pct}%</Text>
+              <Icon name="arrowRight" size={20} tone="accent" />
             </View>
           ) : (
-            <Icon name="arrowRight" size={20} tone="accent" />
+            <Icon name="arrowRight" size={22} tone="accent" />
           )}
         </View>
 

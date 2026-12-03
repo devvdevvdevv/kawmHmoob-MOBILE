@@ -152,10 +152,23 @@ function CategoryTag({ label, t }) {
 // `advanceOnKnown` — 2026-09-28 (author: "if the word is already known or learning have the user
 // move forward for review"). Review passes it, so BOTH marks move on there; every other caller
 // keeps the 2026-09-25 rule (Known stays on the card).
+// ⚠️ 2026-11-22: Review now passes advanceOnKnown={false} advanceOnLearning={false} (author:
+// "doesn't force users to go ahead once they press learning or known"), so NO caller advances
+// on a mark any more. The flags stay so either screen can turn it back on. See app/review.jsx.
 // `advanceOnLearning` — 2026-10-14 (author: "for daily flashcards, comment out the logic that
 // makes the flashcards go forward when mark learning is hit"). Defaults to the old behaviour so
 // only the caller that asked for it changes: words/session passes false.
-export default function Flashcard({ word, onAdvance, advanceOnKnown = false, advanceOnLearning = true }) {
+// `bigMarks` — 2026-11-13 (author: "for the daily words flashcards, the learn / known
+// buttons are hard"). Two full-width, thumb-height buttons instead of two small
+// centred chips. A PROP, like the advance flags above, because only the daily
+// session asked: review, the path deck, the category deck and the notebook keep
+// the compact pair. TO RESTORE the small pair in the daily session: drop
+// `bigMarks` at its call site in app/words/session.jsx.
+// ⚠️ 2026-11-22 (author: "for the flashcards, make the mark learning / known buttons
+// match how they are in the review"): EVERY caller passes bigMarks now: review, the
+// daily session, the path deck, the category Study Mode and the notebook. Still a
+// prop (default false) so any one screen can go back to the compact pair.
+export default function Flashcard({ word, onAdvance, advanceOnKnown = false, advanceOnLearning = true, bigMarks = false }) {
   const [flipped, setFlipped] = useState(false)
   const anim = useRef(new Animated.Value(0)).current
   const { vocabProgress, setVocabStatus } = useProgress()
@@ -291,22 +304,22 @@ export default function Flashcard({ word, onAdvance, advanceOnKnown = false, adv
         <AudioButton audioSrc={word.audioFile} wordId={word.id} size="lg" />
       </View>
 
-      <View className="flex-row gap-2 mt-4 justify-center">
+      <View className={bigMarks ? 'flex-row gap-3 mt-4' : 'flex-row gap-2 mt-4 justify-center'}>
         <Pressable
           onPress={() => mark('learning')}
-          className={`px-4 py-2 rounded shadow-warm ${status === 'learning' ? 'bg-clay-600' : 'bg-cream-200'}`}
+          className={`${bigMarks ? 'flex-1 py-4 rounded-md items-center' : 'px-4 py-2 rounded'} shadow-warm ${status === 'learning' ? 'bg-clay-600' : 'bg-cream-200'}`}
         >
           {/* Was: '✓ Learning' — the checkmark removed 2026-09-28 (author). */}
-          <Text className={`text-sm ${status === 'learning' ? 'font-bold text-cream-50' : 'font-semibold text-clay-700'}`}>
+          <Text className={`${bigMarks ? 'text-base' : 'text-sm'} ${status === 'learning' ? 'font-bold text-cream-50' : 'font-semibold text-clay-700'}`}>
             {status === 'learning' ? 'Learning' : 'Mark Learning'}
           </Text>
         </Pressable>
         <Pressable
           onPress={() => mark('known')}
-          className={`px-4 py-2 rounded shadow-warm ${status === 'known' ? 'bg-emerald-700' : 'bg-emerald-100'}`}
+          className={`${bigMarks ? 'flex-1 py-4 rounded-md items-center' : 'px-4 py-2 rounded'} shadow-warm ${status === 'known' ? 'bg-emerald-700' : 'bg-emerald-100'}`}
         >
           {/* Was: '✓ Known' — the checkmark removed 2026-09-28 (author). */}
-          <Text className={`text-sm ${status === 'known' ? 'font-bold text-cream-50' : 'font-semibold text-emerald-800'}`}>
+          <Text className={`${bigMarks ? 'text-base' : 'text-sm'} ${status === 'known' ? 'font-bold text-cream-50' : 'font-semibold text-emerald-800'}`}>
             {status === 'known' ? 'Known' : 'Mark Known'}
           </Text>
         </Pressable>

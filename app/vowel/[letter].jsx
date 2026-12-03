@@ -3,9 +3,10 @@ import { Link, useLocalSearchParams } from 'expo-router'
 import TabScreen from '../../src/components/TabScreen.jsx'
 import Breadcrumbs from '../../src/components/common/Breadcrumbs.jsx'
 import Eyebrow from '../../src/components/ui/Eyebrow.jsx'
-import Icon from '../../src/components/ui/Icon.jsx'
+// import Icon from '../../src/components/ui/Icon.jsx'  ← only the rows' arrow used it (gone 2026-11-22)
 import AudioButton from '../../src/components/common/AudioButton.jsx'
-import { vowelByLetter, tonesForVowel, toneSlug, allVowels } from '../../src/lib/syllableTable.js'
+// toneSlug dropped from this import 2026-11-22 with the rows' tone links. Restore with them.
+import { vowelByLetter, tonesForVowel, allVowels } from '../../src/lib/syllableTable.js'
 import { vowelToneAudio } from '../../src/data/vowelToneAudio.js'
 import ToneAudioNote from '../../src/components/reference/ToneAudioNote.jsx'
 import VoiceToggle from '../../src/components/reference/VoiceToggle.jsx'
@@ -123,16 +124,20 @@ export default function VowelPage() {
       */}
 
       <View className="gap-2">
-        {rows.map((r) => (
+        {/* ⚠️ THE ROWS NO LONGER LINK TO THE TONE PAGES — 2026-11-22 (author: "for
+            example vowel/a, whenever I press the vowel buttons it links to the B tone …
+            make it so that it no longer links to the tones, and only plays the dedicated
+            sound"). Each row was a <Link> to /tone/<marker> wrapping the AudioButton,
+            and the two fought: pressing the speaker could navigate away instead of (or
+            as well as) playing. Now a row is a plain View, and its speaker button only
+            plays that row's syllable. The tone pages are still reachable from Reference.
+            TO RESTORE: wrap the View in <Link href={`/tone/${toneSlug(r.tone)}`} asChild>,
+            make it a Pressable with active:bg-cream-100, and put back the arrow icon.
+            Was:
           <Link key={r.name} href={`/tone/${toneSlug(r.tone)}`} asChild>
-            {/* ⚠️ Pressable, NOT View — the same dead-link bug as "The other vowels"
-                below, fixed 2026-10-15. These eight rows had never been tappable.
-                ⚠️ IT HOLDS AN AudioButton, which is itself a Pressable. React Native
-                gives the deepest touch target priority, so the speaker plays and the
-                rest of the row navigates. If they ever fight on a device, the fix is the
-                one ToneRows.jsx already documents ("THE ROW IS NOT THE LINK"): move the
-                link to its own strip under the row rather than nesting. */}
-            <Pressable className="rounded-md bg-cream-50 p-4 flex-row items-center gap-4 active:bg-cream-100">
+            <Pressable className="rounded-md bg-cream-50 p-4 flex-row items-center gap-4 active:bg-cream-100"> */}
+        {rows.map((r) => (
+            <View key={r.name} className="rounded-md bg-cream-50 p-4 flex-row items-center gap-4">
               {/* The syllable leads — it is what the learner came to see. */}
               <Text className="font-serif text-2xl text-stone-900 w-16">{r.syllable}</Text>
 
@@ -161,9 +166,9 @@ export default function VowelPage() {
                   wordId={`vt-${r.syllable}`}
                 />
               ) : null}
-              <Icon name="arrowRight" size={16} tone="muted" />
-            </Pressable>
-          </Link>
+              {/* Was: <Icon name="arrowRight" size={16} tone="muted" /> (it signalled the
+                  link to the tone page, gone 2026-11-22). */}
+            </View>
         ))}
       </View>
 

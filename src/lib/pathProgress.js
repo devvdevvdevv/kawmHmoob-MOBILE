@@ -170,6 +170,36 @@ export function stepsDone(unit, progress) {
   }
 }
 
+/**
+ * ⚠️ STEPS UNLOCK IN ORDER — 2026-11-22 (author: "make it so that each are locked
+ * until the subsequent ones are completed … you cannot complete the quiz until you
+ * review all the flashcards, cannot build sentence until you complete the quiz").
+ *
+ * Returns the step that is BLOCKING `key` (the first earlier step that this unit
+ * can run and the learner hasn't done), or null when `key` is open.
+ *
+ *   • Order is STEPS order: Flashcards → Quiz → Sentences → Reading.
+ *   • A step the unit can't run ("not ready yet", avail false) never blocks: the
+ *     same rule isUnitComplete uses, or a unit with no reading lines could never
+ *     open anything after it.
+ *   • A DONE step is always open, even if something before it was later undone,
+ *     so a learner can always revisit what they finished.
+ *   • Callers let ADMINS past (see the unit screen and each step's route).
+ *
+ * This only locks the ORDER. What "done" means is unchanged (stepsDone), so
+ * nobody's completed units change state.
+ */
+export function stepLockedBy(unit, progress, key) {
+  const avail = stepAvailability(unit)
+  const done = stepsDone(unit, progress)
+  if (done[key]) return null
+  for (const s of STEPS) {
+    if (s.key === key) return null
+    if (avail[s.key] && !done[s.key]) return s
+  }
+  return null
+}
+
 /** Studied words / total, for the flashcard step's progress line. */
 export function flashcardCount(unit, progress) {
   const words = unitWords(unit)

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "gen-dab-ntub",
+    "word": "dab ntub",
+    "gloss": "sleep; alternative term",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Tus menyuam dab ntub ntxov txhua hmo.",
+    "english": "The child sleeps early every night.",
+    "ok": null
+  },
+  {
+    "id": "gen-fab-seeb",
+    "word": "fab seeb",
+    "gloss": "reincarnation",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Lawv ntseeg txog fab seeb.",
+    "english": "They believe in reincarnation.",
+    "ok": null
+  },
+  {
+    "id": "gen-haub",
+    "word": "haub",
+    "gloss": "to entice; to lure; to persuade",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Kuv haub nws kom kawm.",
+    "english": "I encouraged him/her to study.",
+    "ok": null
+  },
+  {
+    "id": "gen-laj-muam",
+    "word": "laj muag",
+    "gloss": "to side-glance; cross-eyed",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Nws laj muag thaum saib ib sab.",
+    "english": "He looks sideways with crossed eyes.",
+    "ok": null
+  },
+  {
+    "id": "gen-lees",
+    "word": "lees",
+    "gloss": "to confess; to admit",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Nws lees tias nws ua txhaum.",
+    "english": "He admits that he did wrong.",
+    "ok": null
+  },
+  {
+    "id": "gen-looj-hlias",
+    "word": "looj hlias",
+    "gloss": "to doze off",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kuv looj hlias thaum zaum tos.",
+    "english": "I dozed off while waiting.",
+    "ok": null
+  },
+  {
+    "id": "gen-mab",
+    "word": "mab",
+    "gloss": "non-Hmong person; non-Hmong people",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Muaj ib tus mab nyob ze peb.",
+    "english": "A non-Hmong person lives near us.",
+    "ok": null
+  },
+  {
+    "id": "gen-nuv",
+    "word": "nuv",
+    "gloss": "to bow; to fish",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Kuv txiv nyiam nuv ntses.",
+    "english": "My father likes fishing.",
+    "ok": null
+  },
+  {
+    "id": "gen-pejxeem",
+    "word": "pejxeem",
+    "gloss": "citizens; the public; people",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Pejxeem tuaj sib tham ntawm no.",
+    "english": "The public came to discuss things here.",
+    "ok": null
+  },
+  {
+    "id": "gen-qaim-hli",
+    "word": "qaim hli",
+    "gloss": "moonlit",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Hmo no qaim hli zoo nkauj heev.",
+    "english": "Tonight is beautifully moonlit.",
+    "ok": null
+  },
+  {
+    "id": "gen-qaug-quav",
+    "word": "qaug quav",
+    "gloss": "to be addicted to something",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Nws qaug quav rau kev twv txiaj.",
+    "english": "He is addicted to gambling.",
+    "ok": null
+  },
+  {
+    "id": "gen-rais",
+    "word": "rais",
+    "gloss": "to become",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Nws xav rais ua kws kho mob.",
+    "english": "She wants to become a doctor.",
+    "ok": null
+  },
+  {
+    "id": "gen-rauv",
+    "word": "rauv",
+    "gloss": "to burn firewood",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Kuv txiv rauv taws ua mov.",
+    "english": "My father burns firewood for cooking.",
+    "ok": null
+  },
+  {
+    "id": "gen-samthiaj",
+    "word": "samthiaj",
+    "gloss": "stage",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Cov neeg hu nkauj nyob saum samthiaj.",
+    "english": "The singers are on the stage.",
+    "ok": null
+  },
+  {
+    "id": "gen-sia",
+    "word": "sia",
+    "gloss": "life",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Txhua tus muaj sia thiab muaj kev cia siab.",
+    "english": "Everyone is alive and has hope.",
+    "ok": null
+  },
+  {
+    "id": "gen-tabkaum",
+    "word": "tabkaum",
+    "gloss": "to interrupt; to annoy",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Tsis txhob tabkaum kuv thaum kuv kawm.",
+    "english": "Do not bother me while I study.",
+    "ok": null
+  },
+  {
+    "id": "gen-taug-xaiv",
+    "word": "taug xaiv",
+    "gloss": "to gossip; gossip",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Lawv nyiam taug xaiv txog lwm tus.",
+    "english": "They like gossiping about other people.",
+    "ok": null
+  },
+  {
+    "id": "gen-tuag",
+    "word": "tuag",
+    "gloss": "dead; to die",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Tus noog me tuag lawm.",
+    "english": "The little bird has died.",
+    "ok": null
+  },
+  {
+    "id": "gen-vajhuam",
+    "word": "vajhuam",
+    "gloss": "human rights",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Peb yuav tsum hwm vajhuam.",
+    "english": "We should respect human rights.",
+    "ok": null
+  },
+  {
+    "id": "gen-xawb",
+    "word": "xawb",
+    "gloss": "to search for; to look through",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Kuv xawb lub hnab nrhiav tus yuam sij.",
+    "english": "I search through the bag for the key.",
+    "ok": null
+  },
+  {
+    "id": "gen-xeebceem",
+    "word": "xeebceem",
+    "gloss": "personality",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Nws muaj xeebceem zoo heev.",
+    "english": "She has a very good personality.",
+    "ok": null
+  },
+  {
+    "id": "gen-yajceeb",
+    "word": "yajceeb",
+    "gloss": "life on earth",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Peb yuav saib xyuas yajceeb kom zoo.",
+    "english": "We should care for life on earth.",
+    "ok": null
+  },
+  {
+    "id": "gen-yajsab",
+    "word": "yajsab",
+    "gloss": "mountain or highland location",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Peb mus nyob saum yajsab.",
+    "english": "We are going to the highlands.",
+    "ok": null
+  },
+  {
+    "id": "gen-zab",
+    "word": "zab",
+    "gloss": "to lie; liar",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Tsis txhob zab rau kuv.",
+    "english": "Do not lie to me.",
+    "ok": null
+  },
+  {
+    "id": "gen-zes",
+    "word": "zes",
+    "gloss": "to bother; to ignite a fire",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Nws zes kuv thaum kuv ua haujlwm.",
+    "english": "He bothers me while I work.",
+    "ok": null
+  },
+  {
+    "id": "misc-cai",
+    "word": "cai",
+    "gloss": "right; entitlement; permission (noun) · law; rule; regulation (noun) · correct; proper; le",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Kuv muaj cai xaiv qhov no.",
+    "english": "I have the right to choose this.",
+    "ok": null
+  },
+  {
+    "id": "misc-cev",
+    "word": "cev",
+    "gloss": "body (noun) · physical self; bodily form (noun) · hand over; pass something, as in cev tes",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kuv cev tseem mob tom qab poob.",
+    "english": "My body still hurts after the fall.",
+    "ok": null
+  },
+  {
+    "id": "misc-chaw",
+    "word": "chaw",
+    "gloss": "place; location; space · place for; site for — in compounds · opportunity; occasion",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Qhov chaw no zoo nkauj heev.",
+    "english": "This place is very beautiful.",
+    "ok": null
+  },
+  {
+    "id": "misc-cog",
+    "word": "cog",
+    "gloss": "to plant — and to make a promise: \"cog lus\".",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Peb cog pob kws hauv vaj.",
+    "english": "We plant corn in the garden.",
+    "ok": null
+  },
+  {
+    "id": "misc-dab",
+    "word": "dab",
+    "gloss": "spirit; ghost; supernatural being (noun) · dab tsi = what; anything (compound interrogativ",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Lawv hais tias muaj dab nyob hauv tsev.",
+    "english": "They say there is a ghost in the house.",
+    "ok": null
+  },
+  {
+    "id": "misc-dej",
+    "word": "dej",
+    "gloss": "water; a river",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Peb nyob ze tus dej loj.",
+    "english": "We live near the big river.",
+    "ok": null
+  },
+  {
+    "id": "misc-foob",
+    "word": "foob",
+    "gloss": "accuse; charge · sue; bring a legal case against · be charged; be sued — in \"raug foob\"",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Lawv foob nws hauv tsev hais plaub.",
+    "english": "They sued him in court.",
+    "ok": null
+  },
+  {
+    "id": "misc-haujlwm",
+    "word": "haujlwm",
+    "gloss": "work; job; employment (noun) · task; duty; responsibility (noun) · activity; operation; un",
+    "set": "reading-work",
+    "where": "Reading Support",
+    "hmong": "Kuv muaj haujlwm ntau hnub no.",
+    "english": "I have a lot of work today.",
+    "ok": null
+  },
+  {
+    "id": "misc-hem",
+    "word": "hem",
+    "gloss": "threaten (transitive verb) · menace; threaten to happen (verb)",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Tus aub hem kuv thaum tsaus ntuj.",
+    "english": "The dog threatened me at night.",
+    "ok": null
+  },
+  {
+    "id": "misc-hlab-ntsha",
+    "word": "hlab ntsha",
+    "gloss": "blood vessel; pulse",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Tus kws kho mob kuaj kuv hlab ntsha.",
+    "english": "The doctor checked my pulse.",
+    "ok": null
+  },
+  {
+    "id": "misc-hlis",
+    "word": "hlis",
+    "gloss": "month (noun) · month-name element (proper-name element) · Peb Hlis = March (proper noun) ·",
+    "set": "reading-time",
+    "where": "Reading Support",
+    "hmong": "Ib hlis muaj ntau hnub.",
+    "english": "A month has many days.",
+    "ok": null
+  },
+  {
+    "id": "misc-hluas",
+    "word": "hluas",
+    "gloss": "young · youth; young people, collectively · a young man, in \"tub hluas\"",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Tus tub hluas nyiam ncaws pob.",
+    "english": "The young man likes playing soccer.",
+    "ok": null
+  },
+  {
+    "id": "misc-hmo",
+    "word": "hmo",
+    "gloss": "night",
+    "set": "reading-time",
+    "where": "Reading Support",
+    "hmong": "Kuv nyeem ntawv txhua hmo.",
+    "english": "I read every night.",
+    "ok": null
+  },
+  {
+    "id": "misc-hnyav",
+    "word": "hnyav",
+    "gloss": "heavy · severe; serious — of injury, illness or punishment · hard; forcefully — adverbial",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Lub txim no hnyav heev.",
+    "english": "This punishment is very severe.",
+    "ok": null
+  },
+  {
+    "id": "misc-ho",
+    "word": "ho",
+    "gloss": "emphatic in a question — \"ua cas koj ho…\", why on earth did you…",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Ua cas koj ho tsis tuaj?",
+    "english": "Why didn't you come?",
+    "ok": null
+  }
+]

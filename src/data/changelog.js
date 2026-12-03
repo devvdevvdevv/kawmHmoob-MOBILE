@@ -22,11 +22,72 @@
 
 export const CHANGELOG = [
   {
+    id: 'nov-2026',
+    period: 'November 2026',
+    note: 'In development — these are in the app you are using, not yet in a store release.',
+    items: [
+      {
+        kind: 'better',
+        title: 'Can\'t speak right now? Keep going',
+        body:
+          'Speaking lessons used to stop at every phrase until you recorded yourself. Now there is a Can\'t speak now button: you still hear every phrase and see every answer, and the lesson still counts.',
+      },
+      {
+        kind: 'new',
+        title: 'A daily reminder',
+        body:
+          'Turn on one notification a day in Settings, at the hour you choose. The app asks for permission only when you switch it on, and you can turn it off any time.',
+      },
+      {
+        kind: 'new',
+        title: 'See the points you earn',
+        body:
+          'A small note now shows the XP you just earned: finishing a path step, a whole unit, a quiz, or a word you know. Paths always paid points; now you can see them arrive.',
+      },
+      {
+        kind: 'better',
+        title: 'Your progress, right on Home',
+        body:
+          'The welcome at the top of Home shows your streak, level, words known and units finished. Tap any of them to go straight to it.',
+      },
+      {
+        kind: 'better',
+        title: 'Settings, reorganised',
+        body:
+          'Your account is one row at the top, then general settings, notifications, and a place to send feedback, leave a review or share the app. Two switches that did nothing were removed.',
+      },
+      {
+        kind: 'better',
+        title: 'Calmer finish screens',
+        body:
+          'Finishing a drill no longer sets off confetti and party emoji every time. Confetti is saved for finishing a lesson or a story, and the screens in between say what happened in plain words.',
+      },
+      {
+        kind: 'fixed',
+        title: 'The arrows in Review always work',
+        body:
+          'In Review, the forward arrow was greyed out on any card you had not passed yet, so a word you already knew could only be skipped. It now moves on from any card, and marking a word is optional.',
+      },
+      {
+        kind: 'better',
+        title: 'Pro is now $4.99 a month',
+        body: 'Down from $7.99. The season pass moved with it, to $4.99.',
+      },
+    ],
+  },
+
+  {
     id: 'oct-2026',
     period: 'October 2026',
     // No version: this is what has landed since 1.0 went out, still in development.
     note: 'In development — these are in the app you are using, not yet in a store release.',
     items: [
+      {
+        kind: 'fixed',
+        title: 'Playing your own recording back in a lesson',
+        body:
+          'In a speak lesson, recording several phrases and playing them back could stop making any sound partway through — while the native clip on the same screen still worked, which is what made it so confusing. The app now keeps one player for your takes and for the A/B compare, instead of building a new one every time you press Play mine.',
+      },
       {
         kind: 'new',
         title: 'A tone-shift key, and a unit that teaches it',
@@ -91,7 +152,7 @@ export const CHANGELOG = [
         kind: 'better',
         title: 'The sentence builder leads with mixed review',
         body:
-          'Mixed review moved to the top, and the drills built from sentences a speaker has not checked yet are kept in their own group rather than mixed in with the rest.',
+          'Mixed review moved to the top, and the drills it offers are drawn only from the sets you have unlocked rather than from the whole app.',
       },
       {
         kind: 'fixed',

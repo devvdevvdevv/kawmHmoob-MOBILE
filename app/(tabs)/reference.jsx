@@ -54,6 +54,7 @@ import Tabs from '../../src/components/Tabs.jsx'
 // Data — the grouped/tone/grammar exports from reference.js
 import { consonantGroups, vowelGroups, vowels, tones, grammar } from '../../src/data/reference.js'
 import LetterGrid from '../../src/components/reference/LetterGrid.jsx'
+import { consonantNote } from '../../src/data/consonantPractice.js' // the author's consonant descriptions, tile-sized (2026-11-22)
 import VoiceToggle from '../../src/components/reference/VoiceToggle.jsx'
 import { useVoicePrefs } from '../../src/lib/voicePrefs.js'
 // ToneRows (the unlinked rows) is still used by app/alphabet/[tab].jsx — this
@@ -164,6 +165,7 @@ export default function Reference() {
         <>
           <VoiceToggle voice={voice} onChange={setVoice} />
           <GroupedLetters groups={consonantGroups} kind="consonant" />
+          <FoundationsLink />
         </>
       )}
       {/* Toggle added 2026-10-25 — Emily's no-tone syllables are her bare vowels.
@@ -172,6 +174,7 @@ export default function Reference() {
         <>
           <VoiceToggle voice={voice} onChange={setVoice} />
           <GroupedLetters groups={vowelGroups} kind="vowel" />
+          <FoundationsLink />
         </>
       )}
       {tab === 'tones' && (
@@ -184,7 +187,11 @@ export default function Reference() {
           <VoiceToggle voice={voice} onChange={setVoice} />
           {/* Linked rows — each tone offers "see it on every vowel" (2026-10-14). */}
           <ToneRowsLinked items={tones} />
-          <PracticeLink href="/speak/group/speak-tones" label="the eight tones" />
+          {/* Points at the NEW tone drills (one tone on every vowel, 2026-11-22), starting
+              with High. The old Cim-name drill was retired from Speak.
+              Was: <PracticeLink href="/speak/group/speak-tones" label="the eight tones" /> */}
+          <PracticeLink href="/speak/family/family-tone-b" label="each tone on every vowel" />
+          <FoundationsLink />
         </View>
       )}
       {/* Toggle added 2026-10-25 — Emily recorded the single vowels in all eight tones. */}
@@ -221,7 +228,9 @@ function GroupedLetters({ groups, kind }) {
             </Text>
             <Text className="text-sm font-medium text-stone-600">{g.blurb}</Text>
           </View>
-          <LetterGrid items={g.items} />
+          {/* Consonants carry the author's tile-sized description (2026-11-22, consonantNote).
+              Was: <LetterGrid items={g.items} /> */}
+          <LetterGrid items={kind === 'consonant' ? g.items.map((it) => ({ ...it, note: consonantNote(it.letter) })) : g.items} />
           {/* ⚠️ VOWELS ONLY — 2026-10-14 (author: "each vowel would get their own
               page, containing everything for that vowel"). Consonants have no
               per-letter page, so they get no row of links. The links sit UNDER
@@ -296,6 +305,25 @@ function PracticeLink({ href, label }) {
         </Pressable>
       </Link>
     </View>
+  )
+}
+
+/**
+ * → FOUNDATIONS, as a footnote — 2026-11-25 (author: "connect the reference to the Foundations
+ * and vice versa, in a way where they do not interject, only as reference … 'Practise
+ * pronunciation and understand the differences'"). A quiet text link at the END of the
+ * Consonants, Vowels and Tones tabs, under everything else, never a card. Opens the Foundations
+ * topic (its id stayed 'pronouns').
+ */
+function FoundationsLink() {
+  return (
+    <Link href="/practice/topic/pronouns" asChild>
+      <Pressable className="self-center mt-6 mb-2 py-1" hitSlop={6} accessibilityRole="link">
+        <Text className="text-xs font-semibold text-clay-700 underline text-center">
+          Practise pronunciation and understand the differences →
+        </Text>
+      </Pressable>
+    </Link>
   )
 }
 

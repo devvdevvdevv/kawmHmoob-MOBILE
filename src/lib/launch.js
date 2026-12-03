@@ -44,3 +44,43 @@ export const SPEAK_ENABLED = true
 // TO REVERSE: set this to false. Everyone becomes Pro again and every wall
 // disappears — no data migration, no refunds needed on the app side.
 export const MONETIZATION_ENABLED = true
+
+// true (2026-11-19) → ADS are WIRED IN. Author: "please wire in the ads … go
+// ahead and do it now". What that means today, honestly:
+//   • DEV BUILDS show Google TEST ads (rewarded on the sentence-builder wall,
+//     interstitials after every 3rd finished lesson, incl. Vocab Practice).
+//   • STORE BUILDS show NOTHING yet and don't even load the SDK, because the
+//     real unit ids aren't in eas.json (guard at the top of ads()). Ads go live
+//     the build after the author finishes notes/2026-11-18-ads-guide.md Part 2
+//     (AdMob account → real App ID in app.json → unit ids in eas.json).
+//   • The Play Console "contains ads" / advertising-ID declarations are needed
+//     before the next upload regardless (they were already, see below).
+// Was: false (2026-11-13) → ADS are BUILT and OFF.
+//
+// (original note) src/lib/ads.js is the whole
+// feature; with this false it never loads the native module or requests an ad.
+//
+// WHAT TRUE DOES: a free (non-Pro) user gets an opt-in rewarded ad on the
+// sentence-builder daily wall ("+3 rounds"), and an interstitial after every
+// third finished lesson / story — never within 3 minutes of the last, never
+// mid-exercise, never on the Pro purchase screen, NEVER for Pro.
+//
+// ⚠️ THE NATIVE SDK SHIPS IN THE NEXT BUILD EVEN WITH THIS FALSE. The package
+// is installed and its config plugin is in app.json, so the next EAS build
+// carries the Google Mobile Ads SDK, which merges
+// com.google.android.gms.permission.AD_ID into the manifest. Before that build
+// goes to Play: declare "contains ads" and the advertising ID in the Data safety
+// form, or the release is rejected. The flag only stops the ads.
+//
+// ⚠️ BEFORE FLIPPING TO TRUE, ALL OF:
+//   1. Replace the TEST App IDs in app.json (ca-app-pub-3940256099942544~…, Google's
+//      public sample IDs) with your real AdMob App ID, then make a new EAS build.
+//   2. Set EXPO_PUBLIC_ADMOB_REWARDED_ANDROID and
+//      EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID on the production profile in
+//      eas.json. Without them a store build shows NO ads (by design, not test ads).
+//   3. Decide the Play Console target audience. Child-directed = Families policy.
+//   4. EEA/UK users: a consent flow (AdsConsent) before personalised ads. Until
+//      then every request is non-personalised.
+//
+// TO REVERSE: set false. Nothing else depends on it.
+export const ADS_ENABLED = true // was false, 2026-11-13 → 2026-11-19

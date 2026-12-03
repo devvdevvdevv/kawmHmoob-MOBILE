@@ -1,0 +1,402 @@
+[
+  {
+    "id": "misc-hoob",
+    "word": "hoob",
+    "gloss": "room",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Muaj ob lub hoob hauv tsev.",
+    "english": "There are two rooms in the house.",
+    "ok": null
+  },
+  {
+    "id": "misc-hu",
+    "word": "hu",
+    "gloss": "to call, to summon — and to sing: \"hu nkauj\". Also \"hu ua\", called or named.",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Kuv hu kuv tus phooj ywg tuaj.",
+    "english": "I called my friend to come.",
+    "ok": null
+  },
+  {
+    "id": "misc-kaj",
+    "word": "kaj",
+    "gloss": "bright, light; in \"kaj siab\", content",
+    "set": "reading-qualities",
+    "where": "Reading Support",
+    "hmong": "Lub hnub kaj heev hnub no.",
+    "english": "The sun is very bright today.",
+    "ok": null
+  },
+  {
+    "id": "misc-kam",
+    "word": "kam",
+    "gloss": "to be willing; to agree to",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Kuv kam pab koj hnub no.",
+    "english": "I am willing to help you today.",
+    "ok": null
+  },
+  {
+    "id": "misc-kawg",
+    "word": "kawg",
+    "gloss": "end; last (noun / adjective) · finish; end (verb) · ultimate; topmost (adjective) · very; ",
+    "set": "reading-time",
+    "where": "Reading Support",
+    "hmong": "Peb mus txog qhov kawg lawm.",
+    "english": "We have reached the end.",
+    "ok": null
+  },
+  {
+    "id": "misc-kho",
+    "word": "kho",
+    "gloss": "repair; fix · treat; heal · improve; revise; amend",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kws kho mob kho kuv txhais tes.",
+    "english": "The doctor treated my hand.",
+    "ok": null
+  },
+  {
+    "id": "misc-khw",
+    "word": "khw",
+    "gloss": "a market, a store — \"lub khw muas zaub mov\", the grocery store",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Kuv mus lub khw yuav zaub mov.",
+    "english": "I go to the store to buy food.",
+    "ok": null
+  },
+  {
+    "id": "misc-kuj",
+    "word": "kuj",
+    "gloss": "also; too · still; nevertheless",
+    "set": "reading-time",
+    "where": "Reading Support",
+    "hmong": "Kuv kuj xav mus nrog nej.",
+    "english": "I also want to go with you.",
+    "ok": null
+  },
+  {
+    "id": "misc-kws",
+    "word": "kws",
+    "gloss": "expert; skilled person; specialist · professional practitioner — in compounds",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Tus kws kho mob pab nws.",
+    "english": "The doctor helped him.",
+    "ok": null
+  },
+  {
+    "id": "misc-lees",
+    "word": "lees",
+    "gloss": "admit; acknowledge; concede (transitive verb) · accept; receive (transitive verb) · take r",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Nws lees tias nws ua yuam kev.",
+    "english": "She admits that she made a mistake.",
+    "ok": null
+  },
+  {
+    "id": "misc-li",
+    "word": "li",
+    "gloss": "like; as — comparison or manner · according to; in the manner of — \"ua li kuv hais\", do as",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Ua li kuv hais mas.",
+    "english": "Do as I say.",
+    "ok": null
+  },
+  {
+    "id": "misc-lub-siab",
+    "word": "lub siab",
+    "gloss": "inner intention, desire, resolve — literally the heart or liver",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kuv lub siab xav kawm ntxiv.",
+    "english": "I am determined to keep learning.",
+    "ok": null
+  },
+  {
+    "id": "misc-lub-suab",
+    "word": "lub suab",
+    "gloss": "a voice; a sound",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Kuv hnov nws lub suab sab nraud.",
+    "english": "I hear her voice outside.",
+    "ok": null
+  },
+  {
+    "id": "misc-lub-tsev-qub",
+    "word": "lub tsev qub",
+    "gloss": "the old house",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Lub tsev qub nyob tom ntug zos.",
+    "english": "The old house is at the village edge.",
+    "ok": null
+  },
+  {
+    "id": "misc-lub-zos",
+    "word": "lub zos",
+    "gloss": "village",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Lub zos no nyob ze roob.",
+    "english": "This village is near the mountain.",
+    "ok": null
+  },
+  {
+    "id": "misc-lus",
+    "word": "lus",
+    "gloss": "word · speech; words; statement · language",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Kuv kawm lus Hmoob txhua hnub.",
+    "english": "I study the Hmong language every day.",
+    "ok": null
+  },
+  {
+    "id": "misc-menyuam",
+    "word": "menyuam",
+    "gloss": "child; baby; offspring (noun) · children; young people (collective noun) · menyuam yaus = ",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Cov menyuam ua si tom tsev.",
+    "english": "The children are playing at home.",
+    "ok": null
+  },
+  {
+    "id": "misc-mob",
+    "word": "mob",
+    "gloss": "sick; ill · pain; illness; injury · hurt; be painful",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kuv mob taub hau hnub no.",
+    "english": "I have a headache today.",
+    "ok": null
+  },
+  {
+    "id": "misc-muab",
+    "word": "muab",
+    "gloss": "give; hand over · put; place · use; take — introducing the tool or object of an action",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kuv muab phau ntawv rau nws.",
+    "english": "I give the book to her.",
+    "ok": null
+  },
+  {
+    "id": "misc-ncaj-ncees",
+    "word": "ncaj ncees",
+    "gloss": "justice; righteous, fair",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Peb txhua tus xav tau kev ncaj ncees.",
+    "english": "We all want justice.",
+    "ok": null
+  },
+  {
+    "id": "misc-neeg",
+    "word": "neeg",
+    "gloss": "person; human being · people — collectively",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Muaj neeg coob nyob hauv lub khw.",
+    "english": "There are many people in the store.",
+    "ok": null
+  },
+  {
+    "id": "misc-neej",
+    "word": "neej",
+    "gloss": "life · livelihood; way of living · entire lifetime — in \"tas sim neej\"",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Peb yuav saib xyuas peb lub neej.",
+    "english": "We should take care of our lives.",
+    "ok": null
+  },
+  {
+    "id": "misc-npe",
+    "word": "npe",
+    "gloss": "a name",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Koj lub npe hu li cas?",
+    "english": "What is your name?",
+    "ok": null
+  },
+  {
+    "id": "misc-nraub-qaum",
+    "word": "nraub qaum",
+    "gloss": "back (of the body)",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kuv nraub qaum mob heev.",
+    "english": "My back hurts badly.",
+    "ok": null
+  },
+  {
+    "id": "misc-nroog",
+    "word": "nroog",
+    "gloss": "a city — \"Lub Nroog Green Bay\"",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Lub nroog no muaj neeg coob.",
+    "english": "This city has many people.",
+    "ok": null
+  },
+  {
+    "id": "misc-ntes",
+    "word": "ntes",
+    "gloss": "to catch, to arrest",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Tub ceev xwm ntes tus neeg ntawd.",
+    "english": "The police arrested that person.",
+    "ok": null
+  },
+  {
+    "id": "misc-ntiaj-teb",
+    "word": "ntiaj teb",
+    "gloss": "the world, the earth",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Peb txhua tus nyob hauv ntiaj teb.",
+    "english": "We all live on Earth.",
+    "ok": null
+  },
+  {
+    "id": "misc-ntsuj-plig",
+    "word": "ntsuj plig",
+    "gloss": "spirit, soul",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Lawv ntseeg tias ntsuj plig tseem nyob.",
+    "english": "They believe the soul remains.",
+    "ok": null
+  },
+  {
+    "id": "misc-ntug",
+    "word": "ntug",
+    "gloss": "the edge, the rim",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Nws zaum ntawm ntug txaj.",
+    "english": "She sits on the edge of the bed.",
+    "ok": null
+  },
+  {
+    "id": "misc-ntug-zos",
+    "word": "ntug zos",
+    "gloss": "the edge of the village",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Peb nyob ntawm ntug zos.",
+    "english": "We are at the edge of the village.",
+    "ok": null
+  },
+  {
+    "id": "misc-ntuj",
+    "word": "ntuj",
+    "gloss": "sky (noun) · heaven; upper spiritual realm (noun) · hmo ntuj = night (compound noun) · tsa",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Huab dawb nyob saum ntuj.",
+    "english": "White clouds are in the sky.",
+    "ok": null
+  },
+  {
+    "id": "misc-phooj-ywg",
+    "word": "phooj ywg",
+    "gloss": "friend, friends",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Kuv tus phooj ywg tuaj xyuas kuv.",
+    "english": "My friend came to visit me.",
+    "ok": null
+  },
+  {
+    "id": "misc-poj-niam",
+    "word": "poj niam",
+    "gloss": "a woman",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Ib tus poj niam tab tom taug kev.",
+    "english": "A woman is walking.",
+    "ok": null
+  },
+  {
+    "id": "misc-poj-niam-zoo-nkauj",
+    "word": "poj niam zoo nkauj",
+    "gloss": "beautiful woman",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Kuv pom ib tus poj niam zoo nkauj.",
+    "english": "I saw a beautiful woman.",
+    "ok": null
+  },
+  {
+    "id": "misc-pov",
+    "word": "pov",
+    "gloss": "throw; toss (transitive verb) · pov thawj = proof; evidence (compound noun) · neeg ua pov ",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Tus menyuam pov pob rau nws txiv.",
+    "english": "The child throws a ball to his father.",
+    "ok": null
+  },
+  {
+    "id": "misc-pw",
+    "word": "pw",
+    "gloss": "to sleep, to lie down",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kuv pw ntxov txhua hmo.",
+    "english": "I go to bed early every night.",
+    "ok": null
+  },
+  {
+    "id": "misc-qab",
+    "word": "qab",
+    "gloss": "under; below; beneath · behind; at the rear of · delicious; tasty",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Tus miv nkaum qab lub rooj.",
+    "english": "The cat hides under the table.",
+    "ok": null
+  },
+  {
+    "id": "misc-qho",
+    "word": "qho",
+    "gloss": "classifier for things, places and abstract items",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Muaj ib qho chaw nyob ntawd.",
+    "english": "There is a place over there.",
+    "ok": null
+  },
+  {
+    "id": "misc-qhov",
+    "word": "qhov",
+    "gloss": "place; spot; point · thing; matter; aspect · nominalizer — turns a clause into a thing, ev",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Qhov no yog kuv qhov chaw.",
+    "english": "This is my place.",
+    "ok": null
+  },
+  {
+    "id": "misc-qw",
+    "word": "qw",
+    "gloss": "to shout, to scream",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Tsis txhob qw hauv tsev.",
+    "english": "Do not shout in the house.",
+    "ok": null
+  }
+]

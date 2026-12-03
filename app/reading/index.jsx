@@ -274,7 +274,7 @@ export default function ReadingsHub(){
             {/* An empty library is a real state while you are authoring, so it
                 gets a real answer instead of a blank screen. */}
             {shelves.length === 0 && (
-                <View className="rounded-md bg-cream-100 p-8 items-center">
+                <View className="rounded-md bg-cream-100 p-6 items-center">
                     <Text className="font-serif text-xl text-stone-900 mb-1">No stories yet</Text>
                     <Text className="text-sm font-medium text-stone-700 text-center">
                         Add one to src/data/stories.js and it will appear here.

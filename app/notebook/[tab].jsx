@@ -125,7 +125,8 @@ function SavedWords() {
 
       {mode === 'flashcard' && (
         <View>
-          <Flashcard word={card} />
+          {/* bigMarks, 2026-11-22: Learning / Known look like Review's. Was: <Flashcard word={card} /> */}
+          <Flashcard word={card} bigMarks />
 
           {/* Same deck controls as a category's study mode, minus the quiz link
               at the end — a notebook quiz doesn't exist yet. Restart only. */}
@@ -335,7 +336,7 @@ function NoteItem({ note }) {
 
 function EmptyState({ icon, title, message }) {
   return (
-    <View className="rounded-md border-2 border-dashed border-cream-400 bg-cream-50/60 p-10 items-center">
+    <View className="rounded-md border-2 border-dashed border-cream-400 bg-cream-50/60 p-6 items-center">
       <Text className="text-5xl mb-3">{icon}</Text>
       <Text className="font-serif text-xl text-stone-900">{title}</Text>
       <Text className="font-sans text-sm text-stone-600 mt-1 text-center">{message}</Text>

@@ -147,7 +147,7 @@ export default function DrawerHost(){
                             {user.isGuest ? 'Guest' : (user.displayName || `@${user.username}`)}
                         </Text>
                         <Text className="text-sm font-medium text-stone-600">
-                            {user.isGuest ? 'Tap to create an account' : `Lv ${lv.level} · 🔥 ${streakData.currentStreak} · ${xp} XP`}
+                            {user.isGuest ? 'Tap to create an account' : `Lv ${lv.level} · ${streakData.currentStreak}-day streak · ${xp} XP` /* was "· 🔥 N ·" — 2026-11-13 */}
                         </Text>
                     </View>
                 </Pressable>

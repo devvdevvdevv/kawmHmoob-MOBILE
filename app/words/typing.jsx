@@ -1,13 +1,18 @@
 import { useMemo, useState } from 'react'
 import { View, Text, Pressable } from 'react-native'
-import { Link, useLocalSearchParams } from 'expo-router'
+import { Link, useLocalSearchParams, useRouter } from 'expo-router' // + useRouter for SpellItOut (2026-11-26)
+// The Foundations word builder (2026-11-26, see SpellItOut at the end of this file).
+import PracticeRunner from '../../src/components/practice/PracticeRunner.jsx'
+import FeedbackSheet from '../../src/components/practice/FeedbackSheet.jsx'
+import LessonCompleteModal from '../../src/components/speak/LessonCompleteModal.jsx'
+import { wordBuildPool } from '../../src/data/wordBuildPractice.js'
 import TabScreen, { SCREEN_PADDING_X, useBottomClearance } from '../../src/components/TabScreen.jsx'
 import Breadcrumbs from '../../src/components/common/Breadcrumbs.jsx'
 import Button from '../../src/components/ui/Button.jsx'
 import ProgressBar from '../../src/components/progress/ProgressBar.jsx'
 import QuotaBadge from '../../src/components/common/QuotaBadge.jsx'
 import QuotaWall from '../../src/components/common/QuotaWall.jsx'
-import Confetti from '../../src/components/common/Confetti.jsx'
+// import Confetti from '../../src/components/common/Confetti.jsx'  ← unused since 2026-11-13: confetti is milestones-only
 import { ResultStat, ResultEmblem } from '../../src/components/common/ResultStats.jsx'
 import { useAuth } from '../../src/context/AuthContext.jsx'
 import { useSubscription } from '../../src/context/SubscriptionContext.jsx'
@@ -74,7 +79,12 @@ const TONE_HINT = 'The last letter IS the tone. Mid has no letter at all.'
 const BODY_CHIP = { width: '31%' }
 const TONE_CHIP = { width: '23%', minHeight: 58 }
 
-export default function TypingDrill() {
+// ⚠️ REPLACED — 2026-11-26 (author: "you see the word builder within the vocab? replace it with
+// the word builder we built in the Foundations"). The default export is now SpellItOut (below the
+// old screen), which runs the Foundations `wordbuild` step. This old typing drill is kept whole,
+// no longer exported. TO RESTORE: make this the default export again (and drop SpellItOut's).
+// eslint-disable-next-line no-unused-vars
+function TypingDrill() {
   const bottomClearance = useBottomClearance()
 
   // Shared by every phase — defined once, for the reason the sentence builder
@@ -279,12 +289,12 @@ export default function TypingDrill() {
     return (
       <TabScreen scroll={false}>
         <View style={sheetStyle} className={`flex-1 justify-center items-center ${SHEET}`}>
-          {perfect && <Confetti />}
+          {/* {perfect && <Confetti />} — confetti is for milestones only since 2026-11-13 (unit / lesson / story / Pro); a routine drill is not one. TO RESTORE: uncomment. */}
           <View className={`${CARD} w-full max-w-md p-7 items-center`}>
             <ResultEmblem perfect={perfect} />
 
             <Text className="font-serif text-3xl text-stone-900 mt-4 mb-1 text-center">
-              {perfect ? 'All correct! 🎉' : 'Session complete'}
+              {perfect ? 'All correct' /* was 'All correct! 🎉' — 2026-11-13 */ : 'Session complete'}
             </Text>
             <Text className="text-sm font-medium text-stone-600 mb-5 text-center">
               {perfect
@@ -646,3 +656,66 @@ const CRUMBS = [
   { label: 'Words', to: '/words' },
   { label: 'Spell it out' },
 ]
+
+// ── SPELL IT OUT, with the Foundations word builder — 2026-11-26 ─────────────────
+// Author: "replace [the vocab word builder] with the word builder we built in the Foundations".
+// Each run: 10 recorded one-syllable dictionary words (wordBuildPool, wordBuildPractice.js), each a
+// `wordbuild` step: hear it, sound it out, rebuild it from consonant + vowel + tone (look-alike
+// traps, per-piece sounds, a tone needs a vowel, Check always on). Run by PracticeRunner with the
+// Correct / Not quite sheet, misses coming back until right, and the same finish screen as
+// Foundations. `?unit=<id>` narrows to that path unit's words when it has at least 3.
+const SPELL_COUNT = 10
+
+function buildSpellLesson(unitIds) {
+  const unitPool = unitIds ? wordBuildPool(unitIds) : []
+  const pool = unitPool.length >= 3 ? unitPool : wordBuildPool()
+  return {
+    id: 'spell-it-out',
+    title: 'Spell it out',
+    shuffle: true,
+    sample: SPELL_COUNT,
+    steps: [
+      {
+        id: 'concept',
+        type: 'concept',
+        title: 'Spell it out',
+        body: [
+          'Hear a word, **sound it out**, then **rebuild** it from its pieces: the consonant, the vowel, and the tone, if it has them.',
+          'Each piece plays its sound as you place it. Some words have no consonant, and a word with no tone letter takes the mid tone.',
+          `${SPELL_COUNT} words each time, from ${pool.length} recorded words.`,
+        ],
+      },
+      ...pool,
+    ],
+  }
+}
+
+export default function SpellItOut() {
+  const { unit: unitParam } = useLocalSearchParams()
+  const pathUnit = unitParam ? getUnit(String(unitParam)) : null
+  const unitIds = useMemo(() => (pathUnit ? unitWords(pathUnit).map((w) => w.id) : null), [pathUnit])
+  const router = useRouter()
+  const [runKey, setRunKey] = useState(0)
+  const [feedback, setFeedback] = useState(null)
+  const [finished, setFinished] = useState(null)
+  const lesson = useMemo(() => buildSpellLesson(unitIds), [unitIds, runKey]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <>
+      <TabScreen>
+        <Breadcrumbs items={[{ label: 'Words', to: '/words' }, { label: 'Spell it out' }]} />
+        <Text className="font-serif text-3xl text-stone-900 mb-4">Spell it out</Text>
+        <PracticeRunner key={runKey} lesson={lesson} onFinish={setFinished} onFeedback={setFeedback} />
+      </TabScreen>
+      <FeedbackSheet feedback={finished ? null : feedback} />
+      <LessonCompleteModal
+        visible={Boolean(finished)}
+        lessonTitle="Spell it out"
+        stats={finished?.judged ? { total: finished.judged, label: `${finished.correct} of ${finished.judged} right the first time` } : null}
+        nextLesson={null}
+        onRedo={() => { setFinished(null); setRunKey((k) => k + 1) }}
+        onExit={() => router.replace('/words')}
+      />
+    </>
+  )
+}

@@ -22,7 +22,7 @@ export default function ContinueCard({ progress, hasPro }) {
       <View className="rounded-lg bg-cream-50 shadow-warm p-6">
         {/* Was: "Beginner path" — renamed 2026-09-26. */}
         <Eyebrow className="mb-2">Paths</Eyebrow>
-        <Text className="font-serif text-2xl text-stone-900">Every unit done. 🎉</Text>
+        <Text className="font-serif text-2xl text-stone-900">Every unit done.</Text>
         <Text className="text-sm font-medium text-stone-700 mt-1">
           More units open as they are written. Keep practising in the meantime.
         </Text>

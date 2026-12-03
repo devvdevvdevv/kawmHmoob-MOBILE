@@ -1,0 +1,402 @@
+[
+  {
+    "id": "gen-vijtsam",
+    "word": "vijtsam",
+    "gloss": "tent screen; mosquito net",
+    "set": "tools-household",
+    "where": "Home & Places",
+    "hmong": "Peb pw hauv vijtsam hmo no.",
+    "english": "We sleep under a mosquito net tonight.",
+    "ok": null
+  },
+  {
+    "id": "housing-mortgaged",
+    "word": "tsev yuav",
+    "gloss": "mortgaged house",
+    "set": "housing",
+    "where": "Home & Places",
+    "hmong": "Lawv yuav ib lub tsev yuav tshiab.",
+    "english": "They bought a house with a mortgage.",
+    "ok": null
+  },
+  {
+    "id": "housing-theem",
+    "word": "theem",
+    "gloss": "a floor; a storey of a building (noun)",
+    "set": "housing",
+    "where": "Home & Places",
+    "hmong": "Lub tsev no muaj peb theem.",
+    "english": "This building has three floors.",
+    "ok": null
+  },
+  {
+    "id": "misc-choj",
+    "word": "choj",
+    "gloss": "bridge (noun)",
+    "set": "places",
+    "where": "Home & Places",
+    "hmong": "Peb hla tus choj thaum sawv ntxov.",
+    "english": "We cross the bridge in the morning.",
+    "ok": null
+  },
+  {
+    "id": "misc-lub-xauv",
+    "word": "lub xauv",
+    "gloss": "lock",
+    "set": "tools-household",
+    "where": "Home & Places",
+    "hmong": "Kuv muab lub xauv kaw qhov rooj.",
+    "english": "I use the lock to secure the door.",
+    "ok": null
+  },
+  {
+    "id": "misc-thawv",
+    "word": "thawv",
+    "gloss": "box, chest",
+    "set": "tools-household",
+    "where": "Home & Places",
+    "hmong": "Kuv muab khaub ncaws tso rau hauv thawv.",
+    "english": "I put clothes into the chest.",
+    "ok": null
+  },
+  {
+    "id": "phr-chaw-nres-tsheb",
+    "word": "chaw nres tsheb",
+    "gloss": "a parking place, a car park",
+    "set": "places",
+    "where": "Home & Places",
+    "hmong": "Kuv nrhiav chaw nres tsheb ze khw.",
+    "english": "I look for a parking spot near the store.",
+    "ok": null
+  },
+  {
+    "id": "tools-cilaug",
+    "word": "ci laug",
+    "gloss": "dustpan",
+    "set": "tools-household",
+    "where": "Home & Places",
+    "hmong": "Kuv siv ci laug khaws plua plav.",
+    "english": "I use a dustpan to collect dirt.",
+    "ok": null
+  },
+  {
+    "id": "tools-laugcam",
+    "word": "laug cam",
+    "gloss": "cutting board",
+    "set": "tools-household",
+    "where": "Home & Places",
+    "hmong": "Kuv txiav nqaij saum laug cam.",
+    "english": "I cut meat on the cutting board.",
+    "ok": null
+  },
+  {
+    "id": "tools-tshuab",
+    "word": "tshuab",
+    "gloss": "a machine; an engine (noun)",
+    "set": "tools-household",
+    "where": "Home & Places",
+    "hmong": "Lub tshuab no tsis ua haujlwm lawm.",
+    "english": "This machine does not work any more.",
+    "ok": null
+  },
+  {
+    "id": "clothing-verbs-tshooj",
+    "word": "tshooj",
+    "gloss": "(verb/classifier: to layer; a layer)",
+    "set": "clothing-verbs",
+    "where": "Clothing",
+    "hmong": "Kuv tshooj khaub ncaws thaum no.",
+    "english": "I layer my clothes when it is cold.",
+    "ok": null
+  },
+  {
+    "id": "clothing-verbs-vas",
+    "word": "vas",
+    "gloss": "(verb: to wrap / drape)",
+    "set": "clothing-verbs",
+    "where": "Clothing",
+    "hmong": "Nws vas daim ntaub rau saum xub pwg.",
+    "english": "She drapes the cloth over her shoulder.",
+    "ok": null
+  },
+  {
+    "id": "body-chwv",
+    "word": "chwv",
+    "gloss": "to touch",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Thov tsis txhob chwv lub qhov txhab ntawd.",
+    "english": "Please do not touch that wound.",
+    "ok": null
+  },
+  {
+    "id": "body-hnoos",
+    "word": "hnoos",
+    "gloss": "to cough",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Nws hnoos ntau heev vim nws mob khaub thuas.",
+    "english": "He is coughing a lot because he has a cold.",
+    "ok": null
+  },
+  {
+    "id": "body-hnov",
+    "word": "hnov",
+    "gloss": "to hear",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Kuv hnov suab nag los rau saum ru tsev.",
+    "english": "I hear rain falling on the roof.",
+    "ok": null
+  },
+  {
+    "id": "body-hnov-tau",
+    "word": "hnov tau",
+    "gloss": "to feel",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Kuv hnov tau mob hauv kuv xub pwg.",
+    "english": "I feel pain in my shoulder.",
+    "ok": null
+  },
+  {
+    "id": "body-khawb",
+    "word": "khawb",
+    "gloss": "to scratch",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Tsis txhob khawb qhov txhab ntawd vim nws yuav mob ntxiv.",
+    "english": "Do not scratch that wound because it may hurt more.",
+    "ok": null
+  },
+  {
+    "id": "body-kiav",
+    "word": "kiav",
+    "gloss": "a scar (noun)",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Nws muaj ib qho kiav ntawm nws txhais tes.",
+    "english": "He has a scar on his hand.",
+    "ok": null
+  },
+  {
+    "id": "body-lub-cev",
+    "word": "lub cev",
+    "gloss": "body",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Kev tawm dag zog pab kom lub cev muaj zog.",
+    "english": "Exercise helps keep the body strong.",
+    "ok": null
+  },
+  {
+    "id": "body-mloog",
+    "word": "mloog",
+    "gloss": "to listen",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Thov mloog tus kws kho mob cov lus qhia.",
+    "english": "Please listen to the doctor's instructions.",
+    "ok": null
+  },
+  {
+    "id": "body-rua-lo",
+    "word": "rua lo",
+    "gloss": "to yawn",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Kuv rua lo ntau zaus vim kuv pw tsis txaus.",
+    "english": "I yawn many times because I did not get enough sleep.",
+    "ok": null
+  },
+  {
+    "id": "body-tshee",
+    "word": "tshee",
+    "gloss": "to shake; to shiver",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Nws tshee vim huab cua txias heev.",
+    "english": "They are shivering because the weather is very cold.",
+    "ok": null
+  },
+  {
+    "id": "body-tsw-qab",
+    "word": "tsw qab",
+    "gloss": "to smell; fragrant smell",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Cov zaub kib tsw qab thoob plaws hauv tsev.",
+    "english": "The stir-fried vegetables smell delicious throughout the house.",
+    "ok": null
+  },
+  {
+    "id": "body-ua-pa",
+    "word": "ua pa",
+    "gloss": "to breathe",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Nws ua pa tob tob kom nws tus kheej nqig.",
+    "english": "They breathe deeply to calm themselves.",
+    "ok": null
+  },
+  {
+    "id": "gen-hiav",
+    "word": "hiav",
+    "gloss": "age spots; dark spots; burn injuries",
+    "set": "body-health",
+    "where": "The Body",
+    "hmong": "Nws muaj ib qho hiav dub me me ntawm nws txhais tes.",
+    "english": "They have a small dark spot on their hand.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-blood",
+    "word": "ntshav",
+    "gloss": "blood",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv ntshav tawm me ntsis.",
+    "english": "I am bleeding a little.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-bone",
+    "word": "pob txha",
+    "gloss": "bone",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv pob txha tsis muaj zog.",
+    "english": "My bones are not strong.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-brain",
+    "word": "hlwb",
+    "gloss": "brain",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv hlwb xav tau sijhawm so.",
+    "english": "My brain needs time to rest.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-gallbladder",
+    "word": "tsib",
+    "gloss": "gall bladder",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Tus kws kho mob kuaj kuv tsib.",
+    "english": "The doctor examines my gallbladder.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-heart",
+    "word": "plawv",
+    "gloss": "heart",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv plawv dhia ceev thaum khiav.",
+    "english": "My heart beats fast when I run.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-intestine",
+    "word": "hnyuv",
+    "gloss": "intestine",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv hnyuv tsis xis nyob hnub no.",
+    "english": "My intestines do not feel well today.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-kidney",
+    "word": "raum",
+    "gloss": "kidney",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Tus kws kho mob kuaj kuv raum.",
+    "english": "The doctor examines my kidneys.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-liver",
+    "word": "siab",
+    "gloss": "liver",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv lub siab ua haujlwm zoo.",
+    "english": "My liver is working well.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-lung",
+    "word": "ntsws",
+    "gloss": "lung",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv ntsws xav tau huab cua huv.",
+    "english": "My lungs need clean air.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-rib",
+    "word": "tav",
+    "gloss": "rib",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv tav mob thaum ua pa tob.",
+    "english": "My rib hurts when I breathe deeply.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-skin",
+    "word": "tawv nqaij",
+    "gloss": "skin",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv tawv nqaij qhuav thaum caij ntuj no.",
+    "english": "My skin is dry in winter.",
+    "ok": null
+  },
+  {
+    "id": "human-anatomy-internal-organs-stomach",
+    "word": "plab",
+    "gloss": "stomach",
+    "set": "human-anatomy-internal-organs",
+    "where": "The Body",
+    "hmong": "Kuv plab mob vim kuv noj ntau dhau lawm.",
+    "english": "My stomach hurts because I ate too much.",
+    "ok": null
+  },
+  {
+    "id": "art-dab-neeg",
+    "word": "dab neeg",
+    "gloss": "fiction; story",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Tus kws sau ntawv tsim ib zaj dab neeg txog ib tus tub hluas taug txuj kev.",
+    "english": "The writer created a fictional story about a young man on an adventure.",
+    "ok": null
+  },
+  {
+    "id": "art-duab-kos",
+    "word": "duab kos",
+    "gloss": "drawing",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Nws daim duab kos ntawm lub roob zoo nkauj heev.",
+    "english": "Their drawing of the mountain is very beautiful.",
+    "ok": null
+  },
+  {
+    "id": "art-duab-puab",
+    "word": "duab puab",
+    "gloss": "sculpture",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Peb pom ib daim duab puab pob zeb nyob hauv lub vaj.",
+    "english": "We saw a stone sculpture in the garden.",
+    "ok": null
+  }
+]

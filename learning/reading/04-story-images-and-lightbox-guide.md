@@ -1,5 +1,37 @@
 # Reading, Part 4 — pictures in a story, and a lightbox to open them
 
+> **Status 2026-11-22: Parts A and B are BUILT** (by Claude, on request, to put
+> newspaper clippings into the Zong Vang story). This guide is kept as your learning
+> path: read it, then compare your answers with the real files.
+>
+> | guide says | real file |
+> |---|---|
+> | `src/data/storyImages.js` | built: 9 Zong Vang images |
+> | `illustrations` on a story | on `story-zong-vang` in `src/data/stories.js` |
+> | `StoryImage.jsx` | `src/components/reading/StoryImage.jsx` |
+> | `ImageLightbox.jsx` (incl. the flash-on-close ref fix) | `src/components/reading/ImageLightbox.jsx` |
+> | reader wiring (Fragment, `picsUnder`, `viewing`) | `app/reading/story/[storyId]/index.jsx` |
+> | the validator | `scripts/check-reading.mjs` (checks `after`, ids, `alt`) |
+>
+> **Differences from the guide:**
+> - **A `credit` field** next to `caption`, shown small under it (and in the
+>   lightbox). Newspaper photos need their photographer and paper named.
+> - **Captions are English.** They're from the paper's own captions, not Hmong story lines.
+> - **The ✕ is a text glyph** on a translucent circle, with literal colours (Modal = no themed classes).
+> - **Part C (pinch-zoom, swipe-down) is BUILT too**, as of later the same day (author:
+>   "make it so that people can zoom in on the images in light box"). It follows the
+>   table and the composition in Part C exactly: three shared values, `Exclusive(doubleTap,
+>   singleTap)`, `Simultaneous(pinch, pan)`, `GestureHandlerRootView` inside the Modal, a
+>   reset per picture, and the backdrop fade. Do Part C yourself first, then compare with
+>   `src/components/reading/ImageLightbox.jsx`.
+> - **⚠️ The guide's `Image.resolveAssetSource` (Part A, step 5) crashes on WEB.**
+>   It doesn't exist in react-native-web: *"Image.default.resolveAssetSource is not
+>   a function"*. The real file uses `Asset.fromModule(source)` from `expo-asset`
+>   (works everywhere), with `Image.getSize` as a fallback. Use that, not the
+>   snippet in step 5.
+>
+> Record: `notes/2026-11-22-practice-polish-and-reorganisation.md` §10c.
+
 **You write the code.** This gives you the shape, the order, the reasoning and
 the traps. The code blocks are skeletons with holes (`/* ??? */`) for you to
 fill. Where a hole is hard, there is a folded **Check your answer** under it.

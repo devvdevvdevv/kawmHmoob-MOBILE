@@ -22,6 +22,7 @@ import VoiceToggle from '../../../src/components/reference/VoiceToggle.jsx'
 import { useCelebration } from '../../../src/context/CelebrationContext.jsx'
 import Button from '../../../src/components/ui/Button.jsx'
 import TabScreen from '../../../src/components/TabScreen.jsx'
+import { useAdBeforeStart } from '../../../src/lib/ads' // the before-ad (2026-11-23)
 
 
 // ⚠️ CARD BORDER REMOVED HERE — 2026-08-29. The 1px cream hairline
@@ -38,6 +39,8 @@ export default function Lesson() {
   // `step: stepParam` — renamed on destructure because `step` is already the
   // CURRENT step further down, and shadowing it there would be a silent bug.
   const { unitId, lessonId, fromUnit, step: stepParam } = useLocalSearchParams()
+  // One ad when this opens, free users only, never within 60s of another ad (src/lib/ads.js).
+  useAdBeforeStart()
   const router = useRouter()
   const unit = getUnit(unitId)
   const lesson = getLesson(unitId, lessonId)
@@ -117,7 +120,8 @@ export default function Lesson() {
     // + card, rendered at the root above everything); its button returns to the unit.
     // Was: router.push(`/learn/${unit.id}`) — exitHref is that same URL unless
     // the lesson was opened from its path unit.
-    if (isLast) celebrate(lesson.title, () => router.push(exitHref))
+    // adBreak — 2026-11-13: a finished lesson may lead to an interstitial (ADS_ENABLED).
+    if (isLast) celebrate(lesson.title, () => router.push(exitHref), { adBreak: true })
     else setIndex((i) => i + 1)
   }
 
@@ -596,7 +600,9 @@ function SingleQuestionPractice({ step, onAdvance }) {
               disabled={Boolean(picked)}
               className={`rounded border p-3 ${cls}`}
             >
-              <Text className="text-sm text-stone-800">{opt}</Text>
+              {/* font-semibold, 2026-11-22 (author: "give the answer selections font
+                  weight higher"). Was: className="text-sm text-stone-800" */}
+              <Text className="text-sm font-semibold text-stone-900">{opt}</Text>
             </Pressable>
           )
         })}

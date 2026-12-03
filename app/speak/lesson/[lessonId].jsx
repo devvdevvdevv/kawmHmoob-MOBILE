@@ -18,6 +18,7 @@ import { useSubscription } from '../../../src/context/SubscriptionContext.jsx'
 import { useDailyQuota } from '../../../src/hooks/useDailyQuota.js'
 import { quotaLimit } from '../../../src/lib/quotaLimits.js'
 import { SPEAK_ENABLED } from '../../../src/lib/launch.js'
+import { useAdBeforeStart } from '../../../src/lib/ads' // the before-ad (2026-11-23)
 
 
 // ⚠️ CARD BORDER REMOVED HERE — 2026-08-29. The 1px cream hairline
@@ -50,6 +51,8 @@ import { SPEAK_ENABLED } from '../../../src/lib/launch.js'
 // sitting. Consumed on the first step completed.
 export default function SpeakLessonScreen() {
   const { lessonId } = useLocalSearchParams()
+  // One ad when this opens, free users only, never within 60s of another ad (src/lib/ads.js).
+  useAdBeforeStart()
   const router = useRouter()
   const { user } = useAuth()
   const { isPro } = useSubscription()

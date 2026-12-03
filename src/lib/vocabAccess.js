@@ -97,6 +97,10 @@ export const FREE_CATEGORY_IDS = new Set([
   // Units 5–7 free too (author: "make the first 7 free", 2026-09-28): Core Verbs, How a Sentence
   // Is Built, Verb + Noun (its pairs are in verbs).
   'verbs',
+  // The two sets split out of 'verbs' on 2026-11-25 (vocabulary.js SET_SPLITS) stay free, as their
+  // words were: Verb + Noun (a free unit) reads verb-phrases.
+  'verb-phrases',
+  'verbs-more',
   'sentence-structure',
 
   // ── ALWAYS FREE, named individually by the author 2026-09-30 ──────────────

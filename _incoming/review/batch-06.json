@@ -1,0 +1,402 @@
+[
+  {
+    "id": "family-f-yawg",
+    "word": "yawg",
+    "gloss": "paternal grandfather",
+    "set": "family-female-perspective",
+    "where": "u-family-female (unit 30.5)",
+    "hmong": "Kuv yawg nyiam cog ntoo.",
+    "english": "My paternal grandfather likes planting trees.",
+    "ok": null
+  },
+  {
+    "id": "family-f-yawm-txiv",
+    "word": "yawm txiv",
+    "gloss": "maternal grandfather",
+    "set": "family-female-perspective",
+    "where": "u-family-female (unit 30.5)",
+    "hmong": "Kuv yawm txiv nyiam nuv ntses.",
+    "english": "My maternal grandfather likes fishing.",
+    "ok": null
+  },
+  {
+    "id": "drink-cawv",
+    "word": "cawv",
+    "gloss": "alcohol",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv tsis haus cawv.",
+    "english": "I do not drink alcohol.",
+    "ok": null
+  },
+  {
+    "id": "drink-dej",
+    "word": "dej",
+    "gloss": "water",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv haus dej txhua hnub.",
+    "english": "I drink water every day.",
+    "ok": null
+  },
+  {
+    "id": "drink-dej-caw",
+    "word": "dej caw",
+    "gloss": "cocktail",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Nws haus dej caw.",
+    "english": "He drinks a cocktail.",
+    "ok": null
+  },
+  {
+    "id": "drink-dej-qab-zib",
+    "word": "dej qab zib",
+    "gloss": "soft drink; soda",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv tsis haus dej qab zib.",
+    "english": "I do not drink soda.",
+    "ok": null
+  },
+  {
+    "id": "drink-kas-fes",
+    "word": "kas fes",
+    "gloss": "coffee",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv haus kas fes txhua tagkis.",
+    "english": "I drink coffee every morning.",
+    "ok": null
+  },
+  {
+    "id": "drink-kua-txiv-ntoo",
+    "word": "kua txiv ntoo",
+    "gloss": "juice",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv haus kua txiv ntoo.",
+    "english": "I drink fruit juice.",
+    "ok": null
+  },
+  {
+    "id": "drink-lub-hwj",
+    "word": "lub hwj",
+    "gloss": "bottle",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Muaj ib lub hwj dej.",
+    "english": "There is one bottle of water.",
+    "ok": null
+  },
+  {
+    "id": "drink-maj-tshuaj-ntsuab",
+    "word": "maj tshuaj ntsuab",
+    "gloss": "herbal tea",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv haus maj tshuaj ntsuab.",
+    "english": "I drink herbal tea.",
+    "ok": null
+  },
+  {
+    "id": "drink-mis",
+    "word": "mis",
+    "gloss": "milk",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Tus menyuam haus mis.",
+    "english": "The child drinks milk.",
+    "ok": null
+  },
+  {
+    "id": "drink-npias",
+    "word": "npias",
+    "gloss": "beer",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv tsis haus npias.",
+    "english": "I do not drink beer.",
+    "ok": null
+  },
+  {
+    "id": "drink-vais",
+    "word": "vais",
+    "gloss": "wine",
+    "set": "drinks",
+    "where": "u-food (unit 31)",
+    "hmong": "Nws haus vais thaum noj hmo.",
+    "english": "He drinks wine at dinner.",
+    "ok": null
+  },
+  {
+    "id": "food-cov-qhob-noom",
+    "word": "cov qhob noom",
+    "gloss": "candy",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Cov menyuam nyiam cov qhob noom.",
+    "english": "The children like candy.",
+    "ok": null
+  },
+  {
+    "id": "food-hmoov",
+    "word": "hmoov",
+    "gloss": "flour; powder",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv yuav hmoov ua mov.",
+    "english": "I will buy flour to make food.",
+    "ok": null
+  },
+  {
+    "id": "food-ib-pluas-mov",
+    "word": "ib pluas mov",
+    "gloss": "meal",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv noj ib pluas mov.",
+    "english": "I eat a meal.",
+    "ok": null
+  },
+  {
+    "id": "food-khoom-noj",
+    "word": "khoom noj",
+    "gloss": "food",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Muaj khoom noj hauv tsev.",
+    "english": "There is food in the house.",
+    "ok": null
+  },
+  {
+    "id": "food-khoom-txom-ncauj",
+    "word": "khoom txom ncauj",
+    "gloss": "snack",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv nqa khoom txom ncauj mus kawm.",
+    "english": "I bring a snack to class.",
+    "ok": null
+  },
+  {
+    "id": "food-kua-dias",
+    "word": "kua dias",
+    "gloss": "soup",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv nyiam noj kua dias.",
+    "english": "I like eating soup.",
+    "ok": null
+  },
+  {
+    "id": "food-kua-hau",
+    "word": "kua hau",
+    "gloss": "soup — literally \"hau\" (boiled) liquid",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv nyiam noj kua hau kub.",
+    "english": "I like eating hot soup.",
+    "ok": null
+  },
+  {
+    "id": "food-kua-ntswv",
+    "word": "kua ntswv",
+    "gloss": "sauce",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv muab kua ntswv rau mov.",
+    "english": "I put sauce on the food.",
+    "ok": null
+  },
+  {
+    "id": "food-kua-qaub",
+    "word": "kua qaub",
+    "gloss": "vinegar",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv muab kua qaub rau zaub.",
+    "english": "I put vinegar on the vegetables.",
+    "ok": null
+  },
+  {
+    "id": "food-meat",
+    "word": "nqaij",
+    "gloss": "meat",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv nyiam noj nqaij.",
+    "english": "I like eating meat.",
+    "ok": null
+  },
+  {
+    "id": "food-mov",
+    "word": "mov",
+    "gloss": "cooked rice; food",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv noj mov thaum tav su.",
+    "english": "I eat food at noon.",
+    "ok": null
+  },
+  {
+    "id": "food-nroj-zaub",
+    "word": "roj zaub",
+    "gloss": "vegetable oil",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv siv roj zaub ua noj.",
+    "english": "I use vegetable oil for cooking.",
+    "ok": null
+  },
+  {
+    "id": "food-ntses",
+    "word": "ntses",
+    "gloss": "fish",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv nyiam noj ntses.",
+    "english": "I like eating fish.",
+    "ok": null
+  },
+  {
+    "id": "food-pluas-hmo",
+    "word": "pluas hmo",
+    "gloss": "dinner",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Peb noj pluas hmo ua ke.",
+    "english": "We eat dinner together.",
+    "ok": null
+  },
+  {
+    "id": "food-pluas-su",
+    "word": "pluas su",
+    "gloss": "lunch",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Peb noj pluas su ua ke.",
+    "english": "We eat lunch together.",
+    "ok": null
+  },
+  {
+    "id": "food-pluas-tav-su",
+    "word": "pluas tav su",
+    "gloss": "lunch — the \"tav su\" (midday) meal",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Peb noj pluas tav su ua ke.",
+    "english": "We eat lunch together.",
+    "ok": null
+  },
+  {
+    "id": "food-pluas-tshais",
+    "word": "pluas tshais",
+    "gloss": "breakfast",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv noj pluas tshais thaum sawv ntxov.",
+    "english": "I eat breakfast in the morning.",
+    "ok": null
+  },
+  {
+    "id": "food-qhaub-cij",
+    "word": "qhaub cij",
+    "gloss": "bread",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv noj qhaub cij thaum sawv ntxov.",
+    "english": "I eat bread in the morning.",
+    "ok": null
+  },
+  {
+    "id": "food-txiv-ntoo-thiab-zaub",
+    "word": "txiv ntoo thiab zaub",
+    "gloss": "fruits and vegetables",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv noj txiv ntoo thiab zaub.",
+    "english": "I eat fruits and vegetables.",
+    "ok": null
+  },
+  {
+    "id": "food-water",
+    "word": "dej",
+    "gloss": "water",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv haus dej txhua hnub.",
+    "english": "I drink water every day.",
+    "ok": null
+  },
+  {
+    "id": "food-xam-lav",
+    "word": "xam lav",
+    "gloss": "salad",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv nyiam noj xam lav.",
+    "english": "I like eating salad.",
+    "ok": null
+  },
+  {
+    "id": "food-zib-ntab",
+    "word": "zib ntab",
+    "gloss": "honey",
+    "set": "food",
+    "where": "u-food (unit 31)",
+    "hmong": "Kuv muab zib ntab rau tshuaj yej.",
+    "english": "I put honey in tea.",
+    "ok": null
+  },
+  {
+    "id": "time-hnub-hmos",
+    "word": "hnub hmos",
+    "gloss": "two days ago",
+    "set": "timeframes",
+    "where": "u-time (unit 32)",
+    "hmong": "Hnub hmos kuv muaj haujlwm.",
+    "english": "I had work two days ago.",
+    "ok": null
+  },
+  {
+    "id": "time-hnub-hnub",
+    "word": "hnub hnub",
+    "gloss": "three days ago",
+    "set": "timeframes",
+    "where": "u-time (unit 32)",
+    "hmong": "Hnub hnub kuv nyob tsev.",
+    "english": "Three days ago, I stayed home.",
+    "ok": null
+  },
+  {
+    "id": "time-nagkis",
+    "word": "nagkis",
+    "gloss": "the day after tomorrow (two days from now)",
+    "set": "timeframes",
+    "where": "u-time (unit 32)",
+    "hmong": "Nagkis, wb mam li mus tom khw.",
+    "english": "Two days from now, we will go to the store.",
+    "ok": null
+  },
+  {
+    "id": "time-nruab-hnub",
+    "word": "nruab hnub",
+    "gloss": "daytime",
+    "set": "timeframes",
+    "where": "u-time (unit 32)",
+    "hmong": "Kuv tsis pw nruab hnub.",
+    "english": "I do not sleep during the day.",
+    "ok": null
+  },
+  {
+    "id": "time-puagnraus",
+    "word": "puagnraus",
+    "gloss": "three days from now",
+    "set": "timeframes",
+    "where": "u-time (unit 32)",
+    "hmong": "Puagnraus kuv mus tom khw.",
+    "english": "Three days from now I will go to the market.",
+    "ok": null
+  }
+]

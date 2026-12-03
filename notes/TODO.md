@@ -7,6 +7,78 @@
       a release build or 80 MB of WAV ships. → notes/2026-10-18-vowel-tone-audio-wired.md
 - [ ] **Listen to aum / um / ias** — filenames label a tone that contradicts their spelling.
       If the recording matches the LABEL it is the wrong tone. Best heard at /tone/m.
+- [ ] **Vocab Practice (pronouns), open items, 2026-11-19** → notes/2026-11-19-vocab-practice-skeleton.md
+      - Record **"Koj nyob licas?"** and **"Nws yog ib tus neeg lom zem."** Since 2026-11-22 the
+        combined lesson (Kuv, Koj, Nws) uses PLACEHOLDERS instead ("Koj puas nyob zoo?", "Nws yog",
+        reused recordings), so it's live. Record yours, then swap the two PLACEHOLDER steps back
+        (instructions in vocabPractice.js, `lessonSingular`).
+      - Section name: "First person pronouns" (as asked) but Koj/Nws aren't first person.
+        "Singular pronouns"? Your call.
+      - Confirm the English Claude wrote for the 3 sentences (`// confirm` in src/data/vocabPractice.js).
+      - **Comprehension step (2026-11-22):** try chip DRAG on a phone, inside the lesson's scroll.
+        If dragging scrolls the page instead, add `.activateAfterLongPress(150)` to the pan in
+        ComprehensionStep.jsx. (§10 of the skeleton note.)
+      - Rule on **phooj ywg vs phoojywg** for the closing line (parked, commented out, in lesson Nws).
+      - Decide the **pass threshold / retry rule** (today: missed steps come back once, no fail).
+      - Build the **build** and **match** step types (stubs, yours: the note has the guide).
+- [ ] **Make a new EAS dev build.** The phone's dev build predates TWO native packages:
+      expo-notifications (daily reminder) and react-native-google-mobile-ads (ads). Since
+      2026-11-22 both switch themselves off on that build instead of crashing (they used to take
+      down the root layout and the finish/wall screens). A new build brings both back, with no code change.
+      → notes/2026-11-22-practice-polish-and-reorganisation.md §10i, §10j
+- [ ] **On-device checks for the 2026-11-22 session** → notes/2026-11-22-practice-polish-and-reorganisation.md
+      - The practice **feedback sheet** sits fully above the tab bar, and the page still scrolls behind it.
+      - Comprehension **chip contrast** in dark mode.
+      - **Path step locks** as a NON-admin (admins bypass them): Quiz locked until all
+        flashcards are marked, Sentences until the quiz is passed, Reading until sentences.
+- [ ] **Decide: Home's Explore "Learn" entry** ("Structured lessons, start to finish"). Since
+      2026-11-22 the Learn tab is paths-only, so it's misleading and duplicates "Paths". Comment
+      it out or reword it.
+- [ ] **Zong Vang pictures (2026-11-22): rights.**
+      → notes/2026-11-22-practice-polish-and-reorganisation.md §10c
+      - The 8 clippings are Green Bay Press-Gazette pages, credited but NOT licensed. Clear them
+        with the paper (USA TODAY Network) before a store build ships them, or remove them from
+        `illustrations` in src/data/stories.js (the files can stay).
+      - Check on a phone: pictures between paragraphs, tap → full screen, close by ✕ / tap / back.
+- [ ] **`node scripts/check-path.mjs` reports 9 data problems** (seen 2026-11-22, not new):
+      u-calendar lists the 7 `days-of-week-*` words but its `categories` don't include that set
+      (so they silently drop out of the unit), and u-classifiers (24) / u-common-nouns (22) are
+      over the 20-word cap. Fix: add the days category to u-calendar; give the other two a
+      `limit` or an explicit `words` list.
+- [ ] **Pronouns lesson "Kuv, Koj, Nws" (2026-11-22): open calls.**
+      → notes/2026-11-22-practice-polish-and-reorganisation.md §10n–§10u
+      - Record more NWS sentences: only "Nws yog" has a recording, so nws has one hear-and-build
+        check while koj has ten ("Nws tab tom ua noj.", "Nws yog leej twg?" etc. have `audio: ''`).
+      - Split the lesson (31 learner steps) into "words" + "in sentences"? One array move.
+      - Confirm the English "I am well" for Kuv nyob zoo (marked `// confirm`).
+- [ ] **Foundations: finish the author's order** (notes/2026-11-22-practice-polish-and-reorganisation.md §10x).
+      Consonants (single → double → triple → quad → review) and the Dual + Plural pronoun
+      lessons are built (§10ab). Still to do:
+      - Record `nkawd`, then give it a speak step in lessonDual (it has none, since no audio).
+      - Record a few sentences with wb / neb / nkawd / peb / nej / lawv, so the dual and plural
+        lessons get hear-and-build checks like the singular one.
+      - Vowels → Tones → Tones on every vowel → Build real words are BUILT (§10ad;
+        notes/2026-11-23-build-real-words.md). Still to do: Yog.
+      - Record more four-letter-consonant words (ntxh / nplh / ntsh). Build words Part 4 has
+        only ntshe.
+      - Listen to Emily's tone syllables before release, especially aum / ias / um.
+      - Rewrite the PLACEHOLDER intro cards in your own words (all 55 were expanded
+        2026-11-22). Search the code for `"explain everything" pass`.
+      - Walk the consonant parts on the phone: is the grouping right, and is the
+        "sounds like" hint helpful or confusing (e.g. `q` "k (uvular)")?
+- [ ] **The feature you started describing on 2026-11-22** ("next please implement a feature that
+      will assist with…"): the message was cut off. Say what it should help with.
+- [ ] **Rule on `nug lus`** ("to ask a question"). Its gloss still carries the note "— ⚠️ check
+      the most natural usage for the dialect and context", which LEARNERS SEE. Once ruled, drop
+      the note from the gloss (src/data/vocabulary.js, verbs-nug-lus).
+- [x] ~~Comprehension step: punctuation.~~ Done 2026-11-22: chips are stripped of punctuation.
+- [ ] **Supabase "Reset Password" email template: add `{{ .Token }}`.** The new Forgot password
+      screen asks for the emailed CODE; the default template only sends a link. Authentication →
+      Email Templates → Reset Password. → notes/2026-11-22-practice-polish-and-reorganisation.md §10p
+- [ ] **Ads are ON (2026-11-19) but show only test ads in dev builds.** Store builds show none
+      until ads-guide Part 2 is done (AdMob account, real App ID, unit ids in eas.json), and the
+      Play Console ads + advertising-ID declarations are needed before the next upload.
+      → notes/2026-11-18-ads-guide.md
 
 ⚠️ **This file is deliberately not dated, and it is the only one in `notes/`
 that is not.** Every other note records what happened on a day and is then
@@ -46,6 +118,33 @@ note, not just here.
 ### 1 · Test on a phone — nothing from 09-24 to 09-26 has been seen on a device
 Do these on **a free account and a Pro account**, in **all three themes**. Each
 one takes a minute.
+- [ ] **"Can't speak now" (added 2026-11-14).** In a Speak lesson, on a say step,
+      tap "Can't speak now" under the locked Continue: Continue unlocks, and the
+      rest of that lesson finishes without recording. Open the next lesson:
+      speaking is back on. → notes/2026-11-14-cant-speak-now.md
+- [ ] **Speak lesson: your own recording plays back, every time (added 2026-11-13).**
+      Record → Play mine → A/B compare on EVERY say/recall step of one whole
+      lesson. Before the fix the takes went silent around the fortieth native
+      player. If one still fails, the log now has a `⏱ take playback watchdog`
+      line with the player's final status — keep it.
+      → notes/2026-10-27-take-playback-reused-player.md
+- [ ] **Finish screens and the daily words deck (added 2026-11-13).** Finish a
+      sentence drill, typing, a quiz and a word session: no confetti, no 🎉,
+      smaller cards. Finish a lesson or a story: confetti still there, a trophy
+      icon instead of 🎉. Daily words: two full-width Learning / Known buttons,
+      and → moves on without marking. → notes/2026-11-13-devibe-pass-ads-and-product-plans.md
+- [ ] **Unverified sentences are admin-only (added 2026-11-13).** As a guest: no
+      "Unverified sentences" on the sentence builder, and
+      `/words/sentences/unverified` lands on the hub. As an admin: both work.
+      → notes/2026-10-27-unverified-sentences-admin-only.md
+- [ ] **Home, Settings, XP note and the daily reminder (added 2026-11-13).** On Home:
+      the four stats in the welcome fit on a small phone and each one opens its
+      page. Earn XP (finish a path step): a small "+N XP" appears under the header
+      and fades. Settings: account row at the top opens Account; Send feedback,
+      Write a review, Share all work. Turn the daily reminder on: the permission
+      prompt appears, then set it a minute ahead and check it fires. Finish your
+      first lesson on a fresh install: "Remind me to practise daily" shows once.
+      → notes/2026-11-13-home-stats-settings-reminder-xp.md
 - [ ] **Word sheet (path reading + stories):** tap a word, and the sheet stops at
       about 60% of the screen and scrolls. **The Save / Open in dictionary / Close
       buttons are visible**; they were invisible before, because themed classes
@@ -89,6 +188,15 @@ one takes a minute.
       Group Words set, and the 7 new path units.
 
 ### 2 · Native-speaker review — the Hmong nobody fluent has read yet
+- [ ] **Review batch-01 of the parked AI sentences — 56 drafts in the FREE units
+      (added 2026-11-13).** 864 example sentences are written and invisible behind
+      `source: 'ai'`, and the first-run units are the thinnest part of the app
+      (u-greetings: 20 words, ONE human sentence). Set `ok` per row in
+      `_incoming/review/batch-01.json`, then
+      `node scripts/approve-sentences.mjs _incoming/review/batch-01.json --write`.
+      22 batches in all, most valuable first; stopping after two is a real win.
+      ⚠️ `yog-to-be-located` and `yog-pattern-nyob-place` always refuse (two
+      drafts on one line) — hand-edit those. → notes/2026-11-11-content-inventory-and-draft-review-pipeline.md
 Highest risk first. The first two are **drilled** (learners reproduce them), so a
 mistake there gets practised.
 - [ ] **31 AI sentences used as path drills** (top-ups to reach 5): Sentence
@@ -126,17 +234,41 @@ mistake there gets practised.
       Play production release" below.
 
 ### 3 · Decisions only you can make
+- [ ] **Unverified sentences still reach learners through the path (added
+      2026-11-13).** Path-unit top-ups (`unreviewed: true`) fill You & Me, Time &
+      Days, Daily Life and Questions up to a session, flow into mixed review, and
+      NO screen labels them. Label them, gate them (those four units lose their
+      sentence step), or write the sentences.
+      → notes/2026-10-27-unverified-sentences-admin-only.md §3
+- [ ] **One "next thing" across path, Speak and stories?** The Duolingo mechanic.
+      Home's Continue card sequences only the path. A cross-section change — have
+      it sketched before anything is built (the 2026-09-25 Paths revert). → notes/2026-11-11-content-inventory-and-draft-review-pipeline.md §4
+- [ ] **Play Console target audience.** Child-directed puts the app in the
+      Families programme: stricter ad rules and much lower ad revenue. Decide
+      before ads are switched on. → notes/2026-11-13-devibe-pass-ads-and-product-plans.md §2
+- [ ] **AI features: which model, a per-user daily cap, Pro-only?** → notes/2026-11-13-devibe-pass-ads-and-product-plans.md §3a
 - [ ] **Myanmar: Pem or Mias Mas?** Pem is commented out as a repeat. Restore it
       if both are in real use. → notes/2026-09-26-countries-cleanup.md
 - [ ] **Should a set's quiz remember the theme** (`?fromGroup=`)? That is exercise
       3 in `learning/concepts/navigation-return-context.md`.
 - [ ] **Lub Xeev Siab story level:** advanced (live) or intermediate?
-- [ ] **Speak is 7 of 22 lessons.** Is that enough for Pro at $7.99 while
+- [ ] **Speak is 6 of 21 lessons ready (measured 2026-11-11; was "7 of 22").** Is
+      that enough for Pro at $4.99 (revised from $7.99 on 2026-11-01) while
       recording is paused? See "Blocking" below.
 - [ ] **The Hmong bobtail dog story's shelf:** `society` or `life`?
       → notes/2026-09-25-planned-stories.md
 
 ### 4 · Content to write or record
+- [ ] **15 Speak lessons are written and invisible, waiting only on audio (added
+      2026-11-13).** `visibleSpeakCategories()` returns 2 of 7, so a free user's
+      whole Speak tab is 3 playable lessons. cat-food (5) and cat-everyday (6) are
+      the big ones. → notes/2026-11-11-content-inventory-and-draft-review-pipeline.md §1
+- [ ] **Diff the 240-row author word list** (`_incoming/author-word-list-2026-09-30.json`)
+      against the 2,091 headwords; import only what is new, one entry per
+      meaning. → notes/2026-11-11-content-inventory-and-draft-review-pipeline.md
+- [ ] **Five sets describe nothing:** `dates`, `tense-patterns`, `misc-phrases`,
+      `misc`, `general-vocabulary` fall into the blurb-less "More" group on the
+      Words tab. Assign them to themes. → notes/2026-11-11-content-inventory-and-draft-review-pipeline.md §4
 - [ ] **Rewrite "Mus Saib Yeeb Yam" as natural storytelling, then pin its senses.**
       Drop textbook lines like *"Kuv thiab Fong yog wb ob leeg…"*; let the pronouns show
       through the scenes. Claude drafts the opening first for your OK. Then add `means`
@@ -179,6 +311,23 @@ mistake there gets practised.
       after Bisang.
 
 ### 5 · Code to build or tidy
+- [ ] **NyobZoo export (added 2026-11-13):** `scripts/export-nyobzoo.mjs` → JSONL
+      of VERIFIED data only — never a `source: 'ai'` sentence. The draft review
+      above is what grows it. → notes/2026-11-13-devibe-pass-ads-and-product-plans.md §3c
+- [ ] **AI features need a server first:** a Supabase Edge Function holding the
+      key, checking the session and Pro. Never the key in the app bundle.
+      → notes/2026-11-13-devibe-pass-ads-and-product-plans.md §3a
+- [x] ~~**Notifications**~~ — **the daily reminder was BUILT 2026-11-13**
+      (`src/lib/reminders.js`, Settings → Notifications, a one-time offer on the
+      first finished lesson). The older entry under "Decisions taken 2026-09-09" is
+      answered by it. → notes/2026-11-13-home-stats-settings-reminder-xp.md §4
+- [ ] **A monochrome notification icon** + an `expo-notifications` entry in
+      `app.json` plugins. Without it Android may draw the reminder's status-bar icon
+      as a plain white shape. → notes/2026-11-13-home-stats-settings-reminder-xp.md §4
+- [ ] **Fill in `src/data/links.js`** — the blog URL and the social links. Each row
+      in Settings stays hidden until its URL is set; nothing else needs editing.
+- [ ] **Is "+1 XP" on every Known tap too chatty?** If so, a minimum in
+      `XpToast.jsx` (show only gains ≥ 2), not a change in each caller. → notes/2026-11-13-home-stats-settings-reminder-xp.md §2
 - [ ] **Notebook quiz:** the build-it-yourself guide is at
       `learning/feature-logic/notebook-quiz-guide.md`.
 - [ ] **Pre-existing lint errors (unescaped apostrophes)** in
@@ -191,6 +340,19 @@ mistake there gets practised.
       PaywallGate's card.
 
 ### 6 · Before every release
+- [ ] **Commit first.** 59 files were uncommitted on 2026-11-13.
+- [ ] **⚠️ AdMob ships in the next build even with ads OFF (added 2026-11-13).**
+      Before uploading: Play Console → "Contains ads", and the advertising ID in
+      Data safety, or the release is rejected. Before `ADS_ENABLED = true`:
+      replace Google's SAMPLE App IDs in `app.json`, set the `EXPO_PUBLIC_ADMOB_*`
+      unit ids on the production profile, make a new EAS build. The checklist is
+      on `ADS_ENABLED` in `src/lib/launch.js`. → notes/2026-11-13-devibe-pass-ads-and-product-plans.md §2
+- [ ] **expo-notifications also ships in the next build (added 2026-11-13).** Local
+      reminders need no Data safety entry, but the build adds the Android 13
+      POST_NOTIFICATIONS permission; nothing to declare beyond that.
+- [ ] **Bump `app.json` `version` past 1.0.0.** EAS auto-increments `versionCode`
+      only, so the store would show 1.0.0 again. Once a release ships, change the
+      changelog's October "not yet in a store release" note.
 - [ ] **Run the checks:** `check-vocabulary`, `check-splits`, `check-path`,
       `check-reading`, `check-undefined-refs`, `check-theme`, `check-notes`. All
       must pass.
@@ -200,7 +362,7 @@ mistake there gets practised.
   - the Data safety form;
   - the content-rating questionnaire (the true-crime story describes a child's
     killing);
-  - the $7.99 base-plan price;
+  - the $4.99 base-plan price (revised from $7.99 on 2026-11-01);
   - for a personal developer account, a **closed test with 12+ testers for 14
     days** before production.
 

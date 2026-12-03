@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Offline copy of https://claude.ai/artifact/4eRUmdfBmCgzyrfQWJcYSo (2026-10-30). Open in a browser. -->
+<title>KawmHmoob Training Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with a compact contents strip; tables and code scroll inside their own boxes. */
+:root {
+  --bg: #edf4f2;
+  --surface: #fbfdfc;
+  --ink: #132f2c;
+  --muted: #4f6a66;
+  --line: #c9dbd7;
+  --accent: #0d6f66;
+  --accent-soft: #d5ebe7;
+  --good: #2f7a3a;
+  --good-soft: #dcefdc;
+  --warn: #9a5b00;
+  --warn-soft: #f6e8cf;
+  --bad: #a3322a;
+  --bad-soft: #f5dcd8;
+  --code-bg: #e3eeeb;
+  --font-display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --step--1: 0.85rem;
+  --step-0: 1.02rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.3rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1b1a; --surface: #142624; --ink: #dbebe8; --muted: #93aca8; --line: #284340;
+    --accent: #5cc6b9; --accent-soft: #193935; --good: #7fcf88; --good-soft: #1b3520;
+    --warn: #e8b35a; --warn-soft: #3a2d14; --bad: #f08a80; --bad-soft: #3d1c19; --code-bg: #10201e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1b1a; --surface: #142624; --ink: #dbebe8; --muted: #93aca8; --line: #284340;
+  --accent: #5cc6b9; --accent-soft: #193935; --good: #7fcf88; --good-soft: #1b3520;
+  --warn: #e8b35a; --warn-soft: #3a2d14; --bad: #f08a80; --bad-soft: #3d1c19; --code-bg: #10201e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--step-0); line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding-block: 2.5rem 4rem; display: grid; gap: 2.75rem; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-2); font-weight: 650; }
+h3 { font-size: var(--step-1); font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code-bg); padding: 0.08em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-display); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 62ch; }
+header { display: grid; gap: 0.85rem; }
+section { display: grid; gap: 1rem; min-width: 0; }
+.prose { display: grid; gap: 0.85rem; max-width: 68ch; }
+.muted { color: var(--muted); }
+.small { font-size: var(--step--1); }
+
+nav.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; font-family: var(--font-display); font-size: var(--step--1); }
+nav.toc a { text-decoration: none; color: var(--ink); border: 1px solid var(--line); padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--surface); }
+nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+.verdict { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 1rem 1.15rem; display: grid; gap: 0.4rem; }
+.verdict strong { font-family: var(--font-display); }
+
+.table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; min-width: 34rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-display); font-weight: 600; font-size: var(--step--1); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 0.88rem; white-space: nowrap; }
+
+.chip { display: inline-block; font-family: var(--font-display); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.1rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.chip.good { background: var(--good-soft); color: var(--good); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.checklist li { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 0.95rem; }
+.checklist input { width: 1.15rem; height: 1.15rem; margin-top: 0.3rem; accent-color: var(--accent); }
+.checklist .head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.checklist label { font-family: var(--font-display); font-weight: 600; cursor: pointer; }
+.checklist .body { min-width: 0; display: grid; gap: 0.25rem; }
+.checklist li.done label { text-decoration: line-through; color: var(--muted); }
+
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 0; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.8rem; padding-block: 0.75rem; border-top: 1px solid var(--line); }
+.steps li:first-child { border-top: 0; }
+.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; }
+.steps .body { min-width: 0; display: grid; gap: 0.25rem; }
+.steps strong { font-family: var(--font-display); }
+
+.code { position: relative; min-width: 0; }
+.code .label { font-family: var(--font-display); font-size: var(--step--1); color: var(--muted); margin-bottom: 0.3rem; }
+.code pre { margin: 0; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.85rem 1rem; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55; }
+.code button { position: absolute; top: 1.7rem; right: 0.45rem; font-family: var(--font-display); font-size: 0.75rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 0.15rem 0.55rem; cursor: pointer; }
+.code button:hover, .code button:focus-visible { border-color: var(--accent); color: var(--accent); }
+.codes { display: grid; gap: 1.1rem; }
+
+.fields { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; font-size: 0.94rem; }
+.fields dt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--accent); padding-top: 0.15rem; }
+.fields dd { margin: 0; min-width: 0; }
+
+.rules { display: grid; gap: 0.5rem; }
+.rule { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.92rem; }
+.rule > div { border-radius: 8px; padding: 0.45rem 0.7rem; min-width: 0; }
+.rule .yes { background: var(--good-soft); }
+.rule .no { background: var(--bad-soft); }
+.rule .yes::before { content: "✓ "; color: var(--good); font-weight: 700; }
+.rule .no::before { content: "✗ "; color: var(--bad); font-weight: 700; }
+.rule-name { font-family: var(--font-display); font-weight: 600; font-size: var(--step--1); color: var(--muted); margin-top: 0.4rem; }
+
+.pitfalls { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.55rem; }
+.pitfalls li::marker { color: var(--warn); }
+.note { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 0.7rem 0.95rem; border-radius: 0 8px 8px 0; font-size: 0.95rem; }
+
+footer { color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--line); padding-top: 1rem; }
+
+@media (max-width: 520px) {
+  .rule { grid-template-columns: 1fr; }
+  .fields { grid-template-columns: 1fr; }
+  .fields dd { margin-bottom: 0.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">KawmHmoob · data notes · 2026-10-30</div>
+  <h1>Training a model on Hmong data</h1>
+  <p class="lede">How to turn the Hmong↔English pairs already in the app into a training set, what "training" requires beyond the data, and how to run annotation work so its output can be trained on and sold.</p>
+  <nav class="toc" aria-label="Contents">
+    <a href="#meaning">What training means</a>
+    <a href="#needs">What you need</a>
+    <a href="#inventory">Your data</a>
+    <a href="#format">Record format</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#compute">Compute &amp; cost</a>
+    <a href="#eval">Evaluation</a>
+    <a href="#annotation">Annotation</a>
+    <a href="#pitfalls">Pitfalls</a>
+  </nav>
+</header>
+
+<section id="meaning">
+  <h2>What "training" means</h2>
+  <div class="prose">
+    <p>"Training" covers three very different jobs. The amount of data you have decides which one is open to you.</p>
+  </div>
+  <div class="table-box">
+    <table>
+      <thead><tr><th>Approach</th><th>What changes</th><th>Data needed</th><th>Fits you now?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prompting with examples</strong></td><td>Nothing. You paste 10–50 good pairs and your rules into the prompt.</td><td class="num">10–50</td><td><span class="chip good">Yes, today</span><br><span class="small muted">Your baseline. A trained model has to beat this.</span></td></tr>
+        <tr><td><strong>Fine-tuning</strong></td><td>An existing model's weights, either all of a small model or a small adapter (LoRA) on a large one.</td><td class="num">1k–100k pairs</td><td><span class="chip good">Yes</span><br><span class="small muted">Your ~4,800 pairs sit at the low end of this range.</span></td></tr>
+        <tr><td><strong>Pretraining from scratch</strong></td><td>Every weight, starting from random.</td><td class="num">billions of words</td><td><span class="chip bad">No</span><br><span class="small muted">Not realistic for any low-resource language on a startup budget.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="verdict">
+    <strong>Recommendation</strong>
+    <p>Fine-tune an existing model that already knows some Hmong. Meta's NLLB-200 translation model includes Hmong (<code>hmn_Latn</code>). Your data's job is to teach it your spelling rulings, your register and your dialect choices, not Hmong from zero.</p>
+  </div>
+</section>
+
+<section id="needs">
+  <h2>What you need</h2>
+  <p class="muted small">Tick these off as you go. Ticks are saved in this browser only.</p>
+  <ul class="checklist" id="checklist">
+    <li><input type="checkbox" id="need-data"><div class="body"><div class="head"><label for="need-data">Data you have the rights to use</label><span class="chip good">Have ~4,800 pairs</span></div><p class="small">Pairs in the app, plus written consent for anything about real people. The history shelf's Zong Vang account carries a family's testimony, so ask before it goes into a training set or a sold dataset.</p></div></li>
+    <li><input type="checkbox" id="need-guidelines"><div class="body"><div class="head"><label for="need-guidelines">Written guidelines</label><span class="chip warn">Partial</span></div><p class="small">Your rulings (yog, tau, muaj nyob, txoj kev, compounds joined) are already annotation guidelines. They live in <code>notes/2026-09-28-process-playbook.md</code> and in code comments. Collect them into one document with ✓/✗ examples.</p></div></li>
+    <li><input type="checkbox" id="need-test"><div class="body"><div class="head"><label for="need-test">A frozen test set</label><span class="chip bad">Missing</span></div><p class="small">About 300–500 reviewed sentences the model never trains on. Set it aside once and never change it, so scores stay comparable across runs.</p></div></li>
+    <li><input type="checkbox" id="need-model"><div class="body"><div class="head"><label for="need-model">A base model</label><span class="chip warn">To choose</span></div><p class="small">NLLB-200 (600M) for translation only. An open 7–8B model (Qwen 2.5, Llama 3.1 or newer) for chat-style tasks like explaining errors or generating practice sentences.</p></div></li>
+    <li><input type="checkbox" id="need-compute"><div class="body"><div class="head"><label for="need-compute">A GPU, or a hosted fine-tuning service</label><span class="chip bad">Missing</span></div><p class="small">Free Colab is enough for NLLB. A rented 24 GB GPU is enough for an 8B model with LoRA. See <a href="#compute">Compute &amp; cost</a>.</p></div></li>
+    <li><input type="checkbox" id="need-code"><div class="body"><div class="head"><label for="need-code">Export and training scripts</label><span class="chip bad">Missing</span></div><p class="small">One export script in the app repo (JS), then a Python training notebook using Hugging Face <code>transformers</code>, <code>peft</code> and <code>trl</code>.</p></div></li>
+    <li><input type="checkbox" id="need-eval"><div class="body"><div class="head"><label for="need-eval">An evaluation you trust</label><span class="chip bad">Missing</span></div><p class="small">An automatic score, plus checks for your own rulings, plus a fluent speaker reading a sample. See <a href="#eval">Evaluation</a>.</p></div></li>
+  </ul>
+</section>
+
+<section id="inventory">
+  <h2>Your data today</h2>
+  <div class="prose"><p>Counted from <code>src/data/</code> on 2026-10-30. Lessons and speak lessons still need counting; they mix several shapes and need a custom walker.</p></div>
+  <div class="table-box">
+    <table>
+      <thead><tr><th>Source</th><th>Pairs</th><th>Type</th><th>Status</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>vocabulary.js</code> words</td><td class="num">2,091</td><td>word → gloss</td><td><span class="chip good">Author</span></td><td class="small">Train, but cap the share. Short pairs drown out sentences. Split glosses on <code>' · '</code> (separate senses) and never on <code>';'</code> (synonyms).</td></tr>
+        <tr><td><code>vocabulary.js</code> examples</td><td class="num">1,540</td><td>sentence</td><td><span class="chip good">Author</span></td><td class="small">Train. Your best sentence-level data.</td></tr>
+        <tr><td><code>stories.js</code></td><td class="num">888</td><td>story line</td><td><span class="chip good">Author</span></td><td class="small">Train. Hold out one whole story for testing. Check consent for the history shelf.</td></tr>
+        <tr><td><code>pathSentences.js</code></td><td class="num">265</td><td>sentence</td><td><span class="chip warn">GPT, unreviewed</span></td><td class="small">Keep out of training until a speaker reviews it. Some also predate later rulings, for example <code>phooj ywg</code> written before compounds were joined on 2026-10-20.</td></tr>
+        <tr><td><code>pathSentences.js</code> <code>was</code> edits</td><td class="num">44</td><td>wrong → fixed</td><td><span class="chip good">Reviewed fixes</span></td><td class="small">Preference data (rejected vs. chosen). Use only the edits where the Hmong changed; some only fix the English.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="format">
+  <h2>Record format</h2>
+  <div class="prose">
+    <p>Keep one master file in a rich format with one JSON object per line (JSONL). Generate each trainer's format from it. The master record carries everything a client or a later you will ask about: where a pair came from, who checked it and under what licence.</p>
+  </div>
+  <div class="codes">
+    <div class="code"><div class="label">Master record: <code>dataset.jsonl</code>, one per line</div><button type="button" data-copy>Copy</button><pre>{"id": "vocab:animals-dog:ex",
+ "hmong": "Kuv tus aub hu ua Pearl.",
+ "english": "My dog is named Pearl.",
+ "kind": "sentence",
+ "source": "kawmhmoob/vocabulary.js",
+ "origin": "human",
+ "dialect": "unspecified",
+ "review": {"status": "reviewed", "by": "author", "date": "2026-09-21"},
+ "license": "kawmhmoob-internal",
+ "split": "train",
+ "release": "2026-10-30"}</pre></div>
+  </div>
+  <dl class="fields">
+    <dt>origin</dt><dd><code>human</code>, <code>llm-reviewed</code> or <code>llm-unreviewed</code>. Buyers will ask, and you'll want to filter on it.</dd>
+    <dt>dialect</dt><dd>White / Green / unspecified. Regional words like <code>aub</code>/<code>dev</code> are fine either way, but label the dialect so a client can filter.</dd>
+    <dt>review</dt><dd>Who checked it and when. Add a second reviewer here once you double-annotate.</dd>
+    <dt>split</dt><dd>Assigned once, by source (a whole story or a whole unit), never per line.</dd>
+    <dt>release</dt><dd>The dated version this record shipped in. Released versions never change; fixes go into the next release.</dd>
+  </dl>
+  <div class="prose"><p>Each trainer wants its own format. All three below are generated from the master file:</p></div>
+  <div class="codes">
+    <div class="code"><div class="label">Chat fine-tuning (OpenAI, TRL, Unsloth)</div><button type="button" data-copy>Copy</button><pre>{"messages": [
+  {"role": "system", "content": "Translate English to Hmong (RPA). Join compounds: phoojywg, tagkis, naghmo."},
+  {"role": "user", "content": "My dog is named Pearl."},
+  {"role": "assistant", "content": "Kuv tus aub hu ua Pearl."}]}</pre></div>
+    <div class="code"><div class="label">Translation model (NLLB)</div><button type="button" data-copy>Copy</button><pre>{"src_lang": "eng_Latn", "tgt_lang": "hmn_Latn",
+ "src": "My dog is named Pearl.",
+ "tgt": "Kuv tus aub hu ua Pearl."}</pre></div>
+    <div class="code"><div class="label">Preference pairs (DPO), from the <code>was</code> edits</div><button type="button" data-copy>Copy</button><pre>{"prompt": "Translate to Hmong: Thank you for your help.",
+ "chosen": "Ua tsaug rau koj txoj kev pab.",
+ "rejected": "Ua tsaug rau koj kev pab kuv."}</pre></div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <h2>Pipeline</h2>
+  <ol class="steps">
+    <li><div class="body"><strong>Export</strong><p class="small">Write one script, <code>scripts/export-training-data.mjs</code>. The data files are ES modules, so reuse the trick in <code>scripts/export-stories.mjs</code>: copy the file to a <code>.mjs</code>, <code>import()</code> it, then delete the copy.</p></div></li>
+    <li><div class="body"><strong>Normalise</strong><p class="small">Apply Unicode NFC, straighten curly quotes, collapse spaces, and apply later rulings to older text (join compounds). <em>Never</em> strip final letters: in RPA the last consonant is the tone (<code>b j v s g m d</code>), so <code>kub</code> and <code>kuv</code> are different words.</p></div></li>
+    <li><div class="body"><strong>Filter</strong><p class="small">Only records reviewed by a person go into training. Write unreviewed records to a separate file as an annotation queue.</p></div></li>
+    <li><div class="body"><strong>De-duplicate</strong><p class="small">Compare the normalised Hmong and English together. The same sentence often appears as a vocabulary example, in a lesson and in a path unit.</p></div></li>
+    <li><div class="body"><strong>Split by source</strong><p class="small">Assign about 80 / 10 / 10 (train / validation / test) by whole story or unit. Then freeze the test set.</p></div></li>
+    <li><div class="body"><strong>Convert</strong><p class="small">Generate the trainer format(s) from the master file. Never edit them by hand.</p></div></li>
+    <li><div class="body"><strong>Train a baseline</strong><p class="small">Run a short, cheap first pass, just to get a number to compare against.</p></div></li>
+    <li><div class="body"><strong>Evaluate</strong><p class="small">Compare it against the prompting baseline on the frozen test set.</p></div></li>
+    <li><div class="body"><strong>Annotate where it fails</strong><p class="small">The model's errors tell you what to annotate next. This loop is the business: each release targets the last model's weak spots.</p></div></li>
+  </ol>
+</section>
+
+<section id="compute">
+  <h2>Compute &amp; cost</h2>
+  <div class="prose"><p>Rough figures for about 5,000 short pairs. Rental prices and API rates change often, so check current pricing before budgeting.</p></div>
+  <div class="table-box">
+    <table>
+      <thead><tr><th>Route</th><th>Hardware</th><th>Time</th><th>Cost</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>NLLB-200 600M</strong>, full fine-tune</td><td>Free Colab T4 (16 GB), fp16, small batches</td><td class="num">&lt; 1 hr</td><td class="num">$0</td><td class="small">Translation only. You own the weights. The best first experiment.</td></tr>
+        <tr><td><strong>7–8B open model</strong>, QLoRA</td><td>One 24 GB GPU, rented (RunPod, Vast.ai, Lambda)</td><td class="num">1–4 hr</td><td class="num">~$1–5 / run</td><td class="small">Can translate, explain and generate. You own the adapter. Tools: TRL + PEFT, Unsloth, Axolotl.</td></tr>
+        <tr><td><strong>Hosted fine-tune API</strong></td><td>None. Upload JSONL.</td><td class="num">minutes–hours</td><td class="num">a few $ / run</td><td class="small">Easiest. You can't download the weights, and the provider's data terms apply to your dataset.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Most of the cost is the people checking data and outputs, not the GPU. Budget speaker review hours before GPU hours.</p>
+</section>
+
+<section id="eval">
+  <h2>Evaluation</h2>
+  <div class="prose">
+    <p><strong>Automatic score.</strong> Use chrF++ from <code>sacrebleu</code> on the frozen test set. It compares characters rather than whole words, which suits RPA, where one final letter changes the tone and the meaning. On a few hundred sentences, differences of 1–2 points are noise.</p>
+    <p><strong>Ruling checks.</strong> Turn each settled ruling into an automated test, and count violations in the model's output. This is the check that general benchmarks can't do for you:</p>
+  </div>
+  <div class="rules">
+    <div class="rule-name">No yog before an adjective</div>
+    <div class="rule"><div class="yes">Nws zoo heev.</div><div class="no">Nws yog zoo heev.</div></div>
+    <div class="rule-name">Age takes muaj</div>
+    <div class="rule"><div class="yes">Kuv muaj 20 xyoo.</div><div class="no">Kuv 20 xyoo.</div></div>
+    <div class="rule-name">Can't is verb + tsis tau</div>
+    <div class="rule"><div class="yes">Kuv mus tsis tau.</div><div class="no">Kuv tsis mus tau.</div></div>
+    <div class="rule-name">Compounds are joined</div>
+    <div class="rule"><div class="yes">phoojywg · tagkis · naghmo</div><div class="no">phooj ywg · tag kis · nag hmo</div></div>
+  </div>
+  <div class="prose">
+    <p><strong>Human check.</strong> Two fluent speakers each rate 100 outputs from 1 to 5 for meaning and for naturalness, without knowing which system produced them. Mix in the prompting baseline's outputs. If the fine-tune doesn't clearly beat the baseline, it isn't ready to ship.</p>
+  </div>
+</section>
+
+<section id="annotation">
+  <h2>Running annotation</h2>
+  <div class="prose">
+    <p><strong>The guidelines are the product.</strong> Clients pay for consistency. Every ruling becomes a guideline entry: the rule, ✓ and ✗ examples, the date and who decided. Any disagreement between annotators either cites an existing entry or becomes a new one.</p>
+    <p><strong>Double-annotate 10%.</strong> Two people label the same items without seeing each other's work. Track how often they agree. Falling agreement means a guideline is unclear, not that an annotator is bad.</p>
+    <p><strong>Gold items.</strong> Mix items with known answers into every annotator's queue. They score annotator accuracy without extra review work.</p>
+    <p><strong>Track origin honestly.</strong> Keep human-written, LLM-drafted-then-reviewed and LLM-unreviewed separate in every release. Models trained on unreviewed LLM output learn that LLM's mistakes, such as GPT calling <code>dev</code> "White Hmong".</p>
+    <p><strong>Consent and licence.</strong> Every contributor signs an agreement that covers ML training and resale. Voice recordings need their own consent. Stories about real people need consent from the people involved or their family.</p>
+    <p><strong>Ship releases with a datasheet.</strong> Each dated release lists counts by source, origin and dialect, how it was reviewed, known gaps and the licence. Released versions never change.</p>
+  </div>
+</section>
+
+<section id="pitfalls">
+  <h2>Pitfalls</h2>
+  <ul class="pitfalls">
+    <li><strong>Test leakage.</strong> Lines from one story in both train and test inflate the score. Split by source.</li>
+    <li><strong>Training on unreviewed text.</strong> The 265 path sentences are useful as an annotation queue, not as training data.</li>
+    <li><strong>Word lists swamping sentences.</strong> 2,091 single-word pairs teach short outputs. Cap them, or repeat sentence pairs more often.</li>
+    <li><strong>Mixed separators.</strong> <code>'big; large'</code> is one answer; <code>'four · hair'</code> is two senses and two records.</li>
+    <li><strong>Old text, new rulings.</strong> Sentences written before a ruling contradict it. Re-apply rulings during normalisation, or the model learns both forms.</li>
+    <li><strong>Dialect mixing without labels.</strong> The model will blend White and Green forms unless records say which is which.</li>
+  </ul>
+</section>
+
+<footer>Counts from <code>kawmHmoob-MOBILE/src/data</code>, 2026-10-30. Prices and model names change; recheck before you budget.</footer>
+
+</div>
+
+<script>
+(function () {
+  var KEY = 'kh-training-checklist';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  document.querySelectorAll('#checklist input[type=checkbox]').forEach(function (box) {
+    var li = box.closest('li');
+    if (saved[box.id]) { box.checked = true; li.classList.add('done'); }
+    box.addEventListener('change', function () {
+      li.classList.toggle('done', box.checked);
+      saved[box.id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.parentElement.querySelector('pre');
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      };
+      try { navigator.clipboard.writeText(pre.textContent).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

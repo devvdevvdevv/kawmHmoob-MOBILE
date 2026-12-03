@@ -4,13 +4,16 @@ import TabScreen from '../../src/components/TabScreen.jsx'
 import PageIntro from '../../src/components/ui/PageIntro.jsx'
 import Icon from '../../src/components/ui/Icon.jsx'
 import TodayCard from '../../src/components/home/TodayCard.jsx'
+import JourneyCard from '../../src/components/home/JourneyCard.jsx' // the app's order, one card (2026-11-26)
 import Footer from '../../src/components/Footer.jsx'
 import { useAuth } from '../../src/context/AuthContext.jsx'
 import { useProgress } from '../../src/hooks/useProgress.js'
 import { selectSession } from '../../src/context/ProgressContext.jsx'
 import { categories } from '../../src/data/vocabulary.js'
-import { allPhrases, getSpeakGroup } from '../../src/data/speak.js'
-import { pickOfTheDay } from '../../src/lib/daily.js'
+// Phrase of the day archived 2026-11-22. Restore these two with it:
+// import { allPhrases, getSpeakGroup } from '../../src/data/speak.js'
+// import { pickOfTheDay } from '../../src/lib/daily.js'
+import { practiceTopics, topicLessons, lessonIsReady } from '../../src/data/vocabPractice.js'
 import { levelFromPoints } from '../../src/lib/leveling.js'
 import { SPEAK_ENABLED } from '../../src/lib/launch.js'
 import Eyebrow from '../../src/components/ui/Eyebrow.jsx'
@@ -77,14 +80,30 @@ const explore = [
 export default function Home() {
   const { user } = useAuth()
   const progress = useProgress()
-  const { xp, streakData, vocabSchedule } = progress
+  // Was: const { xp, streakData, vocabSchedule } = progress — xp and streakData moved into
+  // WelcomeStats with the stat tiles, 2026-11-13.
+  const { vocabSchedule } = progress
   const { isPro } = useSubscription()
 
   const allWords = categories.flatMap((c) => c.words)
   const dueCount = selectSession(allWords, vocabSchedule).queue.length
+  // ⚠️ Phrase of the day ARCHIVED 2026-11-22 (see the card's comment below). Was:
   // Pronouns only — 2026-09-28 (author: "for phrase of the day, focus on the pronouns"). The group
   // is free, so the card never opens a paywall. Was: pickOfTheDay(allPhrases(), 'home-phrase')
-  const phrase = pickOfTheDay(getSpeakGroup('speak-grammar-pronouns')?.phrases || allPhrases(), 'home-phrase')
+  // const phrase = pickOfTheDay(getSpeakGroup('speak-grammar-pronouns')?.phrases || allPhrases(), 'home-phrase')
+
+  // The Vocab practice card that replaced it: the first topic, its next unfinished
+  // lesson that learners can open (recorded = lessonIsReady). All done → the topic page.
+  const practiceCard = (() => {
+    const topic = practiceTopics[0]
+    if (!topic) return null
+    const lessons = topicLessons(topic).filter(lessonIsReady)
+    const done = progress.completedLessons || []
+    const next = lessons.find((l) => !done.includes(l.id))
+    return next
+      ? { href: `/practice/${next.id}`, topic: topic.title, title: next.title, blurb: next.blurb, cta: 'Practice speaking it' }
+      : { href: `/practice/topic/${topic.id}`, topic: topic.title, title: topic.title, blurb: 'Every lesson done. Go again to keep them fresh.', cta: 'Practice again' }
+  })()
 
   // The path window on Home. It starts at the LAST COMPLETED unit rather than at
   // the first unfinished one, so a returning learner sees one ✓ above the unit
@@ -109,9 +128,15 @@ export default function Home() {
         <Eyebrow tone="accent" className="mb-3">{user.isGuest ? 'Welcome' : `Welcome back, ${user.username}`}</Eyebrow>
 
         <Text className="font-serif text-4xl text-stone-900 mb-3">Nyob zoo.</Text>
+        {/* ⚠️ THE WELCOME HOLDS THE STATS — 2026-11-13 (author: "I want the nyobzoo welcome
+            to be a stats holder that showcases, be a bit more interactive"). Four tappable
+            numbers, each opening the place it comes from. Same quiet wash, no hero card —
+            the 2026-10-25 "wayy to big … too vibecoded" rule (PageIntro.jsx).
+            Was the subtitle:
         <Text className="text-base font-medium text-stone-800 leading-relaxed">
           Learn to read, speak, and understand Hmong.
-        </Text>
+        </Text> */}
+        <WelcomeStats progress={progress} />
       </PageIntro>
 
       {/* ── The beginner path — FIRST, above everything else. ──────────────────
@@ -129,6 +154,28 @@ export default function Home() {
           ⚠️ A WINDOW, NOT THE WHOLE LIST. Home is a dashboard; nine unit rows
           would push everything else below the fold. PATH_PREVIEW is the size of
           that window — see the constant for why it starts where it does. */}
+      {/* ── YOUR JOURNEY — 2026-11-26 (author: "make the app more linear … Foundations, then
+          Paths, then Writing, then Reading, then Comprehension, then Conversations"). The order
+          as one card, current stage highlighted, one next-step button. Soft: nothing locked. */}
+      <JourneyCard progress={progress} />
+
+      {/* ⚠️ FOUNDATIONS BEFORE PATHS — 2026-11-26, the same request: the Vocab practice
+          (Foundations) card now comes FIRST, then the path's Continue card, matching the order.
+          Was: Continue (paths) here, and the Vocab practice card further down. */}
+      {SPEAK_ENABLED && practiceCard && (
+        <Link href={practiceCard.href} asChild>
+          <Pressable className="rounded-lg bg-cream-50 shadow-warm p-6 mb-4 active:opacity-90">
+            <Eyebrow className="mb-3">Vocab practice · {practiceCard.topic}</Eyebrow>
+            <Text className="font-serif text-3xl text-stone-900">{practiceCard.title}</Text>
+            <Text className="text-base font-medium text-stone-700 mt-2 mb-3">{practiceCard.blurb}</Text>
+            <View className="flex-row items-center gap-1.5">
+              <Text className="text-sm font-semibold text-clay-700">{practiceCard.cta}</Text>
+              <Icon name="arrowRight" size={16} tone="accent" />
+            </View>
+          </Pressable>
+        </Link>
+      )}
+
       <View className="mb-4">
         <ContinueCard progress={progress} hasPro={isPro} />
 
@@ -156,7 +203,13 @@ export default function Home() {
         */}
       </View>
 
-      {/* Phrase of the day — links into a Speak drill, so hide while Speak is off. */}
+      {/* ⚠️ PHRASE OF THE DAY ARCHIVED — 2026-11-22 (author: "archive phrase of the day,
+          and make it so that it goes into the Vocab speaking drills now"). It opened one
+          old pronoun Speak drill (/speak/<phraseId>); the Vocab practice lessons replaced
+          the drills (notes/2026-11-19-vocab-practice-skeleton.md). Its slot now holds
+          the VOCAB PRACTICE card below: same footprint, same look.
+          TO RESTORE: uncomment this block and `phrase` + its imports at the top of
+          Home, and remove the Vocab practice card.
       {SPEAK_ENABLED && phrase && (
         <Link href={`/speak/${phrase.id}`} asChild>
           <Pressable className="rounded-lg bg-cream-50 shadow-warm p-6 mb-4 active:opacity-90">
@@ -169,13 +222,22 @@ export default function Home() {
             </View>
           </Pressable>
         </Link>
-      )}
+      )} */}
+
+      {/* Vocab practice — 2026-11-22, in Phrase of the day's place. Opens the learner's
+          NEXT unfinished lesson (Kuv → Koj → Nws …); once all are done, the topic page.
+          Under Speak, so hidden while Speak is off, like the card it replaced. */}
+      {/* MOVED UP above the Continue card (2026-11-26, Foundations before Paths). Was here:
+      {SPEAK_ENABLED && practiceCard && ( <Link href={practiceCard.href} asChild> … </Link> )} */}
 
       {/* Stat tiles — borderless so they recede. */}
+      {/* ⚠️ MOVED INTO THE WELCOME — 2026-11-13. Streak and XP now head the page in
+          WelcomeStats; showing them twice on one screen was the duplicate.
+          TO RESTORE:
       <View className="flex-row gap-4 mb-4">
         <StatTile icon="flame" value={streakData.currentStreak} label="day streak" />
         <StatTile icon="star" value={xp} label="total XP" />
-      </View>
+      </View> */}
 
       {/* The two front doors — icon-chip CTAs. */}
       <View className="flex-row gap-4 mb-4">
@@ -236,6 +298,50 @@ export default function Home() {
   )
 }
 
+/**
+ * The four numbers on the welcome — 2026-11-13. Every one is a door:
+ *   streak  → today's words (doing them is what keeps a streak alive)
+ *   level   → the leaderboard, where XP is ranked; the bar is progress to the next level
+ *   known   → Words, where a word becomes "known"
+ *   units   → the whole path
+ * All derived from progress the app already stores — nothing new is recorded.
+ */
+function WelcomeStats({ progress }) {
+  const { xp = 0, streakData, vocabProgress = {} } = progress
+  const lv = levelFromPoints(xp)
+  const known = Object.values(vocabProgress).filter((v) => v === 'known').length
+  const units = livePath()
+  const done = units.filter((u) => isUnitComplete(u, progress)).length
+  const pct = lv.needed > 0 ? Math.min(100, Math.round((lv.into / lv.needed) * 100)) : 100
+  return (
+    <View className="flex-row gap-2">
+      <WelcomeStat to="/words/session" icon="flame" value={streakData?.currentStreak || 0} label="day streak" />
+      <WelcomeStat to="/leaderboard" icon="star" value={`Lv ${lv.level}`} label={`${xp} XP`} bar={pct} />
+      <WelcomeStat to="/words" icon="layers" value={known} label="words known" />
+      <WelcomeStat to="/path" icon="award" value={`${done}/${units.length}`} label="units" />
+    </View>
+  )
+}
+
+function WelcomeStat({ to, icon, value, label, bar = null }) {
+  return (
+    <Link href={to} asChild>
+      <Pressable className="flex-1 rounded-md bg-cream-50 px-1 py-2.5 items-center active:bg-cream-200">
+        <Icon name={icon} size={16} tone="accent" />
+        <Text className="font-serif text-xl text-stone-900 mt-1" numberOfLines={1}>{value}</Text>
+        <Text className="text-[11px] font-medium text-stone-600" numberOfLines={1}>{label}</Text>
+        {bar !== null && (
+          <View className="h-1 w-10/12 bg-cream-200 rounded-full overflow-hidden mt-1.5">
+            <View className="h-full bg-clay-600" style={{ width: `${bar}%` }} />
+          </View>
+        )}
+      </Pressable>
+    </Link>
+  )
+}
+
+// Kept for the commented TO RESTORE block above (stat tiles moved into WelcomeStats 2026-11-13).
+// eslint-disable-next-line no-unused-vars
 function StatTile({ icon, value, label }) {
   return (
     <View className="flex-1 rounded-md bg-cream-50 p-5 items-center">

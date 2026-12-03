@@ -4431,11 +4431,21 @@ const RAW_CATEGORIES = [
       // Added 2026-09-28 (author: add "vam", hope). Also numbers-vam (ten thousand) — the dictionary
       // lists both as numbered meanings. Example is Claude's, TODO-VERIFY.
       { id: 'verbs-vam', hmongRPA: 'vam', english: 'to hope — vam tias, to hope that', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv vam tias nws yuav tuaj.', english: 'I hope he will come.', source: 'ai' } },
-      { id: 'verbs-noj-mov', hmongRPA: 'noj mov', english: 'to eat, to have a meal (noj = eat + mov = food)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv noj mov.', english: 'I eat. / I am having a meal.' } },
-      { id: 'verbs-nyeem-ntawv', hmongRPA: 'nyeem ntawv', english: 'to read (nyeem = read + ntawv = writing)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nyeem ntawv.', english: 'I read.' } },
-      { id: 'verbs-sau-ntawv', hmongRPA: 'sau ntawv', english: 'to write (sau = write + ntawv = writing)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv sau ntawv.', english: 'I write.' } },
-      { id: 'verbs-mloog-lus', hmongRPA: 'mloog lus', english: 'to listen; to do as you are told (mloog = listen + lus = words)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv mloog lus.', english: 'I listen. / I do as I am told.' } },
-      { id: 'verbs-hais-lus', hmongRPA: 'hais lus', english: 'to speak, to talk (hais = say + lus = words)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv hais lus.', english: 'I speak.' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-noj-mov', hmongRPA: 'noj mov', english: 'to eat, to have a meal (noj = eat + mov = food)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv noj mov.', english: 'I eat. / I am having a meal.' } },
+      { id: 'verbs-noj-mov', hmongRPA: 'noj mov', english: 'to eat, to have a meal', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv noj mov.', english: 'I eat. / I am having a meal.' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-nyeem-ntawv', hmongRPA: 'nyeem ntawv', english: 'to read (nyeem = read + ntawv = writing)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nyeem ntawv.', english: 'I read.' } },
+      { id: 'verbs-nyeem-ntawv', hmongRPA: 'nyeem ntawv', english: 'to read', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nyeem ntawv.', english: 'I read.' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-sau-ntawv', hmongRPA: 'sau ntawv', english: 'to write (sau = write + ntawv = writing)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv sau ntawv.', english: 'I write.' } },
+      { id: 'verbs-sau-ntawv', hmongRPA: 'sau ntawv', english: 'to write', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv sau ntawv.', english: 'I write.' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-mloog-lus', hmongRPA: 'mloog lus', english: 'to listen; to do as you are told (mloog = listen + lus = words)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv mloog lus.', english: 'I listen. / I do as I am told.' } },
+      { id: 'verbs-mloog-lus', hmongRPA: 'mloog lus', english: 'to listen; to do as you are told', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv mloog lus.', english: 'I listen. / I do as I am told.' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-hais-lus', hmongRPA: 'hais lus', english: 'to speak, to talk (hais = say + lus = words)', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv hais lus.', english: 'I speak.' } },
+      { id: 'verbs-hais-lus', hmongRPA: 'hais lus', english: 'to speak, to talk', category: 'verbs', tags: ['verb', 'construction', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv hais lus.', english: 'I speak.' } },
       // ── ⚠️ VERB + NOUN EXPRESSIONS AS CARDS — 2026-10-20 ──────────────────
       //
       // Author: *"add the verb noun words to the flashcards"*. The Verb + Noun
@@ -4457,20 +4467,38 @@ const RAW_CATEGORIES = [
       // ⚠️ `nug lus` CARRIES THE AUTHOR'S OWN DOUBT. Their lesson note reads
       // "Check the most natural usage for the intended dialect and context", so
       // the doubt is written into the entry rather than lost in a lesson note.
-      { id: 'verbs-haus-dej', hmongRPA: 'haus dej', english: 'to drink water (haus = drink + dej = water)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv haus dej.', english: 'I drink water.' } },
-      { id: 'verbs-ua-haujlwm', hmongRPA: 'ua haujlwm', english: 'to work (ua = do + haujlwm = work, task)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ua haujlwm.', english: 'I work.' } },
-      { id: 'verbs-mloog-nkauj', hmongRPA: 'mloog nkauj', english: 'to listen to music (mloog = listen + nkauj = song, music)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv mloog nkauj.', english: 'I listen to music.' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-haus-dej', hmongRPA: 'haus dej', english: 'to drink water (haus = drink + dej = water)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv haus dej.', english: 'I drink water.' } },
+      { id: 'verbs-haus-dej', hmongRPA: 'haus dej', english: 'to drink water', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv haus dej.', english: 'I drink water.' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-ua-haujlwm', hmongRPA: 'ua haujlwm', english: 'to work (ua = do + haujlwm = work, task)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ua haujlwm.', english: 'I work.' } },
+      { id: 'verbs-ua-haujlwm', hmongRPA: 'ua haujlwm', english: 'to work', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ua haujlwm.', english: 'I work.' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-mloog-nkauj', hmongRPA: 'mloog nkauj', english: 'to listen to music (mloog = listen + nkauj = song, music)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv mloog nkauj.', english: 'I listen to music.' } },
+      { id: 'verbs-mloog-nkauj', hmongRPA: 'mloog nkauj', english: 'to listen to music', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv mloog nkauj.', english: 'I listen to music.' } },
       // ⚠️ saib TV — COMMENTED OUT 2026-10-20 (author: "comment out saib tv").
       // TO RESTORE: uncomment this line AND 'verbs-saib-tv' in u-verb-noun's
       // `words` list in path.js. The lesson verb-noun.js still teaches the
       // expression; only the card is gone.
       // { id: 'verbs-saib-tv', hmongRPA: 'saib TV', english: 'to watch TV (saib = watch + TV, borrowed as it stands)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv saib TV.', english: 'I watch TV.' } },
-      { id: 'verbs-tham-lus', hmongRPA: 'tham lus', english: 'to talk, to converse (tham = talk + lus = words, language)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv tham lus.', english: 'I talk.', source: 'ai' } },
-      { id: 'verbs-nug-lus', hmongRPA: 'nug lus', english: 'to ask a question (nug = ask + lus = words) — ⚠️ check the most natural usage for the dialect and context', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nug lus.', english: 'I ask a question.', source: 'ai' } },
-      { id: 'verbs-ntxuav-tais-diav', hmongRPA: 'ntxuav tais diav', english: 'to wash the dishes (ntxuav = wash + tais diav = bowls and spoons, the dishes)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntxuav tais diav.', english: 'I wash the dishes.', source: 'ai' } },
-      { id: 'verbs-ntxuav-khaub-ncaws', hmongRPA: 'ntxuav khaub ncaws', english: 'to do the laundry (ntxuav = wash + khaub ncaws = clothes)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntxuav khaub ncaws.', english: 'I do the laundry.', source: 'ai' } },
-      { id: 'verbs-ua-noj', hmongRPA: 'ua noj', english: 'to cook, to prepare food (ua = do + noj = eat)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ua noj.', english: 'I cook.', source: 'ai' } },
-      { id: 'verbs-thaij-duab', hmongRPA: 'thaij duab', english: 'to take a photo (thaij = take a photograph + duab = picture, image)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv thaij duab.', english: 'I take a photo.', source: 'ai' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-tham-lus', hmongRPA: 'tham lus', english: 'to talk, to converse (tham = talk + lus = words, language)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv tham lus.', english: 'I talk.', source: 'ai' } },
+      { id: 'verbs-tham-lus', hmongRPA: 'tham lus', english: 'to talk, to converse', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv tham lus.', english: 'I talk.', source: 'ai' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-nug-lus', hmongRPA: 'nug lus', english: 'to ask a question (nug = ask + lus = words) — ⚠️ check the most natural usage for the dialect and context', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nug lus.', english: 'I ask a question.', source: 'ai' } },
+      { id: 'verbs-nug-lus', hmongRPA: 'nug lus', english: 'to ask a question — ⚠️ check the most natural usage for the dialect and context', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nug lus.', english: 'I ask a question.', source: 'ai' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-ntxuav-tais-diav', hmongRPA: 'ntxuav tais diav', english: 'to wash the dishes (ntxuav = wash + tais diav = bowls and spoons, the dishes)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntxuav tais diav.', english: 'I wash the dishes.', source: 'ai' } },
+      { id: 'verbs-ntxuav-tais-diav', hmongRPA: 'ntxuav tais diav', english: 'to wash the dishes', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntxuav tais diav.', english: 'I wash the dishes.', source: 'ai' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-ntxuav-khaub-ncaws', hmongRPA: 'ntxuav khaub ncaws', english: 'to do the laundry (ntxuav = wash + khaub ncaws = clothes)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntxuav khaub ncaws.', english: 'I do the laundry.', source: 'ai' } },
+      { id: 'verbs-ntxuav-khaub-ncaws', hmongRPA: 'ntxuav khaub ncaws', english: 'to do the laundry', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntxuav khaub ncaws.', english: 'I do the laundry.', source: 'ai' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-ua-noj', hmongRPA: 'ua noj', english: 'to cook, to prepare food (ua = do + noj = eat)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ua noj.', english: 'I cook.', source: 'ai' } },
+      { id: 'verbs-ua-noj', hmongRPA: 'ua noj', english: 'to cook, to prepare food', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ua noj.', english: 'I cook.', source: 'ai' } },
+      // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
+      // { id: 'verbs-thaij-duab', hmongRPA: 'thaij duab', english: 'to take a photo (thaij = take a photograph + duab = picture, image)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv thaij duab.', english: 'I take a photo.', source: 'ai' } },
+      { id: 'verbs-thaij-duab', hmongRPA: 'thaij duab', english: 'to take a photo', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv thaij duab.', english: 'I take a photo.', source: 'ai' } },
 
       // ── From the author's list of 2026-10-07 ────────────────────────────────
       // Examples are the list's own, kept verbatim. Tagged 'unreviewed' like
@@ -5626,7 +5654,7 @@ exampleSentence: { hmong: 'Kuv nyuam qhuav tuaj.', english: 'I just came.' },
     emoji: '👤',
     words: [
       { id: 'pronouns-i', hmongRPA: 'kuv', english: 'I / me', category: 'pronouns', tags: ['pronoun', 'singular'], audioFile: 'grammar/pronouns/hmong-pronouns-kuv.mp3', exampleSentence: { hmong: 'Kuv yog Hmoob.', english: 'I am Hmong.' } },
-      { id: 'pronouns-you', hmongRPA: 'koj', english: 'you, one person', senses: [{ en: 'you, one person', context: 'pronouns' }, { en: 'your; yours', context: 'reading' }], category: 'pronouns', tags: ['pronoun', 'singular', 'reviewed'], audioFile: 'grammar/pronouns/hmong-pronouns-koj.mp3', exampleSentence: { hmong: 'Koj puas nyob zoo?', english: 'How are you?' } },
+      { id: 'pronouns-you', hmongRPA: 'koj', english: 'you, one person', senses: [{ en: 'you, one person', context: 'pronouns' }, { en: 'your; yours', context: 'reading' }], category: 'pronouns', tags: ['pronoun', 'singular', 'reviewed'], audioFile: 'grammar/pronouns/hmong-pronouns-koj.mp3', exampleSentence: { hmong: 'Koj nyob licas?', english: 'How are you?' } },
       // ⚠️ FIXED 2026-09-25 (author): "Nws hu ua Mim" → "Nws npe hu ua Mim" — the name needs npe.
       { id: 'pronouns-he-she', hmongRPA: 'nws', english: 'he; she; it', category: 'pronouns', tags: ['pronoun', 'singular', 'reviewed'], audioFile: 'grammar/pronouns/hmong-pronouns-nws.mp3', exampleSentence: { hmong: 'Nws lub npe hu ua Mim.', english: 'Her name is Mim.' } },
       { id: 'pronouns-we-two', hmongRPA: 'wb', english: 'we two (you and I)', category: 'pronouns', tags: ['pronoun', 'dual'], audioFile: 'grammar/pronouns/hmong-pronouns-wb.mp3', exampleSentence: { hmong: 'Wb mus tom khw ua ke.', english: 'The two of us go to the market together.', source: 'ai' } },
@@ -6211,8 +6239,8 @@ words: [
       // same string with two glosses would put two correct answers in the same
       // quiz — the duplicate-answer bug from notes/51. The lesson teaches the
       // dual sense; the word bank drills the word.
-      { id: 'greetings-hello', hmongRPA: 'nyob zoo', english: 'hello / stay well', category: 'greetings', tags: ['greeting', 'farewell', 'phrase'], audioFile: 'grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-nyob-zoo.mp3', exampleSentence: { hmong: 'Nyob zoo, koj puas nyob zoo?', english: 'Hello, how are you?' } },
-      { id: 'greetings-how-are-you', hmongRPA: 'koj puas nyob zoo?', english: 'how are you?', category: 'greetings', tags: ['greeting', 'question', 'phrase'], audioFile: 'grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-koj-puas-nyob-zoo.mp3' },
+      { id: 'greetings-hello', hmongRPA: 'nyob zoo', english: 'hello / stay well', category: 'greetings', tags: ['greeting', 'farewell', 'phrase'], audioFile: 'grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-nyob-zoo.mp3', exampleSentence: { hmong: 'Nyob zoo, koj nyob licas?', english: 'Hello, how are you?' } },
+      { id: 'greetings-how-are-you', hmongRPA: 'koj nyob licas?', english: 'how are you?', category: 'greetings', tags: ['greeting', 'question', 'phrase'], audioFile: null /* 2026-11-26: was the koj-puas-nyob-zoo clip; the line is now koj nyob licas, re-record */ },
       { id: 'greetings-i-am-well', hmongRPA: 'kuv nyob zoo', english: 'I am well', category: 'greetings', tags: ['greeting', 'phrase'], audioFile: 'grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-kuv-nyob-zoo.mp3' },
       { id: 'greetings-thank-you', hmongRPA: 'ua tsaug', english: 'thank you', category: 'greetings', tags: ['courtesy', 'phrase'], audioFile: 'grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-ua-tsaug.mp3' },
       { id: 'greetings-goodbye', hmongRPA: 'sib ntsib dua', english: 'see you again / goodbye', category: 'greetings', tags: ['farewell', 'phrase', 'reciprocal'], audioFile: 'grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-sib-ntsib-dua.mp3' },
@@ -9219,6 +9247,156 @@ words: [
 //
 // Guide: learning/feature-logic/splitting-vocab-sets-guide.md
 export const SET_SPLITS = [
+  // ⚠️ HIGH-FREQUENCY VERBS, SPLIT — 2026-11-25 (author: "separate the vocab grammar words.
+  // High-frequency verbs: separate everything after nyiam; vam and everything else goes into
+  // other verb categories"). This OVERRIDES the "fundamentals are not split" note above, at
+  // the author's request. Unlike the other splits, the later parts are their OWN sets with
+  // their own id and title (the part-level `id` / `title`, see applySplits), not "Verbs 2/3":
+  //   verbs          High-Frequency Verbs   txuas … nyiam (32), unchanged id, so progress and
+  //                                         the Core Verbs path unit stay as they are
+  //   verb-phrases   Verb Phrases: Verb + Noun   noj mov, haus dej, ua haujlwm … (15)
+  //   verbs-more     More Verbs                  vam, tsuj, tsuj raug, tsawv, mag, tom, yeej (7)
+  // Word ids are unchanged. Path units that use the moved words list the new sets
+  // (u-verb-noun → verb-phrases; u-siab → verbs-more for vam). Both new sets stay FREE
+  // (vocabAccess.js), as their words were. TO UNDO: delete this entry.
+  {
+    id: 'verbs',
+    parts: [
+      { words: [
+        'verbs-connect', 'verbs-ce', 'verbs-meet', 'verbs-check-on', 'verbs-have', 'verbs-read', 'verbs-write',
+        'verbs-learn', 'verbs-say', 'verbs-tell', 'verbs-ask', 'verbs-txog', 'verbs-kom', 'verbs-answer',
+        'verbs-explain', 'verbs-sit', 'verbs-stand', 'verbs-open', 'verbs-close', 'verbs-flip', 'verbs-go',
+        'verbs-talk', 'verbs-let', 'verbs-release', 'verbs-see', 'verbs-look', 'verbs-watch', 'verbs-eat',
+        'verbs-drink', 'verbs-come', 'verbs-make', 'verbs-like',
+      ] },
+      { id: 'verb-phrases', title: 'Verb Phrases: Verb + Noun', emoji: '🔗',
+        blurb: 'Everyday actions said as a verb plus its object: noj mov, haus dej, ua haujlwm.', words: [
+        'verbs-noj-mov', 'verbs-nyeem-ntawv', 'verbs-sau-ntawv', 'verbs-mloog-lus', 'verbs-hais-lus',
+        'verbs-haus-dej', 'verbs-ua-haujlwm', 'verbs-mloog-nkauj', 'verbs-tham-lus', 'verbs-nug-lus',
+        'verbs-ntxuav-tais-diav', 'verbs-ntxuav-khaub-ncaws', 'verbs-ua-noj', 'verbs-thaij-duab', 'verbs-yos-noj',
+      ] },
+      { id: 'verbs-more', title: 'More Verbs', emoji: '➕',
+        blurb: 'Further action verbs beyond the high-frequency set: to hope, step on, grab, bite, win.', words: [
+        'verbs-vam', 'verbs-tsuj', 'verbs-tsuj-raug', 'verbs-tsawv', 'verbs-mag', 'verbs-tom-bite', 'verbs-yeej-win',
+      ] },
+    ],
+  },
+  // ⚠️ BIG NON-CORE SETS, SPLIT BY MEANING — 2026-11-26 (author: "separate the vocab categories a
+  // bit for the flashcards … anything big, but not main: the free ones, family, anything
+  // pertaining to main vocab (verbs, nouns, conjunctions…) do not, but misc things you can",
+  // "by meaning"). The six non-core, non-free sets of 25+ words; each part is its OWN named set
+  // (part-level id / title, see applySplits). The first part keeps the original id, so the set's
+  // existing progress, theme slot and links stay attached. Word ids unchanged. No path unit uses
+  // these six sets. Reading Support, family and the core grammar sets are NOT split.
+  {
+    id: 'cooking',
+    parts: [
+      { title: 'Cooking: Methods', blurb: 'How food is prepared: cutting, chopping, boiling, frying, steaming, wrapping.', words: [
+        'cook-hlais', 'cook-suam', 'cook-txhoov', 'cook-tsuav', 'cook-zom', 'cook-hau', 'cook-kib', 'cook-nthua',
+        'cook-cub', 'cook-ci', 'cook-qhwv', 'cook-kauv', 'cook-pleev', 'wbs-qha', 'wbs-npo', 'wbs-tshau',
+      ] },
+      { id: 'cooking-seasonings', title: 'Cooking: Seasonings & Ingredients', emoji: '🧂',
+        blurb: 'Salt, sugar, sauces, pepper and ginger, plus a few kitchen ingredients.', words: [
+        'cook-ntsev', 'cook-piam-thaj', 'cook-piam-nuas', 'cook-nab-pas', 'cook-fwj-txob', 'cook-kua-dub',
+        'cook-kua-liab', 'cook-kua-txob', 'cook-qhiav', 'wbs-txauj', 'wbs-phuas', 'wbs-ntxhib', 'wbs-tshais',
+      ] },
+    ],
+  },
+  {
+    id: 'geography',
+    parts: [
+      { title: 'Geography: Continents', blurb: 'The continents and world regions: Asia, the Americas, Europe, Africa.', words: [
+        'geo-tebchaws-loj', 'geo-asias', 'geo-exsias', 'geo-amelika', 'geo-amelika-qaum-teb',
+        'geo-amelika-qab-teb', 'geo-yawp', 'geo-afivkas', 'geo-australia',
+      ] },
+      { id: 'geography-water', title: 'Geography: Water', emoji: '🌊',
+        blurb: 'Oceans, rivers, bays and beaches, and water drying up.', words: [
+        'geo-cheeb-tsam', 'geo-ntug-hiav-txwv', 'geo-kwj-deg', 'geo-dej-huv', 'geo-phab-ntug-dej-loj',
+        'geo-pas-dej', 'geo-hiav-txwv', 'geo-tus-dej', 'geo-chaw-lim-dej', 'wbs-nqhuab',
+      ] },
+      { id: 'geography-land', title: 'Geography: Land & Terrain', emoji: '⛰️',
+        blurb: 'Hills, forests, jungle and desert, highlands and steep ground.', words: [
+        'misc-toj', 'misc-hav-zoov', 'gen-zoov-nujtxeeg', 'gen-suab-puam', 'gen-qabntug',
+        'wbs-yaj-sab', 'wbs-nqha', 'wbs-ntxhab',
+      ] },
+    ],
+  },
+  {
+    id: 'tools-household',
+    parts: [
+      { title: 'Tools: Kitchen & Dining', blurb: 'Pots, pans, plates, bowls, spoons and cups.', words: [
+        'tools-laujkaub', 'tools-yias', 'tools-phiab', 'tools-phaj', 'tools-diav', 'tools-rawg',
+        'tools-khob', 'tools-laugcam', 'tools-tshob', 'tools-tais',
+      ] },
+      { id: 'tools-home', title: 'Tools: Home & Bedding', emoji: '🛏️',
+        blurb: 'Brooms, mats, blankets, pillows, boxes, and parts of the house.', words: [
+        'tools-khaubrhuab', 'tools-cilaug', 'tools-nyias', 'tools-tog', 'tools-lev', 'tools-pam',
+        'tools-hau-ncoo', 'misc-lub-xauv', 'gen-vijtsam', 'misc-thawv', 'wbs-vij-tsam', 'wbs-nplauv',
+        'wbs-ntxaij', 'wbs-nqaj', 'wbs-nthee',
+      ] },
+      { id: 'tools-farm', title: 'Tools: Farm, Fire & Work', emoji: '⛏️',
+        blurb: 'Hoes, knives, traps and nets, machines, and the fire: charcoal, soot, embers.', words: [
+        'tools-tshuab', 'tools-cov-cuab-yeej', 'tools-cuab', 'tools-hlau', 'tools-riam', 'tools-khais',
+        'wbs-ntxiab', 'wbs-vas', 'wbs-thee', 'wbs-ncaig', 'wbs-nkhawb', 'wbs-hluav',
+      ] },
+    ],
+  },
+  {
+    id: 'body-health',
+    parts: [
+      { title: 'Senses & Body Actions', blurb: 'Breathing, hearing, touching and smelling; coughing, sneezing, yawning.', words: [
+        'body-ua-pa', 'body-hnoos', 'body-hnov-tau', 'body-mloog', 'body-hnov', 'body-khawb', 'body-tshee',
+        'body-tsw-qab', 'body-chwv', 'body-rua-lo', 'body-lub-cev', 'wbs-ncia', 'wbs-txham', 'wbs-ntsos',
+        'wbs-nyooj', 'wbs-hnya',
+      ] },
+      { id: 'body-health-marks', title: 'Injuries & Skin', emoji: '🩹',
+        blurb: 'Scars, cuts, bruises and healing; skin, dandruff and an upset stomach.', words: [
+        'body-kiav', 'gen-hiav', 'body-txhab', 'body-lab', 'body-doog', 'body-ntaiv', 'body-thoj',
+        'wbs-phis', 'wbs-phaws', 'wbs-taub-teg', 'wbs-nqawm',
+      ] },
+    ],
+  },
+  {
+    id: 'war-conflict',
+    parts: [
+      { title: 'War: The Basics', blurb: 'War and peace, the enemy, invasion, and what war is fought with.', words: [
+        'war-rog', 'war-tsov-rog', 'war-kev-tsov-rog', 'war-kev-thaj-yeeb', 'war-tseb-tua-nrog', 'war-npoos',
+        'war-phom', 'war-kaus-mom', 'war-caws-foob-pob', 'misc-xib-xub', 'war-yeeb-ncuab', 'war-kev-dag-nyob',
+      ] },
+      { id: 'war-fighting', title: 'War: Fighting & Combat', emoji: '⚔️',
+        blurb: 'Attacking, defending, retreating and winning; combat and combatants.', words: [
+        'war-tawm-tsam', 'war-sib-tawm-tsam', 'war-tawm-khiav', 'war-tua', 'war-tshum-rom', 'war-tua-rog',
+        'war-yeej-rog', 'war-thim-rog', 'war-sib-ntaus', 'war-sib-tua', 'war-tshum', 'war-vov',
+        'war-tiv-thaiv', 'war-tsoo', 'war-neeg-sib-taus', 'war-kev-sib-ntaus', 'war-kev-sib-tua',
+      ] },
+      { id: 'war-ranks', title: 'War: Soldiers & Ranks', emoji: '🎖️',
+        blurb: 'Soldiers, the army, and the ranks from corporal to general.', words: [
+        'war-tub-rog', 'war-thawj-tub-rog', 'war-phauj-rog', 'war-tswv-tsoom', 'war-tswv-tsev-phom-ntev',
+        'war-tswv-tsev-rog', 'war-tswv-rog-hluas', 'war-tswv-pab', 'war-thawj-tub', 'war-tsoom-rog',
+      ] },
+    ],
+  },
+  {
+    id: 'weapons',
+    parts: [
+      { title: 'Weapons: Blades & Bows', blurb: 'Bows, crossbows and arrows; swords, daggers, sickles and spears.', words: [
+        'wpn-cuab-yeej-tsov-rog', 'wpn-hneev', 'wpn-hneev-tshuam', 'wpn-ntaub-hneev', 'wpn-xub-hneev',
+        'wpn-hmuv-txhais', 'wpn-bav-hneev', 'wpn-riam-hlob', 'wpn-riam-rhais', 'wpn-riam-txiav', 'wpn-txuas',
+        'wpn-tuam-tsuam', 'wpn-hnub-riam', 'wpn-txiav', 'wpn-hais', 'wbs-hmuv',
+      ] },
+      { id: 'weapons-blunt', title: 'Weapons: Clubs & Striking', emoji: '🔨',
+        blurb: 'Clubs, canes, mallets and sledgehammers, slingshots, and striking.', words: [
+        'wpn-maum-nphoo', 'wpn-chiav', 'wpn-tsum-chiav', 'wpn-hlob', 'wpn-qws', 'wpn-rhaub', 'wpn-rhom',
+        'wpn-ntaus', 'wpn-rhaub-tsoo',
+      ] },
+      { id: 'weapons-firearms', title: 'Weapons: Guns & Explosives', emoji: '💥',
+        blurb: 'Handguns, rifles and bullets; gunpowder, bombs, landmines and blasts.', words: [
+        'wpn-phom-luv', 'wpn-phom-ntev', 'wpn-phom-hluav-taws', 'wpn-phom-cua', 'wpn-mos-txwv',
+        'wpn-tshuaj-phom', 'wpn-laib-miv', 'wpn-pob-rhaub', 'wpn-tshuav-taws', 'wpn-ntsaj', 'wpn-tso-laib-miv',
+        'wpn-phas', 'wpn-ntsoog', 'wpn-hluav-taws', 'wpn-ua-pa-taws',
+      ] },
+    ],
+  },
   {
     id: 'animals',
     parts: [
@@ -9400,16 +9578,24 @@ function applySplits(raw) {
     const byId = new Map(cat.words.map((w) => [w.id, w]))
     const placed = new Set()
     const parts = split.parts.map((p, i) => {
-      const partId = i === 0 ? cat.id : `${cat.id}-${i + 1}`
+      // + a part's own `id` / `title` / `emoji` (2026-11-25, the verbs split): such a part is
+      // its OWN set ("More Verbs"), not "<title> 2". The first part keeps the original title
+      // when it has no title of its own and no sibling is numbered.
+      const partId = p.id || (i === 0 ? cat.id : `${cat.id}-${i + 1}`)
+      const named = split.parts.some((x) => x.title)
       const words = p.words.map((id) => byId.get(id)).filter(Boolean)
       words.forEach((w) => placed.add(w.id))
       return {
         ...cat,
         id: partId,
+        ...(p.emoji ? { emoji: p.emoji } : {}),
         // `title` on the split entry overrides a long original (2026-09-25).
-        title: `${split.title || cat.title} ${i + 1}`,
+        // Was always: `${split.title || cat.title} ${i + 1}`
+        title: p.title || (named ? cat.title : `${split.title || cat.title} ${i + 1}`),
         description: p.blurb || cat.description,
-        tier: i === 0 ? 'primary' : 'secondary',
+        // A first part keeps its set's own tier (2026-11-26: war / weapons / geography were
+        // secondary before their split and stay so). Was: i === 0 ? 'primary' : 'secondary'
+        tier: i === 0 && !SECONDARY_SETS.has(cat.id) ? 'primary' : 'secondary',
         splitOf: cat.id,
         part: i + 1,
         words: words.map((w) => ({ ...w, category: partId })),
@@ -9465,7 +9651,7 @@ const CATEGORY_THEMES = [
     emoji: '🔤',
     blurb: 'Free, always. The small words every Hmong sentence is built from.',
     ids: [
-      'pronouns', 'yog-to-be', 'names', 'demonstratives', 'possession', 'adjective-grammar', 'classifiers', /* 'classifier-inventory' — Bisang, commented out 2026-09-30 */ 'common-nouns', 'verbs', 'sentence-structure', 'noun-purpose',
+      'pronouns', 'yog-to-be', 'names', 'demonstratives', 'possession', 'adjective-grammar', 'classifiers', /* 'classifier-inventory' — Bisang, commented out 2026-09-30 */ 'common-nouns', 'verbs', 'verb-phrases', 'verbs-more' /* + the verbs split, 2026-11-25 */, 'sentence-structure', 'noun-purpose',
       'tense-markers', 'tau-uses', 'tau-examples', 'grammar', 'negation', 'answering', 'question-words', 'conjunctions', 'rau-uses', 'txhais-uses', /* 'cuab-uses' — commented out 2026-09-30 */ 'intensifiers', 'intensifiers-uncommon', 'so-then', 'reciprocals',  // txhais-uses + intensifiers added 2026-09-30
        // tau-uses added 2026-09-26
       'quantifiers', /* 'measure-words' — Bisang, commented out 2026-09-30 */ 'locations-prepositions', 'discourse-particles',
@@ -9518,7 +9704,7 @@ const CATEGORY_THEMES = [
     emoji: '🍲',
     blurb: 'What is on the table, what grows in the garden, and how it is cooked.',
     ids: [
-      'food', 'drinks', 'cooking',
+      'food', 'drinks', 'cooking', 'cooking-seasonings' /* split 2026-11-26 */,
       'agriculture-foodstuffs', 'agriculture-foodstuffs-2', 'agriculture-foodstuffs-3',
     ],
   },
@@ -9527,7 +9713,7 @@ const CATEGORY_THEMES = [
     title: 'Nature & Animals',
     emoji: '🌿',
     blurb: 'Animals, weather, plants and the land.',
-    ids: ['animals', 'animals-2', 'animals-3', 'weather', 'nature', 'botany', 'geography'],
+    ids: ['animals', 'animals-2', 'animals-3', 'weather', 'nature', 'botany', 'geography', 'geography-water', 'geography-land' /* split 2026-11-26 */],
   },
   {
     id: 'home',
@@ -9535,7 +9721,7 @@ const CATEGORY_THEMES = [
     emoji: '🏠',
     blurb: 'The house, what is in it, and the places around town.',
     ids: [
-      'household-rooms', 'housing', 'tools-household',
+      'household-rooms', 'housing', 'tools-household', 'tools-home', 'tools-farm' /* split 2026-11-26 */,
       'buildings', 'buildings-2', 'buildings-3', 'places', 'directions',
     ],
   },
@@ -9553,7 +9739,7 @@ const CATEGORY_THEMES = [
     blurb: 'Head to foot, inside and out — and the compounds Hmong builds them from.',
     ids: [
       'human-anatomy-face', 'human-anatomy-upper-body',
-      'human-anatomy-lower-body', 'body-health', 'human-anatomy-internal-organs',
+      'human-anatomy-lower-body', 'body-health', 'body-health-marks' /* split 2026-11-26 */, 'human-anatomy-internal-organs',
     ],
   },
   {
@@ -9563,7 +9749,7 @@ const CATEGORY_THEMES = [
     blurb: 'Where Hmong people live, the wider world, and art, history and travel.',
     ids: [
       'countries', 'countries-2', 'countries-3', 'ethnicities',
-      'vehicles-travel', 'arts-culture', 'war-conflict', 'weapons',  // weapons added 2026-09-30
+      'vehicles-travel', 'arts-culture', 'war-conflict', 'war-fighting', 'war-ranks', 'weapons', 'weapons-blunt', 'weapons-firearms',  // weapons added 2026-09-30; parts added with the 2026-11-26 split
     ],
   },
   // ⚠️ Theme commented out with its sets, 2026-09-30.
@@ -9606,7 +9792,11 @@ const CATEGORY_THEMES = [
 // it exclusive to path"). A set listed here is left out of categoryGroups, which is what the
 // Words tab, the quiz menu and the sentence builder's set list read. Its cards stay in
 // `categories`: the dictionary, word taps and the path unit (getCategory) still find them.
-export const PATH_ONLY_CATEGORIES = new Set(['common-nouns'])
+// + 'sentence-structure' — 2026-11-23 (author: "comment out How a Sentence Is Built vocab"):
+// hidden from the Words tab (and the quiz menu / builder set list); path unit
+// u-sentence-structure still uses it, so the set itself stays. TO RESTORE: remove it here.
+// Was: new Set(['common-nouns'])
+export const PATH_ONLY_CATEGORIES = new Set(['common-nouns', 'sentence-structure'])
 
 // Resolve ids → category objects, drop ids that don't exist, and sweep any
 // category nobody assigned into a final "More" group so it stays reachable.

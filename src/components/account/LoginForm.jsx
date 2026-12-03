@@ -41,6 +41,13 @@ export default function LoginForm() {
       <View className="rounded-md bg-cream-50 p-6 gap-4">
         <Field label="Email" value={email} onChange={setEmail} keyboardType="email-address" autoCapitalize="none" />
         <PasswordField label="Password" value={password} onChange={setPassword} />
+        {/* Forgot password — 2026-11-22 (author). Carries the typed email over so it
+            isn't typed twice. See app/forgot-password.jsx. */}
+        <Link href={email.trim() ? `/forgot-password?email=${encodeURIComponent(email.trim())}` : '/forgot-password'} asChild>
+          <Pressable className="self-end -mt-2" accessibilityRole="link">
+            <Text className="text-sm text-clay-700 underline">Forgot password?</Text>
+          </Pressable>
+        </Link>
         {error && (
           <View className="rounded bg-red-100 px-3 py-2">
             <Text className="text-sm text-red-900">{error}</Text>

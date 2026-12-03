@@ -33,6 +33,10 @@ const stubClient = {
     signInWithPassword: () => stubResult('auth.signInWithPassword'),
     signUp: () => stubResult('auth.signUp'),
     signOut: () => stubResult('auth.signOut'),
+    // Forgot password (2026-11-22): fail gracefully without an env, like the rest.
+    resetPasswordForEmail: () => stubResult('auth.resetPasswordForEmail'),
+    verifyOtp: () => stubResult('auth.verifyOtp'),
+    updateUser: () => stubResult('auth.updateUser'),
     onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
   },
   from: (table) => ({

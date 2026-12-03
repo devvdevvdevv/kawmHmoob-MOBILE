@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react' // + useEffect for the ?tab= deep link (2026-11-25)
 import { View, Text, Pressable } from 'react-native'
-import { Link } from 'expo-router'
+import { Link, useLocalSearchParams } from 'expo-router' // + useLocalSearchParams (2026-11-25)
 import TabScreen from '../../src/components/TabScreen.jsx'
 import PageIntro from '../../src/components/ui/PageIntro.jsx'
 import InfoModal from '../../src/components/common/InfoModal.jsx'
@@ -15,6 +15,7 @@ import {
   FREE_LESSON_COUNT,
 } from '../../src/data/speakLessons.js'
 import { isAdmin } from '../../src/lib/admin.js'
+import { practiceTopics, topicLessons, lessonIsReady } from '../../src/data/vocabPractice.js'
 import { wordFamilies } from '../../src/data/wordFamilies.js'
 // import { pickOfTheDay } from '../../src/lib/daily.js' // daily phrase, commented out 2026-08-29
 import { useProgress } from '../../src/hooks/useProgress.js'
@@ -66,20 +67,43 @@ const TABS = [
   // 'conversations' first AND default — see above. It holds guided lessons and
   // NOTHING else: mixing drills in was what made the flagship hard to find.
   { id: 'conversations', label: 'Conversations' },
+  // ⚠️ VOCAB REPLACES DRILLS — 2026-11-19 (author: "This vocab speaking will
+  // replace the drills section. Archive the current drills, do not delete them").
+  // Vocab Practice = topics → sections → lessons, src/data/vocabPractice.js.
+  // Guide: notes/2026-11-19-vocab-practice-skeleton.md.
+  { id: 'practice', label: 'Vocab' },
+  // 🗄️ ARCHIVED — the old Drills tab. Hidden from learners, still shown to ADMINS
+  // as "Old drills" (see ARCHIVED_DRILLS_TAB below) so both can be tested side
+  // by side. Nothing behind it was deleted: the cards, /speak/group/[groupId],
+  // and the phrase/grammar groups in src/data/speak.js all still exist.
+  // TO RESTORE FOR EVERYONE: uncomment this line and change `tab === 'drills' && admin`
+  // below back to `tab === 'drills'`.
+  //
   // ⚠️ ONE TAB FOR BOTH CATEGORIES — 2026-10-23. Was two: 'phrases' and
   // 'grammar'. Same activity, split by subject, two cards a tab.
-  { id: 'drills', label: 'Drills' },
+  // { id: 'drills', label: 'Drills' },
   // Labelled 'Alphabet' because the tab holds consonants, vowels AND tones —
   // 'Tones' undersold two thirds of it. The id stays 'tones': it is the key
   // for byCategory(), counts and the render branch, and is never displayed.
   { id: 'tones', label: 'Alphabet' },
 ]
 
+// Admin-only, appended last so learners' tab order is unchanged. See above.
+const ARCHIVED_DRILLS_TAB = { id: 'drills', label: 'Old drills' }
+
 export default function Speak() {
 
-  const [tab, setTab] = useState('conversations')
+  // Opens on Vocab (Foundations) — 2026-11-26, the "more linear" order: Foundations comes first,
+  // Conversations last. Was: useState('conversations')
+  const [tab, setTab] = useState('practice')
+  // ?tab=<id> opens a tab directly — 2026-11-25, so Foundations' alphabet card can open the
+  // Alphabet tab ('tones') as the pronunciation lab. Same idea as Reference's ?tab=.
+  const { tab: tabParam } = useLocalSearchParams()
+  useEffect(() => {
+    if (tabParam && TABS.some((t) => t.id === String(tabParam))) setTab(String(tabParam))
+  }, [tabParam])
   const { voice, setVoice } = useVoicePrefs()
-  const { completedSteps } = useProgress()
+  const { completedSteps, completedLessons = [] } = useProgress()
   const { user } = useAuth()
   const admin = isAdmin(user)
   const { isPro } = useSubscription()
@@ -122,7 +146,8 @@ export default function Speak() {
   const byCategory = (c) => speakGroups.filter((g) => g.category === c)
   const phraseGroups = byCategory('phrases')
   const grammarGroups = byCategory('grammar')
-  const toneGroups = byCategory('tones')
+  // Unused since the tone drills became families (2026-11-22); kept for a restore.
+  // const toneGroups = byCategory('tones')
 
   // The Alphabet tab's letter drills, split by what they teach. `kind` is set
   // where the families are derived (src/data/wordFamilies.js) from the Reference
@@ -134,14 +159,24 @@ export default function Speak() {
   const letterFamilies = {
     consonant: wordFamilies.filter((f) => f.kind === 'consonant'),
     vowel: wordFamilies.filter((f) => f.kind === 'vowel'),
+    tone: wordFamilies.filter((f) => f.kind === 'tone'), // one tone on every vowel, 2026-11-22
   }
+
+  // Vocab Practice: lessons a learner can open (recorded ones; admins see all).
+  const practiceLessonCount = practiceTopics
+    .flatMap((t) => topicLessons(t))
+    .filter((l) => admin || lessonIsReady(l)).length
+  const tabs = admin ? [...TABS, ARCHIVED_DRILLS_TAB] : TABS
 
   const counts = {
     // The COURSE length, not the category count — "3" would undersell a shelf
     // of 200 lessons behind a handful of category cards.
     conversations: speakLessons.length,
+    practice: practiceLessonCount,
     drills: phraseGroups.length + grammarGroups.length,
-    tones: toneGroups.length + wordFamilies.length,
+    // The Cim-name tone groups aren't shown any more; the tone drills are families now
+    // (2026-11-22). Was: toneGroups.length + wordFamilies.length
+    tones: wordFamilies.length,
   }
 
   return (
@@ -206,7 +241,7 @@ export default function Speak() {
       ───────────────────────────────────────────────────────────────────── */}
 
       <SegmentedTabs
-        tabs={TABS.map((t) => ({ ...t, count: counts[t.id] }))}
+        tabs={tabs.map((t) => ({ ...t, count: counts[t.id] }))}
         value={tab}
         onChange={setTab}
       />
@@ -235,11 +270,30 @@ export default function Speak() {
         </>
       )}
 
-      {/* ══ DRILLS — phrases AND grammar, one list ════════════════════════ */}
+      {/* ══ VOCAB PRACTICE — replaces Drills, 2026-11-19 ═════════════════ */}
+      {/* One card per TOPIC (Pronouns…). The topic screen holds its sections
+          (First / Second / Third person) and their lessons. */}
+      {tab === 'practice' && (
+        <>
+          <SectionHeading
+            title="Say it, then use it"
+            blurb="A few words at a time. Hear them, say them, then quick checks."
+          />
+          <View className="gap-3">
+            {practiceTopics.map((topic) => (
+              <PracticeTopicCard key={topic.id} topic={topic} completedLessons={completedLessons} isPro={isPro} admin={admin} />
+            ))}
+          </View>
+        </>
+      )}
+
+      {/* ══ DRILLS — 🗄️ ARCHIVED 2026-11-19, admin-only ═══════════════════ */}
+      {/* Was `tab === 'drills'`. Learners can't reach this tab any more (it is
+          not in TABS); the `&& admin` is a second lock in case they could. */}
       {/* Phrase groups first, then grammar: a greeting is a whole utterance and
           a better place to start than a pronoun in isolation. Both still come
           from byCategory(), so the order here is the only thing deciding it. */}
-      {tab === 'drills' && (
+      {tab === 'drills' && admin && (
         <>
           <SectionHeading
             title="Say it yourself"
@@ -257,6 +311,13 @@ export default function Speak() {
       {/* ══ TONES & WORDS ══════════════════════════════════════════════════ */}
       {tab === 'tones' && (
         <>
+          {/* ⚠️ TONES + VOWELS — 2026-11-22 (author: "for the eight tones within the alphabet
+              drill, add the tones + vowels, and comment out the current tones. For each tone,
+              have the user see the tone on every vowel … like in reference, but include the
+              record / playback feature"). One drill per tone, each with that tone on all 13
+              vowels, on the family screen (tiles + hear + record + play back + compare).
+              Built in src/data/wordFamilies.js (toneFamilies, kind 'tone').
+              Was (the Cim-name tone drill, speak.js group 'speak-tones'):
           <SectionHeading
             title="The tones"
             blurb="Tone carries meaning. Start here — always free."
@@ -264,6 +325,16 @@ export default function Speak() {
           <View className="gap-3 mb-8">
             {toneGroups.map((g) => (
               <GroupCard key={g.id} group={g} completedSteps={completedSteps} isPro={isPro} />
+            ))}
+          </View>
+          */}
+          <SectionHeading
+            title="The tones"
+            blurb="Each tone on every vowel. Hear it, say it, play yourself back. Always free."
+          />
+          <View className="gap-3 mb-8">
+            {letterFamilies.tone.map((f) => (
+              <FamilyCard key={f.id} family={f} completedSteps={completedSteps} />
             ))}
           </View>
 
@@ -297,6 +368,7 @@ export default function Speak() {
                 ))}
               </View>
 
+              {/* (Foundations link sits at the very end of this tab, below the vowels.) */}
               <SectionHeading
                 title="Vowels"
                 blurb="The middle of every syllable, on its own."
@@ -306,6 +378,18 @@ export default function Speak() {
                   <FamilyCard key={f.id} family={f} completedSteps={completedSteps} />
                 ))}
               </View>
+
+              {/* → FOUNDATIONS, as a footnote — 2026-11-25 (author agreed to "Speak → Alphabet:
+                  at the bottom, 'Learn them step by step, with listening checks' → Foundations").
+                  This tab is the free pronunciation lab; Foundations is the guided course.
+                  A quiet text link at the very end, never a card. */}
+              <Link href="/practice/topic/pronouns" asChild>
+                <Pressable className="self-center mt-6 mb-2 py-1" hitSlop={6} accessibilityRole="link">
+                  <Text className="text-xs font-semibold text-clay-700 underline text-center">
+                    Learn them step by step, with listening checks →
+                  </Text>
+                </Pressable>
+              </Link>
             </>
           )}
         </>
@@ -404,6 +488,39 @@ function CategoryCard({ category, completedSteps, isPro, admin = false }) {
             <Text className="text-xs text-stone-500">
               {locked ? `${total} lessons · Pro` : `${done}/${total} lessons`}
             </Text>
+          </View>
+        </View>
+        <Icon name="arrowRight" size={18} tone="muted" />
+      </Pressable>
+    </Link>
+  )
+}
+
+/**
+ * A Vocab Practice TOPIC (e.g. Pronouns) — the door into /practice/topic/[id].
+ * Same anatomy as CategoryCard so the Speak tabs read as one design.
+ * Progress counts lessons finished (ProgressContext.completedLessons), over
+ * the lessons this viewer can open.
+ */
+function PracticeTopicCard({ topic, completedLessons, isPro, admin }) {
+  const lessons = topicLessons(topic).filter((l) => admin || lessonIsReady(l))
+  const done = lessons.filter((l) => completedLessons.includes(l.id)).length
+  const locked = !topic.free && !isPro
+  if (lessons.length === 0) return null
+  return (
+    <Link href={`/practice/topic/${topic.id}`} asChild>
+      <Pressable className="rounded-md bg-cream-50 shadow-warm flex-row items-center gap-4 p-5 active:bg-cream-100">
+        <View className="h-12 w-12 rounded-full bg-clay-600/12 items-center justify-center">
+          {locked ? <Icon name="lock" size={20} tone="muted" /> : <Text className="text-2xl">{topic.emoji}</Text>}
+        </View>
+        <View className="flex-1">
+          <Text className="font-serif text-lg text-stone-900">{topic.title}</Text>
+          <Text className="text-sm text-stone-600 mt-0.5" numberOfLines={2}>{topic.blurb}</Text>
+          <View className="flex-row items-center gap-3 mt-2">
+            <View className="h-1.5 w-24 bg-cream-200 rounded-full overflow-hidden">
+              <View className="h-full bg-clay-600" style={{ width: `${(done / lessons.length) * 100}%` }} />
+            </View>
+            <Text className="text-xs text-stone-500">{done}/{lessons.length} lessons</Text>
           </View>
         </View>
         <Icon name="arrowRight" size={18} tone="muted" />

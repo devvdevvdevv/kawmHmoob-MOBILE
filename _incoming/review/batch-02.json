@@ -1,0 +1,402 @@
+[
+  {
+    "id": "misc-txawj",
+    "word": "txawj",
+    "gloss": "to know how to, to be able to",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Nws txawj ua zaub mov qab.",
+    "english": "She knows how to cook delicious food.",
+    "ok": null
+  },
+  {
+    "id": "misc-ua-ib-siab",
+    "word": "ua ib siab",
+    "gloss": "to make up one's mind; to steel oneself",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv ua ib siab pib dua tshiab.",
+    "english": "I made up my mind to start again.",
+    "ok": null
+  },
+  {
+    "id": "misc-ua-txuj",
+    "word": "ua txuj",
+    "gloss": "to pretend, to put on an act",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Nws ua txuj tias nws tsis paub.",
+    "english": "She pretended that she didn't know.",
+    "ok": null
+  },
+  {
+    "id": "misc-xav",
+    "word": "xav",
+    "gloss": "want; wish · think; believe; suppose · miss; long for",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv xav kawm lus Hmoob ntxiv.",
+    "english": "I want to learn more Hmong.",
+    "ok": null
+  },
+  {
+    "id": "phr-kwv-yees",
+    "word": "kwv yees",
+    "gloss": "to estimate, to reckon — \"kwv yees li\", about or roughly",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv kwv yees tias nws muaj peb caug xyoo.",
+    "english": "I estimate that he is thirty years old.",
+    "ok": null
+  },
+  {
+    "id": "phr-nco-txog",
+    "word": "nco txog",
+    "gloss": "to remember, to think of",
+    "set": "reading-mind",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv nco txog kuv pog txhua hnub.",
+    "english": "I think of my grandmother every day.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-khiav",
+    "word": "khiav",
+    "gloss": "to run",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Nws khiav ncig lub pas dej txhua tagkis.",
+    "english": "They run around the lake every morning.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-lub-dav-hlau",
+    "word": "lub dav hlau",
+    "gloss": "airplane; plane",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Lub dav hlau yuav tsaws rau Lub Nroog Minneapolis yav tav su.",
+    "english": "The airplane will land in Minneapolis in the afternoon.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-lub-maus-taus",
+    "word": "lub maus taus",
+    "gloss": "motorcycle",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Nws caij lub maus taus mus ua haujlwm txhua tagkis.",
+    "english": "They ride a motorcycle to work every morning.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-lub-nkoj",
+    "word": "lub nkoj",
+    "gloss": "boat; ship",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Peb caij lub nkoj hla lub pas dej thaum ntuj sov.",
+    "english": "We take a boat across the lake in summer.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-lub-npav",
+    "word": "lub npav",
+    "gloss": "bus",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv caij lub npav mus hauv nroog thaum sawv ntxov.",
+    "english": "I take the bus into the city in the morning.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-lub-tsheb",
+    "word": "lub tsheb",
+    "gloss": "car; vehicle",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Peb tsav lub tsheb mus tom khw.",
+    "english": "We drive the car to the store.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-lub-tsheb-kauj-vab",
+    "word": "lub tsheb kauj vab",
+    "gloss": "bicycle",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Tus ntxhais caij lub tsheb kauj vab mus kawm ntawv.",
+    "english": "The girl rides a bicycle to school.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-lub-tsheb-nqaj-hlau",
+    "word": "lub tsheb nqaj hlau",
+    "gloss": "train",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Lub tsheb nqaj hlau tuaj txog ntawm qhov chaw nres tsheb raws sijhawm.",
+    "english": "The train arrived at the station on time.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-lub-tsheb-ntiav",
+    "word": "lub tsheb ntiav",
+    "gloss": "taxi",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Peb hu lub tsheb ntiav thaum peb tsis muaj tsheb.",
+    "english": "We call a taxi when we do not have a car.",
+    "ok": null
+  },
+  {
+    "id": "vehicle-taug-kev",
+    "word": "taug kev",
+    "gloss": "to walk; to travel on foot",
+    "set": "vehicles-travel",
+    "where": "u-verb-noun (unit 7, FREE)",
+    "hmong": "Kuv taug kev mus tom khw vim nws nyob ze kuv tsev.",
+    "english": "I walk to the store because it is close to my house.",
+    "ok": null
+  },
+  {
+    "id": "yog-los-yog",
+    "word": "los yog",
+    "gloss": "or",
+    "set": "yog-to-be",
+    "where": "u-yog (unit 8)",
+    "hmong": "Koj puas xav haus dej los yog kas fes?",
+    "english": "Do you want to drink water or coffee?",
+    "ok": null
+  },
+  {
+    "id": "yog-to-be-he-she-is",
+    "word": "nws yog",
+    "gloss": "he / she is",
+    "set": "yog-to-be",
+    "where": "u-yog (unit 8)",
+    "hmong": "Nws yog kuv tus muam.",
+    "english": "She is my sister.",
+    "ok": null
+  },
+  {
+    "id": "yog-to-be-is-not",
+    "word": "tsis yog",
+    "gloss": "is not / no",
+    "set": "yog-to-be",
+    "where": "u-yog (unit 8)",
+    "hmong": "Nws tsis yog kuv tus kwv.",
+    "english": "He is not my younger brother.",
+    "ok": null
+  },
+  {
+    "id": "yog-to-be-you-are",
+    "word": "koj yog",
+    "gloss": "you are",
+    "set": "yog-to-be",
+    "where": "u-yog (unit 8)",
+    "hmong": "Koj yog kuv tus phooj ywg.",
+    "english": "You are my friend.",
+    "ok": null
+  },
+  {
+    "id": "demonstratives-here",
+    "word": "ntawm no",
+    "gloss": "here",
+    "set": "demonstratives",
+    "where": "u-this-that (unit 11)",
+    "hmong": "Koj nyob ntawm no puas tau?",
+    "english": "Can you stay here?",
+    "ok": null
+  },
+  {
+    "id": "demonstratives-that",
+    "word": "ntawd",
+    "gloss": "that; those — over there, at a distance",
+    "set": "demonstratives",
+    "where": "u-this-that (unit 11)",
+    "hmong": "Tus ntawd yog leej twg?",
+    "english": "Who is that?",
+    "ok": null
+  },
+  {
+    "id": "demonstratives-that-near-you",
+    "word": "ko",
+    "gloss": "that; those — near or next to something or someone",
+    "set": "demonstratives",
+    "where": "u-this-that (unit 11)",
+    "hmong": "Koj muab phau ntawv ko rau kuv.",
+    "english": "Give me that book near you.",
+    "ok": null
+  },
+  {
+    "id": "demonstratives-there",
+    "word": "ntawm ntawd",
+    "gloss": "there",
+    "set": "demonstratives",
+    "where": "u-this-that (unit 11)",
+    "hmong": "Nws nyob ntawm ntawd tos peb.",
+    "english": "He is there waiting for us.",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-also",
+    "word": "tsis tas li ntawd",
+    "gloss": "also, in addition to that",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Nws kawm ntawv, tsis tas li ntawd nws ua haujlwm.",
+    "english": "She studies, and in addition, she works.",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-because-short",
+    "word": "vim",
+    "gloss": "because; due to",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Kuv nyob hauv tsev vim nag los.",
+    "english": "I stay home because it is raining.",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-even-though",
+    "word": "txawm ... los",
+    "gloss": "even though, although",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Txawm nag los, peb tseem mus.",
+    "english": "Even though it rains, we still go.",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-if",
+    "word": "yog hais tias",
+    "gloss": "if — the usual way to say it; clearer than yog alone",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Yog hais tias nag los, peb nyob tsev.",
+    "english": "If it rains, we will stay home.",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-just-in-case",
+    "word": "ib tsam",
+    "gloss": "just in case, or else",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Nqa lub kaus, ib tsam yuav los nag.",
+    "english": "Take an umbrella, in case it rains.",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-only",
+    "word": "tsuas ... xwb",
+    "gloss": "only",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Kuv tsuas haus dej xwb.",
+    "english": "I only drink water.",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-or-short",
+    "word": "lossis",
+    "gloss": "or",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Koj xav haus dej lossis kua txiv?",
+    "english": "Do you want water or juice?",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-that-short",
+    "word": "tias",
+    "gloss": "that — complementizer after say, know, think, believe",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Kuv paub tias nws nyob tom tsev.",
+    "english": "I know that she is at home.",
+    "ok": null
+  },
+  {
+    "id": "conjunctions-whereas",
+    "word": "hos",
+    "gloss": "whereas",
+    "set": "conjunctions",
+    "where": "u-conjunctions (unit 13)",
+    "hmong": "Kuv nyiam tshuaj yej, hos nws nyiam kas fes.",
+    "english": "I like tea, whereas she likes coffee.",
+    "ok": null
+  },
+  {
+    "id": "question-words-how",
+    "word": "li cas?",
+    "gloss": "how?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Qhov no hais li cas?",
+    "english": "How do you say this?",
+    "ok": null
+  },
+  {
+    "id": "question-words-how-come",
+    "word": "ua cas?",
+    "gloss": "why? how come?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Ua cas koj tsis tuaj?",
+    "english": "Why didn't you come?",
+    "ok": null
+  },
+  {
+    "id": "question-words-how-is-it",
+    "word": "zoo li cas?",
+    "gloss": "what does it look like? how is it? — asking how something is, or how it looks",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj nyob zoo li cas?",
+    "english": "How are you doing?",
+    "ok": null
+  },
+  {
+    "id": "question-words-how-many",
+    "word": "pes tsawg?",
+    "gloss": "how much / how many? — goes BEFORE the noun, where a number would go (verb + pes tsawg + n",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj muaj pes tsawg tus menyuam?",
+    "english": "How many children do you have?",
+    "ok": null
+  },
+  {
+    "id": "question-words-how-much-degree",
+    "word": "npaum li cas?",
+    "gloss": "how much? to what degree? — \"kim npaum li cas?\", how expensive?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Lub tsho no kim npaum li cas?",
+    "english": "How expensive is this shirt?",
+    "ok": null
+  },
+  {
+    "id": "question-words-or-not",
+    "word": "los tsis",
+    "gloss": "or not — an either/or question: \"mus los tsis mus?\"",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj mus los tsis mus?",
+    "english": "Are you going or not?",
+    "ok": null
+  },
+  {
+    "id": "question-words-what",
+    "word": "dab tsi?",
+    "gloss": "what?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj tab tom ua dab tsi?",
+    "english": "What are you doing?",
+    "ok": null
+  }
+]

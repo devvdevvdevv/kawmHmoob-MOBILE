@@ -1,0 +1,242 @@
+[
+  {
+    "id": "phr-raug-foob",
+    "word": "raug foob",
+    "gloss": "to be charged; to be sued",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Nws raug foob vim ua txhaum cai.",
+    "english": "He was charged with breaking the law.",
+    "ok": null
+  },
+  {
+    "id": "phr-raug-ntes",
+    "word": "raug ntes",
+    "gloss": "to be arrested, to be caught",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Tus tub sab raug ntes naghmo.",
+    "english": "The thief was arrested last night.",
+    "ok": null
+  },
+  {
+    "id": "phr-rooj-plaub",
+    "word": "rooj plaub",
+    "gloss": "a legal case; a trial",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Rooj plaub yuav pib tagkis.",
+    "english": "The trial will begin tomorrow.",
+    "ok": null
+  },
+  {
+    "id": "phr-sib-cav",
+    "word": "sib cav",
+    "gloss": "to argue, to contend",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Ob tus kwv tij sib cav txog nyiaj.",
+    "english": "The two brothers argued about money.",
+    "ok": null
+  },
+  {
+    "id": "phr-tim-khawv",
+    "word": "tim khawv",
+    "gloss": "testimony; a witness",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Tim khawv hais qhov nws pom.",
+    "english": "The witness described what was seen.",
+    "ok": null
+  },
+  {
+    "id": "phr-tsev-hais-plaub",
+    "word": "tsev hais plaub",
+    "gloss": "a court, a courthouse",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Lawv mus rau tsev hais plaub.",
+    "english": "They went to the courthouse.",
+    "ok": null
+  },
+  {
+    "id": "phr-tshaj-announce",
+    "word": "tshaj",
+    "gloss": "to spread, to broadcast, to announce information (verb) — \"tshaj tawm\", to announce or pub",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Lawv tshaj tawm cov xov xwm tshiab.",
+    "english": "They broadcast the new news.",
+    "ok": null
+  },
+  {
+    "id": "phr-tub-ceev-xwm",
+    "word": "tub ceev xwm",
+    "gloss": "police; a police officer",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Ib tus tub ceev xwm tuaj lawm.",
+    "english": "A police officer has arrived.",
+    "ok": null
+  },
+  {
+    "id": "phr-txhais-translate",
+    "word": "txhais",
+    "gloss": "to translate; to interpret (verb) · to mean; to explain — \"txhais li cas?\", what does it m",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Koj puas txhais tau cov lus no?",
+    "english": "Can you translate these words?",
+    "ok": null
+  },
+  {
+    "id": "phr-txiav-txim",
+    "word": "txiav txim",
+    "gloss": "to decide, to judge; to pass sentence",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Tus kws txiav txim yuav txiav txim.",
+    "english": "The judge will decide.",
+    "ok": null
+  },
+  {
+    "id": "phr-ua-ke",
+    "word": "ua ke",
+    "gloss": "together, at the same time",
+    "set": "reading-time",
+    "where": "Reading Support",
+    "hmong": "Peb noj mov ua ke txhua hmo.",
+    "english": "We eat together every evening.",
+    "ok": null
+  },
+  {
+    "id": "phr-vaj-loog-kingdom",
+    "word": "vaj loog",
+    "gloss": "a kingdom; a realm or domain (noun)",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Lub vaj loog ntawd loj heev.",
+    "english": "That kingdom is very large.",
+    "ok": null
+  },
+  {
+    "id": "phr-yuam-cev",
+    "word": "yuam cev",
+    "gloss": "to rape; to force oneself on someone",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Txoj cai txwv tsis pub yuam cev.",
+    "english": "The law forbids sexual assault.",
+    "ok": null
+  },
+  {
+    "id": "rv-cas",
+    "word": "cas",
+    "gloss": "how; why; what kind of, depending on construction (interrogative word) · vim li cas = why ",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Vim li cas koj tsis tuaj?",
+    "english": "Why didn't you come?",
+    "ok": null
+  },
+  {
+    "id": "rv-cav",
+    "word": "cav",
+    "gloss": "argue; dispute; contend (verb) · claim; maintain; assert (verb)",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Lawv cav txog qhov teeb meem no.",
+    "english": "They argued about this issue.",
+    "ok": null
+  },
+  {
+    "id": "rv-ntsa",
+    "word": "ntsa",
+    "gloss": "wall (noun) · cliff; steep wall-like surface (noun) — ⚠ phab ntsa = wall (compound noun)",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Muaj ntsa siab nyob ntawm no.",
+    "english": "There is a high wall here.",
+    "ok": null
+  },
+  {
+    "id": "rv-phab",
+    "word": "phab",
+    "gloss": "side (noun) · wall, especially in phab ntsa (compound-noun element) · party; side; faction",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Nws sawv ntawm phab tsev.",
+    "english": "He is standing beside the house.",
+    "ok": null
+  },
+  {
+    "id": "rv-rooj",
+    "word": "rooj",
+    "gloss": "table (noun) · rooj plaub = legal case; lawsuit; trial (compound noun)",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Muaj ib lub rooj nyob hauv chav.",
+    "english": "There is a table in the room.",
+    "ok": null
+  },
+  {
+    "id": "rv-tsi",
+    "word": "tsi",
+    "gloss": "what (interrogative word) · anything; something in indefinite or negative constructions (i",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Koj xav noj tsi?",
+    "english": "What do you want to eat?",
+    "ok": null
+  },
+  {
+    "id": "rv-twg",
+    "word": "twg",
+    "gloss": "which; what; where; who, depending on construction (interrogative word) · qhov twg = where",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Koj xav mus qhov twg?",
+    "english": "Where do you want to go?",
+    "ok": null
+  },
+  {
+    "id": "rv-zej",
+    "word": "zej",
+    "gloss": "community; neighborhood; village area (noun) · zej zog = community; society; neighborhood ",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Cov neeg hauv zej sib pab.",
+    "english": "People in the community help each other.",
+    "ok": null
+  },
+  {
+    "id": "rw-kos-scrape",
+    "word": "kos",
+    "gloss": "to scrape, to graze — a glancing scrape",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Nws ntog thiab kos caj npab.",
+    "english": "He fell and scraped his arm.",
+    "ok": null
+  },
+  {
+    "id": "rw-tom-kos",
+    "word": "tom kos",
+    "gloss": "over there, on that side",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Nws nyob tom kos.",
+    "english": "He is over there.",
+    "ok": null
+  },
+  {
+    "id": "rw-yuam",
+    "word": "yuam",
+    "gloss": "to force, to compel",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Tsis txhob yuam kuv.",
+    "english": "Do not force me.",
+    "ok": null
+  }
+]

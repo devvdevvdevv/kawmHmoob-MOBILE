@@ -67,10 +67,13 @@ function tok(theme, name) {
 // /learn/... keeps "Learn" active, and /quiz or /notebook keep "Vocabulary"
 // active. Mirrors the web PrimaryNav match() functions. `ind` is the --c-* token
 // for the active indicator accent (resolved per theme).
+// ⚠️ SPEAK BEFORE LEARN — 2026-11-26 (author: "make the app more linear … Foundations for the
+// alphabet and pronunciation, then Paths …"). Foundations lives under Speak (its Vocab tab), and
+// Paths under Learn, so Speak now comes first. Was: Home, Learn, Speak, Words, Reference.
 const SECTIONS = [
   { id: 'home', to: '/', label: 'Home', icon: HomeIcon, ind: '--c-stone-700', match: (p) => p === '/' },
-  { id: 'learn', to: '/learn', label: 'Learn', icon: BookIcon, ind: '--c-seafoam-500', match: (p) => p.startsWith('/learn') },
   { id: 'speak', to: '/speak', label: 'Speak', icon: MicIcon, ind: '--c-clay-600', match: (p) => p.startsWith('/speak') },
+  { id: 'learn', to: '/learn', label: 'Learn', icon: BookIcon, ind: '--c-seafoam-500', match: (p) => p.startsWith('/learn') },
   // Tab opens the Words hub (the richer daily-practice page); the category grid
   // stays at /vocabulary, reached from the hub's "Browse words" tile.
   { id: 'vocabulary', to: '/words', label: 'Words', icon: CardsIcon, ind: '--c-blush-500', match: (p) => ['/vocabulary', '/words', '/quiz', '/notebook', '/review', '/search', '/reading'].some((r) => p.startsWith(r)) },
@@ -78,7 +81,8 @@ const SECTIONS = [
 ]
 
 // Screens where the nav bar should be hidden (full-screen flows).
-const HIDE_ON = ['/login', '/onboarding']
+// '/forgot-password' added 2026-11-22: it's part of signing in, like /login.
+const HIDE_ON = ['/login', '/onboarding', '/forgot-password']
 
 // The persistent bottom navigation. Rendered ONCE by the root layout (see
 // app/_layout.jsx), so it floats over every screen in the app rather than

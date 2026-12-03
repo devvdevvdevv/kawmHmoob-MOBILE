@@ -127,28 +127,41 @@ export default function SpeakFamily() {
       {allDone && (
         <View className="rounded-md bg-emerald-100 px-4 py-3 mb-5">
           <Text className="text-sm font-semibold text-emerald-800">
-            You have practised every letter in this family. Tap any tile to go over one again.
+            {/* `unit` (2026-11-22): tone drills hold syllables, not letters. */}
+            You have practised every {family.kind === 'tone' ? 'syllable' : 'letter'} in this family. Tap any tile to go over one again.
           </Text>
         </View>
       )}
 
       {/* THE CHOOSER */}
-      <Text className="font-serif text-xl text-stone-900">Pick a letter</Text>
+      {/* "Pick a syllable" for the tone drills (2026-11-22). Was: Pick a letter */}
+      <Text className="font-serif text-xl text-stone-900">{family.kind === 'tone' ? 'Pick a syllable' : 'Pick a letter'}</Text>
       <Text className="text-sm font-medium text-stone-600 mb-3">Tap one to hear it. Green ones are practised.</Text>
       <View className="flex-row flex-wrap gap-2 mb-6">
         {words.map((w, i) => {
           const isCurrent = i === index
           const isDone = completedSteps.includes(w.id)
+          // ⚠️ TILES RESTYLED — 2026-11-22 (author: "letter tiles look plain"). Bigger,
+          // a firm border with a thicker bottom edge so each reads as a key you press
+          // (the same look as the Vocab practice chips), more contrast against the page,
+          // and the current letter clearly the darkest thing in the grid.
+          // ⚠️ Only shades tailwind.config.js defines: emerald has 100/200/500/700/800,
+          // NOT 300, and an undefined shade compiles to no class at all, silently.
+          // Was:
+          //   current 'min-w-[60px] items-center rounded-md px-3 py-3 bg-clay-600 active:opacity-80'
+          //   done    'min-w-[60px] items-center rounded-md px-3 py-3 bg-emerald-100 active:opacity-80'
+          //   other   'min-w-[60px] items-center rounded-md px-3 py-3 bg-cream-50 active:bg-cream-100'
+          //   labels  'font-serif text-xl text-cream-50' / '…text-emerald-800' / '…text-stone-900'
           const tile = isCurrent
-            ? 'min-w-[60px] items-center rounded-md px-3 py-3 bg-clay-600 active:opacity-80'
+            ? 'min-w-[68px] items-center rounded-lg px-3.5 py-3 border-2 border-b-4 border-clay-700 bg-clay-600 active:opacity-80'
             : isDone
-              ? 'min-w-[60px] items-center rounded-md px-3 py-3 bg-emerald-100 active:opacity-80'
-              : 'min-w-[60px] items-center rounded-md px-3 py-3 bg-cream-50 active:bg-cream-100'
+              ? 'min-w-[68px] items-center rounded-lg px-3.5 py-3 border-2 border-b-4 border-emerald-500 bg-emerald-100 active:opacity-80'
+              : 'min-w-[68px] items-center rounded-lg px-3.5 py-3 border-2 border-b-4 border-cream-400 bg-cream-50 active:bg-cream-100'
           const label = isCurrent
-            ? 'font-serif text-xl text-cream-50'
+            ? 'font-serif text-2xl text-cream-50'
             : isDone
-              ? 'font-serif text-xl text-emerald-800'
-              : 'font-serif text-xl text-stone-900'
+              ? 'font-serif text-2xl text-emerald-800'
+              : 'font-serif text-2xl text-stone-900'
           return (
             <Pressable key={w.id} onPress={() => choose(i)} className={tile} accessibilityRole="button" accessibilityLabel={`Letter ${w.hmong}`}>
               <Text className={label}>{w.hmong}</Text>
@@ -159,12 +172,22 @@ export default function SpeakFamily() {
         })}
       </View>
 
-      {/* THE LETTER CARD */}
-      <LetterCard family={family} word={word} onHear={() => pickVoice(word, voice) && play(pickVoice(word, voice), word.id)} hearing={playing === word.id} />
-
-      {/* Record yourself */}
+      {/* ⚠️ THE LETTER AND THE RECORDER ARE ONE CARD — 2026-11-22 (author: "letter card +
+          recorder feel disconnected"). They were two cards that looked different (the
+          letter flat, the recorder with a shadow) with a gap between, so "hear this
+          letter" and "now say it" read as two unrelated things. Now one shadowed card:
+          the letter on top, a hairline, then the recorder for THAT letter.
+          Was:
+      <LetterCard … />
       <View className="rounded-md bg-cream-50 shadow-warm p-6 mt-4">
         <PronounceStep key={word.id} phrase={phrase} done={done} onDone={handleDone} />
+      </View> */}
+      <View className="rounded-md bg-cream-50 shadow-warm p-5">
+        <LetterCard family={family} word={word} onHear={() => pickVoice(word, voice) && play(pickVoice(word, voice), word.id)} hearing={playing === word.id} />
+        <View className="border-t border-cream-200 mt-5 pt-5">
+          <Text className="text-xs font-semibold uppercase tracking-widest text-clay-700 mb-3">Now say it</Text>
+          <PronounceStep key={word.id} phrase={phrase} done={done} onDone={handleDone} />
+        </View>
       </View>
 
       <View className="mt-6 gap-3">
@@ -225,11 +248,16 @@ export default function SpeakFamily() {
 // The letter, taken apart. A multi-letter sound is shown piece by piece (N + t) and then as ONE
 // sound, because that is the thing a learner coming from English gets wrong: "nt" is not two sounds.
 function LetterCard({ family, word, onHear, hearing }) {
+  // Tone drills (one tone on every vowel, 2026-11-22) get their own breakdown: a syllable
+  // is vowel + a tone letter that is never said, not "N letters, one sound".
+  if (family.kind === 'tone') return <SyllableCard family={family} word={word} onHear={onHear} hearing={hearing} />
   const pieces = String(word.hmong).split('')
   const multi = pieces.length > 1
   const kindWord = family.kind === 'vowel' ? 'vowel sound' : 'sound'
+  // Was its own card ('rounded-md bg-cream-50 p-5'). Since 2026-11-22 it sits INSIDE
+  // the combined letter + recorder card, which supplies the background and padding.
   return (
-    <View className="rounded-md bg-cream-50 p-5">
+    <View>
       <Text className="text-xs font-semibold uppercase tracking-widest text-clay-700 mb-2">This letter</Text>
       <View className="flex-row items-center justify-between gap-4">
         <Text className="font-serif text-6xl text-stone-900">{word.hmong}</Text>
@@ -271,6 +299,44 @@ function LetterCard({ family, word, onHear, hearing }) {
       )}
       {!!word.example && (
         <Text className="text-sm font-semibold text-clay-700 mt-1">Example: {word.example}</Text>
+      )}
+    </View>
+  )
+}
+
+// The syllable, taken apart — for the tone drills (2026-11-22, src/data/wordFamilies.js
+// toneFamilies). Same slot and look as LetterCard: the big syllable + "Hear it again", then
+// the vowel chip + the tone chip, and what the tone letter does.
+function SyllableCard({ family, word, onHear, hearing }) {
+  return (
+    <View>
+      <Text className="text-xs font-semibold uppercase tracking-widest text-clay-700 mb-2">This syllable</Text>
+      <View className="flex-row items-center justify-between gap-4">
+        <Text className="font-serif text-6xl text-stone-900">{word.hmong}</Text>
+        {!!word.audio && (
+          <Pressable onPress={onHear} className="flex-row items-center gap-2 rounded-full bg-clay-600/15 px-4 py-2 active:opacity-80" accessibilityRole="button">
+            <Icon name="music" size={18} tone="accent" />
+            <Text className="text-sm font-semibold text-clay-700">{hearing ? 'Playing…' : 'Hear it again'}</Text>
+          </Pressable>
+        )}
+      </View>
+
+      <View className="mt-4 flex-row flex-wrap items-center gap-2">
+        <View className="rounded-md bg-cream-200 px-3 py-1.5">
+          <Text className="font-serif text-xl text-stone-900">{word.vowelPart}</Text>
+        </View>
+        <Text className="text-sm font-semibold text-stone-600">vowel</Text>
+        <Text className="text-lg font-semibold text-stone-500">+</Text>
+        <View className="rounded-md bg-clay-600 px-3 py-1.5">
+          <Text className="font-serif text-xl text-cream-50">{word.toneMarker || '—'}</Text>
+        </View>
+        {/* + the Cim name (2026-11-22). Was: {word.toneName} tone */}
+        <Text className="text-sm font-semibold text-stone-600">
+          {word.toneName} tone{word.toneCim ? ' · ' : ''}<Text className="font-bold text-clay-700">{word.toneCim}</Text>
+        </Text>
+      </View>
+      {!!family.pattern && (
+        <Text className="text-sm font-medium text-stone-700 mt-3">{family.pattern}</Text>
       )}
     </View>
   )

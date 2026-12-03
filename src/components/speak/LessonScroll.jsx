@@ -85,6 +85,17 @@ export default function LessonScroll({ lesson, onStep, onFinish, onProgress }) {
   // Continue button must RE-RENDER when this changes.
   const [attempted, setAttempted] = useState({})
 
+  // ⚠️ "CAN'T SPEAK NOW" — 2026-11-14 (author picked it from the conversation-lesson
+  // fixes). REQUIRES_ATTEMPT locked Continue on every say / recall step until a take
+  // existed — 14 to 25 steps a lesson — so anyone on a bus, at work or simply shy could
+  // not get through a lesson at all; only admins could. One tap turns the gate off for
+  // the REST OF THIS LESSON (state here, so a new lesson starts with speaking on, as
+  // Duolingo's version expires). Everything else stays: the phrase, its audio, the
+  // recall step's "Reveal the answer" (never tied to recording), and the record button
+  // for anyone who changes their mind. Continuing still completes the step and the
+  // lesson; LessonCompleteModal's "attempted" count stays honest about takes made.
+  const [speakOff, setSpeakOff] = useState(false)
+
   const scrollRef = useRef(null)
   // Where each revealed card sits inside the scroll content, by index. Filled by
   // onLayout. A REF, not state: it is read by a scroll callback after the fact
@@ -108,7 +119,8 @@ export default function LessonScroll({ lesson, onStep, onFinish, onProgress }) {
   const tailPad = Math.max(80, viewportH.current * (1 - EYE_FRACTION) - 200)
 
   // Is Continue locked right now?
-  const gated = !bypassGate && !!REQUIRES_ATTEMPT[current?.type]
+  // Was: const gated = !bypassGate && !!REQUIRES_ATTEMPT[current?.type]
+  const gated = !bypassGate && !speakOff && !!REQUIRES_ATTEMPT[current?.type]
   const locked = gated && !attempted[revealed - 1]
   // Auto-advance never applies to gated types anyway (say/recall/dialogue are all
   // null), but guard explicitly so a future timing value cannot skip a gate.
@@ -314,16 +326,39 @@ export default function LessonScroll({ lesson, onStep, onFinish, onProgress }) {
 
       <View className="pt-4 border-t border-cream-200">
         <Button onPress={() => advance(true)} disabled={locked}>
-          {allRevealed ? 'Finish 🎉' : 'Continue'}
+          {allRevealed ? 'Finish' /* was 'Finish 🎉' — 2026-11-13 */ : 'Continue'}
         </Button>
 
         {/* Auto-advance is visible, not sneaky — a card moving on its own with no
             warning reads as a bug. Tapping the notice turns it off WITHOUT
             advancing, for a learner who wants to sit on a step. */}
         {locked ? (
-          <Text className="text-[10px] text-stone-500 text-center mt-3">
-            record your answer to continue
-          </Text>
+          <>
+            <Text className="text-[10px] text-stone-500 text-center mt-3">
+              record your answer to continue
+            </Text>
+            {/* A real, thumb-sized way out — not a hint. See speakOff above. */}
+            {/* ⚠️ RESTYLED 2026-11-24 (author: "make the can't speak right now button better,
+                better UI"): a bordered secondary button with a line saying what it does, same
+                look as the Vocab practice one (PracticeSteps.jsx SpeakStep). Same action.
+                Was: a bare Pressable "self-center mt-2 px-3 py-1.5" with clay text only. */}
+            <Pressable
+              onPress={() => setSpeakOff(true)}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="Can't speak now. Turn speaking off for this lesson"
+              className="self-center mt-3 rounded-md border-2 border-stone-300 bg-cream-100 px-5 py-2.5 active:bg-cream-200"
+            >
+              <Text className="text-base font-semibold text-stone-800">{"Can't speak now"}</Text>
+            </Pressable>
+            <Text className="text-[11px] text-stone-500 text-center mt-1">Turns speaking off for this lesson.</Text>
+          </>
+        ) : speakOff && !bypassGate && REQUIRES_ATTEMPT[current?.type] ? (
+          <Pressable onPress={() => setSpeakOff(false)} hitSlop={8} accessibilityRole="button">
+            <Text className="text-[10px] text-stone-500 text-center mt-3">
+              speaking is off for this lesson · tap to turn it back on
+            </Text>
+          </Pressable>
         ) : bypassGate && REQUIRES_ATTEMPT[current?.type] ? (
           <Text className="text-[10px] text-stone-400 text-center mt-3">
             admin — gate bypassed

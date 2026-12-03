@@ -10,10 +10,11 @@ import { useSubscription } from '../../../src/context/SubscriptionContext.jsx'
 import { useAuth } from '../../../src/context/AuthContext.jsx'
 import { isAdmin } from '../../../src/lib/admin.js'
 import { getUnit } from '../../../src/data/path.js'
-import { canEnterUnit, readingLines, stepId } from '../../../src/lib/pathProgress.js'
+import { canEnterUnit, readingLines, stepId, stepLockedBy } from '../../../src/lib/pathProgress.js'
 import { defineToken } from '../../../src/lib/defineToken.js'
 import TappableLine from '../../../src/components/reading/TappableLine.jsx'
 import WordSheet from '../../../src/components/reading/WordSheet.jsx'
+import { useAdBeforeStart } from '../../../src/lib/ads' // the before-ad (2026-11-23)
 
 // Step 5 — the mini-reading.
 //
@@ -27,6 +28,8 @@ import WordSheet from '../../../src/components/reading/WordSheet.jsx'
 // exercise; the English is there to check, not to lean on.
 export default function UnitReading() {
   const { unitId } = useLocalSearchParams()
+  // One ad when this opens, free users only, never within 60s of another ad (src/lib/ads.js).
+  useAdBeforeStart()
   const unit = getUnit(String(unitId))
   const progress = useProgress()
   const { isPro } = useSubscription()
@@ -47,6 +50,9 @@ export default function UnitReading() {
     setDefined({ token, tokenId, ...defineToken({ token, lineHmong: line, tokenIndex: index, story: null, means }) })
 
   if (!unit || !canEnterUnit(unit, progress, isPro, { admin: isAdmin(user) })) return <Redirect href={unit ? `/path/${unit.id}` : '/path'} />
+  // Steps unlock in order — 2026-11-22: Reading waits for the steps before it
+  // (stepLockedBy in pathProgress.js). Admins pass.
+  if (!isAdmin(user) && stepLockedBy(unit, progress, 'reading')) return <Redirect href={`/path/${unit.id}`} />
 
   const lines = readingLines(unit)
   const finish = () => {

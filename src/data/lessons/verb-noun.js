@@ -14,7 +14,8 @@ export const verbNouns = {
   title: 'Verb + Noun Expressions',
   summary:
     'Learn common Hmong expressions built from a verb and a noun, including phrases whose natural meaning goes beyond a word-for-word translation.',
-  vocab: 'verbs',
+  // The verb + noun pairs live in their own set since the verbs split (2026-11-25). Was: 'verbs'
+  vocab: 'verb-phrases',
   reference: 'grammar',
   steps: [
     {

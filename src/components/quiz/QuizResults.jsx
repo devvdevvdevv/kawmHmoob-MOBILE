@@ -1,7 +1,7 @@
 import { View, Text } from 'react-native'
 import Svg, { Circle, Text as SvgText } from 'react-native-svg'
 import Button from '../ui/Button.jsx'
-import Confetti from '../common/Confetti.jsx'
+// import Confetti from '../common/Confetti.jsx'  ← unused since 2026-11-13: confetti is milestones-only
 
 
 // ⚠️ CARD BORDER REMOVED HERE — 2026-08-29. The 1px cream hairline
@@ -32,13 +32,13 @@ export default function QuizResults({
 
   return (
     <View className="rounded-md bg-cream-50 p-6">
-      {perfect && <Confetti />}
+      {/* {perfect && <Confetti />} — confetti is for milestones only since 2026-11-13 (unit / lesson / story / Pro); a routine drill is not one. TO RESTORE: uncomment. */}
       <Text className="font-serif text-3xl text-stone-900 mb-1">{config.title}</Text>
       <Text className="text-sm font-medium text-stone-600 mb-6">Time: {elapsed}s</Text>
 
       {perfect && (
         <View className="rounded-md bg-emerald-100 p-4 mb-6 items-center">
-          <Text className="font-serif text-2xl text-emerald-900">Perfect score! 🎉</Text>
+          <Text className="font-serif text-2xl text-emerald-900">Perfect score</Text>
         </View>
       )}
 

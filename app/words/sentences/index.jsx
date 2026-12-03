@@ -6,10 +6,13 @@ import Breadcrumbs from '../../../src/components/common/Breadcrumbs.jsx'
 import Icon from '../../../src/components/ui/Icon.jsx'
 import Button from '../../../src/components/ui/Button.jsx'
 import Eyebrow from '../../../src/components/ui/Eyebrow.jsx'
+import { useAuth } from '../../../src/context/AuthContext.jsx'
+import { isAdmin } from '../../../src/lib/admin.js'
 import { useSubscription } from '../../../src/context/SubscriptionContext.jsx'
 import { useProgress } from '../../../src/hooks/useProgress.js'
 import { livePath } from '../../../src/data/path.js'
 import { isUnitComplete, stepAvailability, unitStatus } from '../../../src/lib/pathProgress.js'
+import { useStruggleLog } from '../../../src/lib/struggleLog.js' // "Mistakes you make most" (2026-12-02)
 import {
   exercisesInGroup,
   UNLOCKED_MIXED,
@@ -50,7 +53,12 @@ const CARD = 'rounded-md bg-cream-50'
 
 export default function SentenceBuilderHub() {
   const { isPro } = useSubscription()
+  const { user } = useAuth()
   const progress = useProgress()
+  // The saved struggle log (src/lib/struggleLog.js). The builder WRITES it at Check; this screen
+  // only READS it, so the "stores nothing" rule above still holds for the hub itself.
+  const struggleLog = useStruggleLog()
+  const topMistakes = struggleLog.top(3)
 
   // ⚠️ DERIVED, EVERY RENDER, FROM THE PATH — no new state, nothing stored.
   // · unlocked: a unit is practisable once it is COMPLETE and its sentence step has
@@ -84,11 +92,31 @@ export default function SentenceBuilderHub() {
     [unlocked]
   )
 
-  // The AI-draft pool, narrowed for a free learner like any topic group (2026-10-25).
+  // The AI-draft pool. ⚠️ STILL COMPUTED FOR EVERYONE, because useMemo is a hook
+  // and a hook may not hide behind a condition — it is the SECTION below that is
+  // gated, not this count.
   const unverifiedCount = useMemo(
     () => exercisesInGroup(UNVERIFIED, { freeOnly: !isPro }).length,
     [isPro]
   )
+  // ⚠️ ADMIN ONLY — 2026-10-27, the author: "Why did you make the unverified
+  // sentences available for non developer users to see … seperate the debugging".
+  //
+  // These are LLM drafts no Hmong speaker has read. The 2026-10-25 ruling was to
+  // bring them back SEPARATED; they were separated into their own group but still
+  // shown to every learner, which is not what separated means. A learner drilling
+  // a sentence is being taught it — the builder marks you right only for
+  // reproducing the word order — so an unchecked sentence in front of a learner
+  // teaches unchecked Hmong, with a caption asking them to distrust it.
+  //
+  // `isAdmin(user)`, NOT `__DEV__`, so the author can review drafts on a real
+  // device in a release build — the same choice the reference grid and the Words
+  // placeholders make.
+  //
+  // TO SHOW THEM TO EVERYONE AGAIN: drop `showUnverified &&` below. Reviewing a
+  // sentence (deleting its `source: 'ai'`) already moves it out of this group and
+  // into its real set automatically, so verified work needs no flag flip.
+  const showUnverified = isAdmin(user)
 
   return (
     <TabScreen>
@@ -133,6 +161,24 @@ export default function SentenceBuilderHub() {
         </Link>
       )}
 
+      {/* ── BUILD BY GRAMMAR — 2026-11-26 (author: "the user would pick which concepts they
+          want … classifiers with adjectives with pointers … obviously there will be a module where
+          everything is randomized"). Opens the concept picker (/words/sentences/mix). */}
+      <Link href="/words/sentences/mix" asChild>
+        <Pressable className={`${CARD} shadow-warm p-5 mb-6 flex-row items-center gap-4 active:bg-cream-100`}>
+          <View className="h-12 w-12 rounded-md bg-clay-600/12 items-center justify-center">
+            <Icon name="layers" size={24} tone="accent" />
+          </View>
+          <View className="flex-1">
+            <Text className="font-serif text-xl text-stone-900">Build by grammar</Text>
+            <Text className="text-sm font-medium text-stone-700 mt-0.5">
+              Pick the grammar you want (classifiers, pointers, describing…) and build everyday sentences that use it.
+            </Text>
+          </View>
+          <Icon name="arrowRight" size={20} tone="accent" />
+        </Pressable>
+      </Link>
+
       {/* ── UP NEXT ───────────────────────────────────────────────────────────
           The only thing on this screen a learner has to decide about, so it is the
           only card with a button. It links to the unit, not straight into the drill:
@@ -162,6 +208,44 @@ export default function SentenceBuilderHub() {
             Review below, or keep going on the path for new words.
           </Text>
         </View>
+      )}
+
+      {/* ── MISTAKES YOU MAKE MOST — 2026-12-02 (author: "go ahead and add that too") ──────
+          The saved struggle log: the grammar hints that fired most across every session, top 3,
+          each linking to its lesson. Only when there is something to show. Below Up next on
+          purpose — Up next stays the one thing this screen is for; this is review.
+          Plain rows like "Yours to practise" below, no hero card (memory: no decorative banners).
+          "Clear" empties it (e.g. once the learner has fixed those habits). */}
+      {topMistakes.length > 0 && (
+        <>
+          <View className="flex-row items-end justify-between mb-1">
+            <Text className="font-serif text-xl text-stone-900">Mistakes you make most</Text>
+            <Pressable onPress={struggleLog.clear} accessibilityRole="button" accessibilityLabel="Clear your mistakes list">
+              <Text className="text-xs font-semibold text-stone-500">Clear</Text>
+            </Pressable>
+          </View>
+          <Text className="text-sm font-medium text-stone-600 mb-3">
+            From your sentence sessions. Tap one to go over the rule.
+          </Text>
+          <View className="gap-2 mb-6">
+            {topMistakes.map((m) => (
+              <Link key={m.id} href={m.lessonHref} asChild>
+                <Pressable
+                  className={`${CARD} flex-row items-center gap-3 px-4 py-3 active:bg-cream-100`}
+                  accessibilityRole="link"
+                  accessibilityLabel={`${m.title}, ${m.count} times. Open the ${m.lessonLabel}.`}
+                >
+                  <View className="flex-1">
+                    <Text className="font-serif text-base text-stone-900">{m.title}</Text>
+                    <Text className="text-xs font-medium text-stone-600 mt-0.5">{m.lessonLabel}</Text>
+                  </View>
+                  <Text className="text-sm font-bold text-stone-500">{m.count}×</Text>
+                  <Icon name="arrowRight" size={16} tone="muted" />
+                </Pressable>
+              </Link>
+            ))}
+          </View>
+        </>
       )}
 
       {/* ── UNLOCKED ──────────────────────────────────────────────────────────
@@ -215,11 +299,12 @@ export default function SentenceBuilderHub() {
           but i will verify them … still 'seperate' the unverified ones"). Kept APART: last
           on the screen, its own group, never mixed into a set or the review above, and
           labelled a draft on every sentence. Verifying one moves it into its real set. */}
-      {unverifiedCount >= SESSION_LENGTH && (
+      {showUnverified && unverifiedCount >= SESSION_LENGTH && (
         <View className="mt-8">
           <Text className="font-serif text-xl text-stone-900 mb-1">Unverified sentences</Text>
           <Text className="text-sm font-medium text-stone-600 mb-3">
-            AI drafts not yet checked by a Hmong speaker. Practise them, but trust your sets first.
+            Admin only. AI drafts no Hmong speaker has checked — review them here; verifying one
+            moves it into its real set.
           </Text>
           <Link href={`/words/sentences/${UNVERIFIED}`} asChild>
             <Pressable className="rounded-md bg-cream-100 flex-row items-center gap-3 px-4 py-3 active:bg-cream-200">

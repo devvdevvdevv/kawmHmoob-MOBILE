@@ -1,9 +1,15 @@
+import { useEffect, useState } from 'react' // the practice-pool question (2026-11-25)
 import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native'
 import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTheme } from '../../context/ThemeContext.jsx'
 import { THEME_TOKENS } from '../../lib/themes.js'
 import Confetti from '../common/Confetti.jsx'
+import Icon from '../ui/Icon.jsx'
+// ⚠️ NO '.js' ON THIS IMPORT, unlike the rest of the repo — 2026-11-13. An explicit
+// extension makes Metro load ads.js on web too, skipping ads.web.js, and the AdMob
+// package cannot bundle for web (it broke `expo export --platform web`).
+import { useAds } from '../../lib/ads'
 
 // Shown when a Speak lesson's last step is completed.
 //
@@ -26,14 +32,25 @@ import Confetti from '../common/Confetti.jsx'
 export default function LessonCompleteModal({
   visible,
   lessonTitle,
-  stats,          // { attempted, total }
+  stats,          // { attempted, total, label? } — label overrides the default line
   nextLesson,     // { id, title } | null
   onRedo,
   onNextLesson,
   onExit,
+  struggles,      // [{ group, label, items: [{ item, label, count }] }] — optional (2026-11-25)
+  onAddToPool,    // called when the learner taps "Add to my pool" — optional (2026-11-25)
 }) {
   const insets = useSafeAreaInsets()
   const { theme } = useTheme()
+  // The pool question's answer: null (not answered) | 'added' | 'declined'. Reset each time
+  // the modal opens, so a redo's finish asks again. Hooks above the early return.
+  const [poolChoice, setPoolChoice] = useState(null)
+  useEffect(() => { if (visible) setPoolChoice(null) }, [visible])
+  // 2026-11-13: leaving a finished Speak lesson is a completion boundary. Hooks
+  // above the early return.
+  const { noteCompletion } = useAds()
+  const exit = () => { noteCompletion(); onExit?.() }
+  const next = () => { noteCompletion(); onNextLesson?.() }
 
   if (!visible) return null
 
@@ -90,7 +107,7 @@ export default function LessonCompleteModal({
       >
         {/* Always-visible close — leaves without choosing a next action. */}
         <Pressable
-          onPress={onExit}
+          onPress={exit}
           hitSlop={12}
           style={{
             position: 'absolute',
@@ -111,8 +128,13 @@ export default function LessonCompleteModal({
         {/* flexShrink:1 on the scroll body + flexShrink:0 on the footer is the
             rule from notes/2026-08-06 — without it the buttons get pushed off
             the bottom edge on device while looking fine on web. */}
-        <ScrollView style={{ maxHeight: 280, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
-          <Text style={{ fontSize: 52, textAlign: 'center', marginBottom: 6 }}>🎉</Text>
+        {/* maxHeight 280 → 380 (2026-11-25): room for the "You struggled with" card. */}
+        <ScrollView style={{ maxHeight: 380, flexShrink: 1 }} showsVerticalScrollIndicator={false}>
+          {/* Was: <Text style={{ fontSize: 52, textAlign: 'center', marginBottom: 6 }}>🎉</Text>
+              — the trophy icon since 2026-11-13. */}
+          <View style={{ alignItems: 'center', marginBottom: 10 }}>
+            <Icon name="trophy" size={44} tone="accent" />
+          </View>
           <Text
             className="font-serif"
             style={{
@@ -151,10 +173,78 @@ export default function LessonCompleteModal({
               }}
             >
               <Text style={{ color: bodyColor, fontSize: 13, textAlign: 'center' }}>
-                {stats.attempted} of {stats.total} speaking steps recorded
+                {/* `stats.label` added 2026-11-19 so Vocab Practice can reuse this
+                    modal (and its ad) with its own wording. Was the line below only. */}
+                {stats.label || `${stats.attempted} of ${stats.total} speaking steps recorded`}
               </Text>
               {/* Deliberately NOT a grade. It reports what happened; it does not
                   judge it. Repetition is the goal, not a high score. */}
+            </View>
+          ) : null}
+
+          {/* ── WHAT YOU STRUGGLED WITH — 2026-11-25 (author: "if a user fails a part more
+              than twice in a related group, e.g. ag, as, log that at the lesson complete …
+              ask if the user would want to add that to the dedicated practice pool").
+              `struggles` = struggleGroups(tally.fails) from PracticeRunner: groups missed
+              more than twice, each with the items missed. Optional: Speak lessons don't pass
+              it and see nothing new. */}
+          {struggles?.length > 0 ? (
+            <View
+              style={{
+                marginTop: 12,
+                borderColor: border,
+                borderWidth: 1,
+                borderRadius: 10,
+                padding: 12,
+                backgroundColor: chipBg,
+              }}
+            >
+              <Text style={{ color: titleColor, fontSize: 15, fontWeight: '700', marginBottom: 6 }}>
+                You struggled with
+              </Text>
+              {struggles.map((g) => (
+                <View key={g.group} style={{ marginBottom: 6 }}>
+                  <Text style={{ color: bodyColor, fontSize: 13, fontWeight: '600', marginBottom: 4 }}>
+                    {g.label}
+                  </Text>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                    {g.items.map((x) => (
+                      <View key={x.item} style={{ borderColor: border, borderWidth: 1, borderRadius: 999, paddingVertical: 3, paddingHorizontal: 10, backgroundColor: cardBg }}>
+                        <Text style={{ color: titleColor, fontSize: 14, fontWeight: '600' }}>
+                          {x.label}{x.count > 1 ? `  ×${x.count}` : ''}
+                        </Text>
+                      </View>
+                    ))}
+                  </View>
+                </View>
+              ))}
+              {poolChoice === 'added' ? (
+                <Text style={{ color: bodyColor, fontSize: 13, fontWeight: '600', marginTop: 6 }}>
+                  ✓ Added to your practice pool
+                </Text>
+              ) : poolChoice === 'declined' ? null : (
+                <>
+                  <Text style={{ color: bodyColor, fontSize: 13, marginTop: 4, marginBottom: 8 }}>
+                    Add these to your practice pool to work on them later?
+                  </Text>
+                  <View style={{ flexDirection: 'row', gap: 8 }}>
+                    <Pressable
+                      onPress={() => { onAddToPool?.(); setPoolChoice('added') }}
+                      accessibilityRole="button"
+                      style={{ flex: 1, minHeight: 42, borderRadius: 10, backgroundColor: primaryBg, alignItems: 'center', justifyContent: 'center' }}
+                    >
+                      <Text style={{ color: primaryText, fontSize: 14, fontWeight: '700' }}>Add to my pool</Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={() => setPoolChoice('declined')}
+                      accessibilityRole="button"
+                      style={{ flex: 1, minHeight: 42, borderRadius: 10, borderColor: border, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }}
+                    >
+                      <Text style={{ color: ghostText, fontSize: 14, fontWeight: '600' }}>Not now</Text>
+                    </Pressable>
+                  </View>
+                </>
+              )}
             </View>
           ) : null}
         </ScrollView>
@@ -179,7 +269,7 @@ export default function LessonCompleteModal({
 
           {nextLesson ? (
             <Pressable
-              onPress={onNextLesson}
+              onPress={next}
               style={{
                 minHeight: 50,
                 borderRadius: 10,
@@ -201,7 +291,7 @@ export default function LessonCompleteModal({
           ) : null}
 
           <Pressable
-            onPress={onExit}
+            onPress={exit}
             style={{
               minHeight: 44,
               borderRadius: 10,

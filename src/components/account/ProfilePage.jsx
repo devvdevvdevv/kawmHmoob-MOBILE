@@ -8,6 +8,7 @@ import { categories } from '../../data/vocabulary.js'
 import { loadJSON, saveJSON } from '../../lib/storage.js'
 import { dialectOptions, DIALECT_NOTE } from '../../data/dialects.js'
 import ProgressBar from '../progress/ProgressBar.jsx'
+import Collapsible from '../common/Collapsible.jsx' // My Progress folds away (2026-11-23)
 import Button from '../ui/Button.jsx'
 import Picker from '../ui/Picker.jsx'
 import Icon from '../ui/Icon.jsx'
@@ -138,10 +139,10 @@ export default function ProfilePage() {
 
   if (user.isGuest) {
     return (
-      <View className="rounded-md bg-cream-50 p-8 max-w-xl">
+      <View className="rounded-md bg-cream-50 p-6 max-w-xl">
         <Text className="font-serif text-3xl text-stone-900 mb-2">Guest Account</Text>
         <Text className="text-stone-700 mb-5">
-          You're learning as a guest. Progress is saved on this device only. Create an account to sync your work.
+          You&apos;re learning as a guest. Progress is saved on this device only. Create an account to sync your work.
         </Text>
 
         {/* Dropdown Logic */}
@@ -333,9 +334,19 @@ export default function ProfilePage() {
         <Text className="text-xs text-stone-600 mt-2">{DIALECT_NOTE}</Text>
       </View>
 
-      <View className="rounded-md bg-cream-50 p-6">
-        <Text className="font-serif text-xl text-stone-900 mb-4">My Progress</Text>
-        <View className="gap-3">
+      {/* ⚠️ COLLAPSIBLE, CLOSED BY DEFAULT — 2026-11-23 (author: "for user profile, make my
+          progress a collapsible, this is annoying"). One bar per vocabulary category made the
+          card very long and pushed Export / Log out / Delete far down. Same card, same bars;
+          now behind one tap. The completed-lessons count sits in the title so it's still
+          visible closed.
+          Was: <Text className="font-serif text-xl text-stone-900 mb-4">My Progress</Text>
+               followed by the bars and the "Completed lessons" line, always open. */}
+      <View className="rounded-md bg-cream-50 px-6 py-4">
+        <Collapsible
+          title={`My Progress · ${completedLessons.length} lessons done`}
+          titleClassName="font-serif text-xl text-stone-900"
+        >
+        <View className="gap-3 pt-2">
           {categories.map((c) => {
             const total = c.words.length
             const known = c.words.filter((w) => vocabProgress[w.id] === 'known').length
@@ -352,6 +363,7 @@ export default function ProfilePage() {
         <Text className="text-xs text-stone-500 mt-4">
           Completed lessons: {completedLessons.length}
         </Text>
+        </Collapsible>
       </View>
 
       {/* Account actions */}
@@ -365,7 +377,7 @@ export default function ProfilePage() {
         <View className="rounded-md border border-red-200 bg-red-50/60 p-4">
           <Text className="text-xs uppercase tracking-wider font-semibold text-red-700 mb-1">Danger zone</Text>
           <Text className="text-sm font-medium text-stone-600 mb-3">
-            Permanently delete your account and all progress. This can't be undone.
+            Permanently delete your account and all progress. This can&apos;t be undone.
           </Text>
           <Pressable
             onPress={() => { setDeleteErr(null); setModal('delete') }}

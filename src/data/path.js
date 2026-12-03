@@ -781,7 +781,10 @@ export const path = [
     // path flashcards, placeholder for now"): + the hate words (reading-emotion) and vam, to hope
     // (verbs), as an explicit list — kev ntxub ntxaug stays dictionary-only (the 20 cap).
     introLesson: 'placeholder-siab',  // PLACEHOLDER lesson, 2026-09-28 — lessons/placeholders.js
-    categories: ['personality-siab', 'reading-emotion', 'verbs'],
+    // 'verbs' → 'verbs-more' (2026-11-25): vam, the unit's only verb, moved there in the
+    // High-Frequency Verbs split (vocabulary.js SET_SPLITS). A swap, not an add, to keep the
+    // 3-set cap. Was: ['personality-siab', 'reading-emotion', 'verbs']
+    categories: ['personality-siab', 'reading-emotion', 'verbs-more'],
     // ⚠️ FEELINGS ONLY, SINCE 2026-10-22 — the `siab + adjective` character cards
     // moved to u-siab-character. Was, in one list: zoo-siab, txaus, nyuaj, ntev,
     // luv, zoo, phem, loj, me, dav, nqaim, dawb, dub, ceev, hnyav, emo-ntxub,
@@ -977,7 +980,10 @@ export const path = [
     learnUnit: 'grammar',
     introLesson: 'foundations-verb-nouns',
     // The extra categories only let the explicit list reach taug kev and kawm ntawv.
-    categories: ['verbs', 'vehicles-travel', 'reading-mind'],
+    // 'verbs' → 'verb-phrases' (2026-11-25): every verb + noun pair this unit lists moved there in
+    // the High-Frequency Verbs split (vocabulary.js SET_SPLITS). A swap, not an add, to keep the
+    // 3-set cap. Was: ['verbs', 'vehicles-travel', 'reading-mind']
+    categories: ['verb-phrases', 'vehicles-travel', 'reading-mind'],
     // ⚠️ EVERY WORD HERE HAS AN exampleSentence, AND THAT IS NOT OPTIONAL.
     // `unitReadiness` drops a unit out of `livePath()` unless needExample === 0,
     // and /path renders livePath() — so ONE sentence-less card removes the whole
@@ -1204,6 +1210,30 @@ export function unitWords(unit) {
   }
 
   return typeof unit.limit === 'number' ? pool.slice(0, unit.limit) : pool
+}
+
+/**
+ * The word SET (vocabulary category) a unit's words come from, for the "full
+ * flashcards" button on a finished unit — 2026-11-22 (author: "paths … connect to
+ * the relevant flashcards dedicated. See the full flashcards type of button once
+ * everything is completed").
+ *
+ * The category holding the MOST of the unit's words. A unit may list helper
+ * categories only so its explicit `words` can reach a few entries (u-siab lists
+ * 'verbs' for two words), so the first-listed category isn't reliable; the one
+ * the words actually come from is. Ties go to the earlier-listed category.
+ * Returns a category id, or null for a unit with no words.
+ */
+export function unitFlashcardCategory(unit) {
+  const counts = new Map()
+  for (const w of unitWords(unit)) {
+    if (w.category) counts.set(w.category, (counts.get(w.category) || 0) + 1)
+  }
+  let best = null
+  for (const id of unit?.categories || []) {
+    if ((counts.get(id) || 0) > (counts.get(best) || 0)) best = id
+  }
+  return best
 }
 
 /**

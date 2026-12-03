@@ -1,66 +1,74 @@
 import { View, Text, Pressable } from 'react-native'
 import { Link } from 'expo-router'
 import TabScreen from '../../src/components/TabScreen.jsx'
-import PageIntro from '../../src/components/ui/PageIntro.jsx'
-import LessonCard from '../../src/components/learn/LessonCard.jsx'
-import Eyebrow from '../../src/components/ui/Eyebrow.jsx'
 import Icon from '../../src/components/ui/Icon.jsx'
-import { units, lessonProgress } from '../../src/data/lessons.js'
 import { useProgress } from '../../src/hooks/useProgress.js'
 import { useSubscription } from '../../src/context/SubscriptionContext.jsx'
-import { unitsForLearnUnit, livePath } from '../../src/data/path.js'
+import { livePath } from '../../src/data/path.js'
 import { completedUnitIds } from '../../src/lib/pathProgress.js'
 import PathList from '../../src/components/path/PathList.jsx'
+// 🗄️ Archived with the Learn chapters, 2026-11-22. Restore these with them:
+// import PageIntro from '../../src/components/ui/PageIntro.jsx'
+// import LessonCard from '../../src/components/learn/LessonCard.jsx'
+// import Eyebrow from '../../src/components/ui/Eyebrow.jsx'
+// import { units, lessonProgress } from '../../src/data/lessons.js'
+// import { unitsForLearnUnit } from '../../src/data/path.js'   (livePath above stays)
 
-// ⚠️ THIS HUB HAD NO MASTHEAD AND NO PROGRESS — fixed 2026-09-09.
+// ⚠️ LEARN IS PATHS ONLY NOW — 2026-11-22 (author: "we need to reorganize
+// everything, please make is so that the learning section all the sections is
+// commented out and archived, and only the paths remain").
 //
-// Speak opens with a dot-eyebrow, a serif title, a sentence and a progress bar.
-// Words opens the same way. Reading opens the same way. Learn opened with a
-// bare text-3xl "Learn" and one line — a different composition, on the screen
-// that holds the actual course.
+// 🗄️ ARCHIVED, not deleted (everything is commented out in place below):
+//   • the "Learn · One step at a time" masthead and its lessons-done bar
+//   • every Learn chapter (Foundations, Grammar, Writing, …) with its lesson cards
+//     and the path units shown beside each chapter (PathUnitsFor)
+//   • the "All paths" footer card (the Paths card at the top does its job now)
+// The lesson SCREENS still exist (/learn/[unitId], /learn/[unitId]/[lessonId]) and
+// open from anywhere else that links to them; only this hub stops listing them.
 //
-// The progress bar is the bigger half of the fix. Speak says "12 of 88 phrases
-// practiced"; Reading says "3 of 10 read"; Learn, the structured curriculum
-// someone is meant to work THROUGH, said nothing at all about where they were
-// in it.
+// What's left: the Paths card (→ /path) and, under it, every path unit in order,
+// so the tab shows the course itself rather than one button.
+//
+// TO RESTORE THE OLD HUB: uncomment the blocks marked 🗄️ and the imports above,
+// and remove the "All paths, in order" list.
 
-// ⚠️ THE PATH NOW SITS INSIDE THE CHAPTERS — 2026-09-23. Learn and the beginner
-// path taught the same material from two sides and did not know about each
-// other: the lesson EXPLAINS ("why nyob zoo means live well"), the path unit
-// DRILLS it. A learner had to find both on their own.
-//
-// This is the NAVIGATIONAL half of learning/feature-logic/path-into-learn-guide.md
-// — the units are shown beside the lessons that teach them, and nothing else.
-// The guide's 6th "Lesson" step was deliberately NOT built: adding a required
-// step changes what "complete" means for everyone already on the path, and that
-// is a decision about their progress, not a navigation fix.
-//
-// Units with no lesson that teaches them (Family, Food) carry no `learnUnit` and
-// appear only on /path — which is why the footer link below is not optional.
+// ── Older history, kept for when the hub comes back ─────────────────────────
+// ⚠️ THIS HUB HAD NO MASTHEAD AND NO PROGRESS — fixed 2026-09-09. (Speak, Words
+// and Reading opened with an eyebrow, a serif title, a sentence and a progress
+// bar; Learn didn't, on the screen that holds the actual course.)
+// ⚠️ THE PATH NOW SITS INSIDE THE CHAPTERS — 2026-09-23. The lesson EXPLAINS,
+// the path unit DRILLS; units were shown beside the lessons that teach them.
+// See learning/feature-logic/path-into-learn-guide.md. Units with no Learn
+// chapter (Family, Food) appeared only on /path, hence the footer link.
 export default function Learn() {
-
-  // One call, destructured — PathList needs the whole progress value (it derives
-  // step completion from vocabProgress, quizScores AND completedSteps), while
-  // the lesson counter below only needs the step ids.
+  // PathList needs the whole progress value (vocabProgress, quizScores AND completedSteps).
   const progress = useProgress()
-  const { completedSteps } = progress
   const { isPro } = useSubscription()
 
-  // ⚠️ HOISTED, because the count and the list must come from the SAME array.
-  // The filter used to live inline in the map. Counting from `units` while
-  // rendering from the filtered set would have the masthead advertising a
-  // lesson total that includes a unit the release build never shows.
-  const visibleUnits = units.filter((u) => __DEV__ || u.id !== 'readings')
-
-  const lessons = visibleUnits.flatMap((u) => u.lessons)
-  const done = lessons.filter((l) => lessonProgress(l, completedSteps).complete).length
+  // 🗄️ Archived 2026-11-22: only the chapters' lesson counter used these.
+  // const { completedSteps } = progress
+  // const visibleUnits = units.filter((u) => __DEV__ || u.id !== 'readings')
+  // const lessons = visibleUnits.flatMap((u) => u.lessons)
+  // const done = lessons.filter((l) => lessonProgress(l, completedSteps).complete).length
 
   // Paths progress for the top card — the same derivation /path uses.
-  const pathTotal = livePath().length
+  const pathUnits = livePath()
+  const pathTotal = pathUnits.length
   const pathDone = completedUnitIds(progress).length
 
   return (
     <TabScreen>
+      {/* The tab's title — 2026-11-22 (author: "for the learn, we need a title: 'Learning
+          Paths - master Hmong Grammar and Vocabulary'"). The same heading ladder as
+          every other screen (font-serif + stone-900). No card around it, on purpose:
+          a big padded hero reads as "vibecoded" (no-decorative-banners). */}
+      <View className="mb-5 mt-2">
+        <Text className="font-serif text-4xl text-stone-900">Learning Paths</Text>
+        <Text className="text-base font-medium text-stone-700 mt-1">
+          Master Hmong grammar and vocabulary.
+        </Text>
+      </View>
+
       {/* ── PATHS, FIRST — 2026-09-26 (author: "put direct 'Paths' button at the
           way top of learning tab, so users can access every path"). Before this
           the only way from Learn to /path was the footer card at the very bottom.
@@ -83,20 +91,19 @@ export default function Learn() {
         </Pressable>
       </Link>
 
-      {/* On a PageIntro card, 2026-10-25 (contrast placeholder; see PageIntro.jsx).
-          Was: <View className="mb-8"> … </View>, subtitle text-stone-700. */}
+      {/* All paths, in order — 2026-11-22, in place of the chapters. The same rows
+          /path and Home use (done ✓, next, locked). */}
+      <Text className="font-serif text-2xl text-stone-900 mb-3">All paths, in order</Text>
+      <PathList progress={progress} hasPro={isPro} units={pathUnits} />
+
+      {/* 🗄️ ARCHIVED 2026-11-22: the masthead. Restore with PageIntro + Eyebrow imports
+          and the lesson counter above.
       <PageIntro className="mb-8">
-
-        {/* The dot is seafoam-500 — Learn's own tab-indicator token, so the
-            mark up here and the highlighted tab down there are the same fact. */}
         <Eyebrow dot="bg-seafoam-500" className="mb-2">Learn</Eyebrow>
-
         <Text className="font-serif text-4xl text-stone-900 mb-3">One step at a time.</Text>
-
         <Text className="text-base font-medium text-stone-800 leading-relaxed">
           Structured units: intro, examples, a quick check, a mini-quiz.
         </Text>
-
         <View className="mt-5 flex-row items-center gap-3">
           <View className="h-2 w-40 bg-cream-200 rounded-full overflow-hidden">
             <View
@@ -109,17 +116,17 @@ export default function Learn() {
           </Text>
         </View>
       </PageIntro>
+      */}
 
+      {/* 🗄️ ARCHIVED 2026-11-22: every Learn chapter and its lessons. Restore with
+          LessonCard, units, lessonProgress and PathUnitsFor (bottom of this file).
       <View className="gap-8">
-        {/* Readings unit is hidden in release builds (still WIP) — dev-only.
-            The filter itself now lives in visibleUnits above. */}
         {visibleUnits.map((unit) => (
           <View key={unit.id}>
             <Link href={`/learn/${unit.id}`} asChild>
               <Pressable className="mb-3">
                 <View className="flex-row items-center justify-between gap-2">
                   <Text className="font-serif text-2xl text-stone-900 flex-1">{unit.title}</Text>
-                  {/* Filled pill — a clear tap target next to the unit title */}
                   <View className="rounded-full bg-clay-600 px-3 py-1.5">
                     <Text className="text-xs font-semibold text-cream-50">View all →</Text>
                   </View>
@@ -127,13 +134,7 @@ export default function Learn() {
                 <Text className="text-sm font-medium text-stone-600">{unit.description}</Text>
               </Pressable>
             </Link>
-
-            {/* The path units this chapter teaches, ABOVE its lessons. Order is
-                the argument: the unit is the thing to work through, the lessons
-                under it are the explanation to reach for. A chapter with no
-                units (Foundations, Writing) renders nothing here. */}
             <PathUnitsFor learnUnitId={unit.id} progress={progress} hasPro={isPro} />
-
             <View className="gap-3">
               {unit.lessons.map((lesson) => (
                 <LessonCard key={lesson.id} unit={unit} lesson={lesson} />
@@ -142,17 +143,16 @@ export default function Learn() {
           </View>
         ))}
       </View>
+      */}
 
-      {/* ⚠️ NOT OPTIONAL. Family and Food & Drinks have no Learn chapter that
-          teaches them, so they appear nowhere above — without this link the
-          Learn hub would quietly imply the path is only what it shows. */}
+      {/* 🗄️ ARCHIVED 2026-11-22: the "All paths" footer card. It existed because the
+          chapters above didn't show every unit; the full list now does.
       <Link href="/path" asChild>
         <Pressable className="mt-8 rounded-md bg-cream-50 p-4 flex-row items-center gap-3 active:bg-cream-100">
           <View className="h-10 w-10 rounded-full bg-clay-600/12 items-center justify-center">
             <Icon name="award" size={20} tone="accent" />
           </View>
           <View className="flex-1">
-            {/* Was: "The whole beginner path" — renamed 2026-09-26. */}
             <Text className="font-serif text-base text-stone-900">All paths</Text>
             <Text className="font-sans text-xs text-stone-600 mt-0.5">
               Every unit in order, including the ones no chapter covers yet.
@@ -161,29 +161,24 @@ export default function Learn() {
           <Icon name="arrowRight" size={18} tone="muted" />
         </Pressable>
       </Link>
+      */}
     </TabScreen>
   )
 }
 
-// One chapter's path units, or nothing at all.
-//
-// ⚠️ RENDERS NOTHING WHEN THE CHAPTER HAS NO UNITS — not an empty heading, not a
-// "coming soon". Foundations (the alphabet) and Writing (placeholders) have no
-// path unit that drills them, and an empty "Practise" label under a chapter
-// heading reads as something broken rather than as something absent.
-// ⚠️ `pathUnits`, NOT `units` — this file already imports `units` from
-// lessons.js, and a path unit and a Learn unit are different things that share
-// a name (see path-into-learn-guide.md §1). Shadowing it here would compile
-// fine and mislead the next reader.
-function PathUnitsFor({ learnUnitId, progress, hasPro }) {
-  const pathUnits = unitsForLearnUnit(learnUnitId)
-  if (pathUnits.length === 0) return null
-  return (
-    <View className="mb-4">
-      <Eyebrow className="mb-2">
-        {pathUnits.length === 1 ? 'Practise this chapter' : 'Practise these'}
-      </Eyebrow>
-      <PathList progress={progress} hasPro={hasPro} units={pathUnits} />
-    </View>
-  )
-}
+// 🗄️ ARCHIVED 2026-11-22 with the chapters. One chapter's path units, or nothing.
+// Renders NOTHING when the chapter has no units (an empty "Practise" heading reads
+// as broken). Named `pathUnits`, not `units`: units (lessons.js) and path units
+// are different things that share a name (path-into-learn-guide.md §1).
+// function PathUnitsFor({ learnUnitId, progress, hasPro }) {
+//   const pathUnits = unitsForLearnUnit(learnUnitId)
+//   if (pathUnits.length === 0) return null
+//   return (
+//     <View className="mb-4">
+//       <Eyebrow className="mb-2">
+//         {pathUnits.length === 1 ? 'Practise this chapter' : 'Practise these'}
+//       </Eyebrow>
+//       <PathList progress={progress} hasPro={hasPro} units={pathUnits} />
+//     </View>
+//   )
+// }

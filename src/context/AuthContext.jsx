@@ -77,6 +77,35 @@ export function AuthProvider({ children }) {
     return hydrateProfile(data.user.id)
   }, [hydrateProfile])
 
+  // ── FORGOT PASSWORD — 2026-11-22 (author: "please add the forgot password to the
+  // sign-in page"). A CODE flow, not a link: Supabase emails a 6-digit code, the learner
+  // types it here with a new password, and is signed in. A reset LINK would have to
+  // open the app and be caught there (deep linking; this client has
+  // detectSessionInUrl: false), which a code avoids on phone and web alike.
+  // ⚠️ NEEDS ONE DASHBOARD CHANGE: Supabase → Authentication → Email Templates →
+  // "Reset Password" must include {{ .Token }} (the code). Its default template only
+  // has a link. See notes/2026-11-22-practice-polish-and-reorganisation.md §10p.
+
+  /** Email a reset code. Resolves even for an unknown address (Supabase doesn't say). */
+  const requestPasswordReset = useCallback(async (email) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(String(email).trim())
+    if (error) throw error
+  }, [])
+
+  /** Check the emailed code, set the new password, and sign in. */
+  const resetPasswordWithCode = useCallback(async ({ email, code, password }) => {
+    const { data, error } = await supabase.auth.verifyOtp({
+      email: String(email).trim(),
+      token: String(code).trim(),
+      type: 'recovery',
+    })
+    if (error) throw error
+    const { error: updateError } = await supabase.auth.updateUser({ password })
+    if (updateError) throw updateError
+    const uid = data?.user?.id || data?.session?.user?.id
+    return uid ? hydrateProfile(uid) : null
+  }, [hydrateProfile])
+
   const register = useCallback(async ({ email, password, username, displayName, dialectPreference }) => {
     // Pass the profile fields as sign-up METADATA so the DB trigger
     // (handle_new_user) creates the profile row with them, atomically.
@@ -193,7 +222,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile, deleteAccount }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile, deleteAccount, requestPasswordReset, resetPasswordWithCode }}>
       {children}
     </AuthContext.Provider>
   )

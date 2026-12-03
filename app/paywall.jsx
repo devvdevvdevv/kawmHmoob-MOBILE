@@ -714,8 +714,8 @@ export default function Paywall() {
  * ⚠️ THE PRICE IS NEVER HARDCODED. `priceString` comes from the store, already
  * localised and already carrying the right currency — a number typed in here
  * would be wrong in every country but one, and wrong everywhere the day the
- * price changes in Play Console. The intended launch price (7.99/month) lives in
- * Play Console and RevenueCat, not in this repo.
+ * price changes in Play Console. The intended launch price (4.99/month, down
+ * from 7.99 on 2026-11-01) lives in Play Console and RevenueCat, not in this repo.
  */
 function PlanRow({ pkg, busy, disabled, onBuy }) {
   const period = PERIOD_LABEL[pkg.packageType] || pkg.packageType
@@ -797,7 +797,7 @@ function PurchaseFailed({ error, onDismiss, onRestore, restoring }) {
 
 function ErrorCard({ message, onRetry }) {
   return (
-    <View className="rounded-md bg-cream-50 p-8 items-center">
+    <View className="rounded-md bg-cream-50 p-6 items-center">
       <Text className="font-serif text-2xl text-stone-900 mb-2 text-center">{message}</Text>
       <Text className="text-stone-600 mb-6 text-center">Check your connection and try again.</Text>
       <Button variant="primary" onPress={onRetry}>Retry</Button>
@@ -808,7 +808,7 @@ function ErrorCard({ message, onRetry }) {
 // Shown when the user is already subscribed.
 function AlreadyPro() {
   return (
-    <View className="rounded-md bg-cream-50 p-8 items-center">
+    <View className="rounded-md bg-cream-50 p-6 items-center">
       {/* Curly apostrophes, not straight ones: a raw ' in JSX text is a lint
           error (react/no-unescaped-entities), and the curly form is what the
           rest of this screen's copy already uses. */}

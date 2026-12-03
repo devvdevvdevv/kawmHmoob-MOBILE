@@ -6,9 +6,12 @@ import { selectSession } from '../../context/ProgressContext.jsx'
 import { categories } from '../../data/vocabulary.js'
 import { quizzes } from '../../data/quizzes.js'
 import { speakLessons, lessonProgress } from '../../data/speakLessons.js'
-import { GENRES, stories, storyStepId } from '../../data/stories.js'
+import { GENRES, stories, storyStepId, isStoryFree } from '../../data/stories.js'
 import { SPEAK_ENABLED } from '../../lib/launch.js'
 import Icon from '../ui/Icon.jsx'
+
+// The story Home suggests first, while unread (2026-11-22). null = no favourite.
+const FEATURED_STORY_ID = 'story-zong-vang'
 
 
 // ⚠️ CARD BORDER REMOVED HERE — 2026-08-29. The 1px cream hairline
@@ -82,9 +85,22 @@ export default function TodayCard() {
   // than the story is what keeps this in step with the shelves — gating lives
   // on the genre, and duplicating that rule here is how the two drift.
   const openGenres = new Set(GENRES.filter((g) => g.free || isPro).map((g) => g.id))
-  const nextStory = stories.find(
-    (s) => openGenres.has(s.genre) && !completedSteps.includes(storyStepId(s.id))
-  )
+  // ⚠️ ALSO THE PER-STORY PAYWALL — 2026-11-22. Since 2026-09-28 stories are Pro one
+  // by one (isStoryFree in stories.js), not only by genre, so the genre test alone
+  // could suggest a story that opens onto a paywall. Was: openGenres.has(s.genre) && …
+  const readable = (s) => openGenres.has(s.genre) && (isStoryFree(s) || isPro)
+  const unread = (s) => !completedSteps.includes(storyStepId(s.id))
+  // ⚠️ ZONG VANG FIRST — 2026-11-22 (author: "make sure Zong Vang's story is on the
+  // home page's story to read"). Suggested ahead of every other story until it's
+  // read; after that, the first unread readable story, as before.
+  // TO UNDO: set FEATURED_STORY_ID to null.
+  const featured = stories.find((s) => s.id === FEATURED_STORY_ID)
+  const nextStory = (featured && readable(featured) && unread(featured) ? featured : null)
+    || stories.find((s) => readable(s) && unread(s))
+  // Was:
+  // const nextStory = stories.find(
+  //   (s) => openGenres.has(s.genre) && !completedSteps.includes(storyStepId(s.id))
+  // )
 
   const suggestions = []
   if (dueCount > 0) {

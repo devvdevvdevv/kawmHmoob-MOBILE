@@ -65,7 +65,13 @@ export const GENRES = [
 // ⚠️ STORIES ARE PRO, PER STORY — 2026-09-28 (author: "paywall on every story except ntxawm's lock
 // and the cat"). The genre `free:` flags above still open the SHELVES; this decides each story.
 // A story with a `warning` (Zong Vang) opens to its warning, then walls inside (story screen).
-export const FREE_STORY_IDS = new Set(['story-ntxawm-lub-xauv', 'story-tus-miv-tus-nas'])
+// ⚠️ ZONG VANG IS FREE — 2026-11-22 (author: "make zong vang story free"). Its content
+// warning still opens first (StoryWarningModal); only the Pro wall after it is gone.
+// It's a community memorial told with the family's testimony, the same reason the
+// `history` shelf was made free in 2026-09 (see GENRES above).
+// TO RESTORE THE WALL: drop 'story-zong-vang' from this set.
+// Was: new Set(['story-ntxawm-lub-xauv', 'story-tus-miv-tus-nas'])
+export const FREE_STORY_IDS = new Set(['story-ntxawm-lub-xauv', 'story-tus-miv-tus-nas', 'story-zong-vang'])
 export function isStoryFree(story) {
   return Boolean(story) && FREE_STORY_IDS.has(story.id)
 }
@@ -1151,6 +1157,39 @@ export const stories = [
         'Descriptions of fatal injuries',
       ],
     },
+    // ── PICTURES — 2026-11-22 (author: "add images for that story"). ─────────
+    // Shown BETWEEN paragraphs, never as lines (guide Decision 1): `after` is the
+    // paragraph number in the reader's margin (1-based), so it can be read straight
+    // off the screen. The files are in src/data/storyImages.js (Decision 2).
+    //   alt      English on purpose: what a screen reader says.
+    //   caption  English, from the paper's own caption where it had one.
+    //   credit   always shown, small, under the caption.
+    // ⚠️ RIGHTS: these are Green Bay Press-Gazette pages (1998–2000), credited but
+    // NOT licensed. Clear them with the paper (USA TODAY Network) before a store
+    // release. The clippings also show the two convicted boys' newspaper photos.
+    // `zong` is the author's own edit of his school photo (a chromatic-aberration
+    // effect), NOT an AI restoration, confirmed by the author 2026-11-22.
+    // MUGSHOTS — added 2026-11-22 (author: "there is mugshots of the two … who killed
+    // him, add those too"). Their Wisconsin Department of Corrections offender-record
+    // photos (public record), placed under ¶43, the paragraph about where each is held.
+    // Cropped to the name line, physical description, photos and photo date: the
+    // prison mailing address and the region agent's office are cut off.
+    // Left out on purpose: the death-location photo, the clippings describing the
+    // fall itself, their 1999 courtroom photos, and every text cut-out (some
+    // contain slurs). They're still in the author's folder.
+    illustrations: [
+      { after: 2, id: 'zong', alt: 'School portrait of Zong Vang, smiling', caption: 'Zong Vang, 13.' },
+      { after: 10, id: 'begged', alt: 'Newspaper clipping headlined "Vang begged his attackers to let him go"', caption: '"Vang begged his attackers to let him go."', credit: 'Mike Hoeft, Green Bay Press-Gazette' },
+      { after: 22, id: 'charged', alt: 'Newspaper clipping headlined "2 boys charged in ramp death had troubles"', caption: '"2 boys charged in ramp death had troubles."', credit: 'Mike Hoeft, Green Bay Press-Gazette' },
+      { after: 24, id: 'separate-trial', alt: 'Newspaper clipping headlined "Separate trial sought in ramp death case"', caption: '"Separate trial sought in ramp death case."', credit: 'Mike Hoeft, Green Bay Press-Gazette' },
+      { after: 26, id: 'father', alt: 'Zong\'s father, Cher Yang Vang, weeping as he testifies at a microphone', caption: 'Cher Yang Vang, Zong\'s father, breaks down while testifying at Omer Ninham\'s sentencing hearing.', credit: 'Patrick Ferron, Green Bay Press-Gazette' },
+      { after: 31, id: 'mother', alt: 'Zong\'s mother, Mai Chou Yang, wiping tears as a woman comforts her', caption: 'Zong\'s mother, Mai Chou Yang, is consoled by Jane Schueller, principal of St. Jude School, moments after Omer Ninham was found guilty.', credit: 'Mike Brunette, Green Bay Press-Gazette' },
+      { after: 36, id: 'sentenced', alt: 'Newspaper page headlined "Teen-ager gets 50 years in ramp death"', caption: '"Teen-ager gets 50 years in ramp death." Crapeau denied parole until 65.', credit: 'Mike Hoeft; photos Ken Wesely, Green Bay Press-Gazette' },
+      { after: 43, id: 'crapeau-doc', alt: 'Wisconsin Department of Corrections record for Richard Crapeau, with front, side and profile photos', caption: 'Richard Crapeau. Department of Corrections photos, taken July 14, 2021. Life sentence; parole eligibility date 2050.', credit: 'Wisconsin Department of Corrections, offender record' },
+      { after: 43, id: 'ninham-doc', alt: 'Wisconsin Department of Corrections record for Omer Ninham, with front, side and profile photos', caption: 'Omer Ninham. Department of Corrections photos, taken January 9, 2025. Life without parole.', credit: 'Wisconsin Department of Corrections, offender record' },
+      { after: 47, id: 'good-brother', alt: 'Newspaper clipping headlined "Teen who died at ramp described as good brother", with a photo of Nhee Vang', caption: '"Teen who died at ramp described as good brother." Nhee Vang testifies at Crapeau\'s trial.', credit: 'Mike Hoeft; photo Ken Behrend, Green Bay Press-Gazette' },
+      { after: 49, id: 'kind-boy', alt: 'Newspaper clipping headlined "Victim described as a kind boy", beside "How to help family of Zong Vang"', caption: '"Victim described as \'a kind boy\'." Neighbours raised money for the family and for the memorial in St. James Park.', credit: 'Green Bay Press-Gazette' },
+    ],
     paragraphs: [
       [
         {
@@ -1967,8 +2006,11 @@ export const stories = [
       ],
       [
         {
-          hmong: 'Nyob kaj siab, Zong Vang.',
-          english: 'Rest in peace, Zong Vang.',
+          // 2026-11-22, the author: "Nyob kaj siab, Zong Vang. turn this into mus zoo koj".
+          // `mus zoo` = go well, said to the one leaving (vocabulary.js, greetings-go-well).
+          // Was: hmong: 'Nyob kaj siab, Zong Vang.', english: 'Rest in peace, Zong Vang.',
+          hmong: 'Mus zoo koj, Zong Vang.',
+          english: 'Go well, Zong Vang.',
         },
       ],
     ],

@@ -34,7 +34,7 @@ const SOURCES = [
     [
       'animals', 'food', 'nature',
       'family-male-perspective', 'family-female-perspective', 'relatives',
-      'clothing', 'tools-household', 'household-rooms', 'buildings',
+      'clothing', 'tools-household', 'tools-home', 'tools-farm' /* split 2026-11-26 */, 'household-rooms', 'buildings',
       'places', 'housing',
       'human-anatomy-face', 'human-anatomy-upper-body',
       'human-anatomy-lower-body', 'human-anatomy-internal-organs',

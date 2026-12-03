@@ -92,7 +92,7 @@ export default function SpeakGroup() {
       </View>
 
       {locked ? (
-        <View className="rounded-md bg-cream-50 shadow-warm p-8 items-center">
+        <View className="rounded-md bg-cream-50 shadow-warm p-6 items-center">
           <Eyebrow tone="accent" className="mb-3">Pro lesson</Eyebrow>
           <Text className="font-serif text-2xl text-stone-900 mb-2 text-center">{phrase.hmong}</Text>
           <Text className="text-stone-700 mb-6 text-center">

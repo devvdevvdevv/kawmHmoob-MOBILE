@@ -1,0 +1,402 @@
+[
+  {
+    "id": "emo-kev-ntxub",
+    "word": "kev ntxub",
+    "gloss": "hatred, animosity",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kev ntxub tsis pab leej twg.",
+    "english": "Hatred helps no one.",
+    "ok": null
+  },
+  {
+    "id": "emo-kev-ntxub-ntxaug",
+    "word": "kev ntxub ntxaug",
+    "gloss": "discrimination, prejudice",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kev ntxub ntxaug tsis zoo.",
+    "english": "Discrimination is wrong.",
+    "ok": null
+  },
+  {
+    "id": "emo-nciab",
+    "word": "nciab",
+    "gloss": "to be sickened by, repulsed by, averse to — strong distaste, a physical or emotional recoi",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv nciab cov nqaij no.",
+    "english": "This meat puts me off.",
+    "ok": null
+  },
+  {
+    "id": "emo-ntxub-ntxaug",
+    "word": "ntxub ntxaug",
+    "gloss": "to discriminate against, show prejudice toward, despise — a group of people",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Cov tub rog Nplog tseem ntxub ntxaug cov Hmoob uas nyob hauv hav zoov.",
+    "english": "The Laotian armed forces still hate the Hmong people living in the jungle.",
+    "ok": null
+  },
+  {
+    "id": "gen-ceeb-laj",
+    "word": "ceeb laj",
+    "gloss": "sick and tired of something; exhausting",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv ceeb laj ua haujlwm txhua hnub.",
+    "english": "I am exhausted from working every day.",
+    "ok": null
+  },
+  {
+    "id": "gen-dai-siab",
+    "word": "dai siab",
+    "gloss": "to miss dearly",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv dai siab kuv niam thaum nws mus lawm.",
+    "english": "I miss my mother dearly when she is away.",
+    "ok": null
+  },
+  {
+    "id": "gen-pauj",
+    "word": "pauj",
+    "gloss": "to take revenge; to pay back",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws tsis xav pauj rau nws.",
+    "english": "He does not want revenge.",
+    "ok": null
+  },
+  {
+    "id": "gen-peem",
+    "word": "peem",
+    "gloss": "to endure",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws peem dhau lub sijhawm nyuaj.",
+    "english": "She endured the difficult period.",
+    "ok": null
+  },
+  {
+    "id": "gen-xijpeem",
+    "word": "xijpeem",
+    "gloss": "do not stress about it",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Xijpeem, peb yuav nrhiav kev daws.",
+    "english": "Don't stress; we will find a solution.",
+    "ok": null
+  },
+  {
+    "id": "misc-hlub",
+    "word": "hlub",
+    "gloss": "to love",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv hlub kuv tsev neeg heev.",
+    "english": "I love my family very much.",
+    "ok": null
+  },
+  {
+    "id": "misc-luab-lim",
+    "word": "luab lim",
+    "gloss": "to tease, to mock, to make fun of",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Tsis txhob luab lim koj tus phooj ywg.",
+    "english": "Do not make fun of your friend.",
+    "ok": null
+  },
+  {
+    "id": "misc-npau-taws",
+    "word": "npau taws",
+    "gloss": "anger, angry; metaphorical description of \"boiling over\" like fire or hot liquid, leading ",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws npau taws thaum hnov xov ntawd.",
+    "english": "He became angry when he heard that news.",
+    "ok": null
+  },
+  {
+    "id": "misc-ntshai",
+    "word": "ntshai",
+    "gloss": "fear; be afraid · frightening; scary — in \"txaus ntshai\"",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv ntshai thaum tsaus ntuj.",
+    "english": "I am afraid at night.",
+    "ok": null
+  },
+  {
+    "id": "misc-tu",
+    "word": "tu",
+    "gloss": "to care for, look after, maintain, tend · to stop, break off, cease (by context) · in \"tu ",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws tu siab tom qab hnov xov ntawd.",
+    "english": "She was sad after hearing that news.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-dav",
+    "word": "siab dav",
+    "gloss": "considerate, generous (lit. \"wide liver\")",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws siab dav thiab nyiam pab lwm tus.",
+    "english": "She is generous and likes helping others.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-dub",
+    "word": "siab dub",
+    "gloss": "malicious, black-hearted (lit. \"black liver\")",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Tus neeg ntawd siab dub heev.",
+    "english": "That person is very malicious.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-hnyav",
+    "word": "siab hnyav",
+    "gloss": "slow, sluggish (lit. \"heavy liver\")",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws siab hnyav tsis xav pib ua haujlwm.",
+    "english": "He is sluggish and does not want to start working.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-me",
+    "word": "siab me",
+    "gloss": "cowardly; petty (lit. \"little liver\")",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws siab me thaum ntsib teeb meem.",
+    "english": "He becomes timid when problems arise.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-noun",
+    "word": "siab",
+    "gloss": "the liver — and the seat of feeling and intention, where English says heart (noun); what t",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws muaj lub siab zoo.",
+    "english": "He has a good heart.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-nqaim",
+    "word": "siab nqaim",
+    "gloss": "selfish, inconsiderate (lit. \"narrow liver\")",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws siab nqaim heev rau lwm tus.",
+    "english": "He is very inconsiderate toward others.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-phem",
+    "word": "siab phem",
+    "gloss": "mean, cruel (lit. \"bad liver\")",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Tus txiv neej ntawd siab phem heev.",
+    "english": "That man is very cruel.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-txaus",
+    "word": "txaus siab",
+    "gloss": "pleased, content (lit. \"enough liver\")",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws txaus siab rau nws txoj haujlwm.",
+    "english": "She is satisfied with her work.",
+    "ok": null
+  },
+  {
+    "id": "personality-siab-zoo-siab",
+    "word": "zoo siab",
+    "gloss": "glad, happy (lit. \"good liver\")",
+    "set": "personality-siab",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv zoo siab uas koj tuaj.",
+    "english": "I am happy that you came.",
+    "ok": null
+  },
+  {
+    "id": "phr-chim",
+    "word": "chim",
+    "gloss": "anger; be angry (noun / stative verb) · inner feeling; disposition in compounds (noun)",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv chim thaum hnov cov lus ntawd.",
+    "english": "I got angry when I heard those words.",
+    "ok": null
+  },
+  {
+    "id": "phr-chim-siab",
+    "word": "chim siab",
+    "gloss": "to be angry, to be upset; bitter, wrathful, resentful, hateful",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws chim siab vim raug thuam.",
+    "english": "She was upset because she was mocked.",
+    "ok": null
+  },
+  {
+    "id": "phr-lom-zem",
+    "word": "lom zem",
+    "gloss": "fun, funny, enjoyable",
+    "set": "reading-emotion",
+    "where": "u-siab (unit 39)",
+    "hmong": "Hnub no peb lom zem heev.",
+    "english": "We had a lot of fun today.",
+    "ok": null
+  },
+  {
+    "id": "verbs-check-on",
+    "word": "xyuas",
+    "gloss": "to check on, to look after",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv mus xyuas kuv pog.",
+    "english": "I go check on my grandmother.",
+    "ok": null
+  },
+  {
+    "id": "verbs-come",
+    "word": "los",
+    "gloss": "to come",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Thaum nws los, kuv mus.",
+    "english": "When he/she comes, I go.",
+    "ok": null
+  },
+  {
+    "id": "verbs-connect",
+    "word": "txuas",
+    "gloss": "to connect, join, attach",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv txuas ob txoj hlua.",
+    "english": "I connect the two ropes.",
+    "ok": null
+  },
+  {
+    "id": "verbs-have",
+    "word": "muaj",
+    "gloss": "to have; to possess",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv tsis muaj koj cov khoom.",
+    "english": "I don't have your things.",
+    "ok": null
+  },
+  {
+    "id": "verbs-kom",
+    "word": "kom",
+    "gloss": "to tell; to direct someone to do something (verb)",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Nws kom kuv mus nrog nws.",
+    "english": "She told me to go with her.",
+    "ok": null
+  },
+  {
+    "id": "verbs-meet",
+    "word": "ntsib",
+    "gloss": "to meet; to encounter",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Peb ntsib nws hnub no.",
+    "english": "We meet him/her today.",
+    "ok": null
+  },
+  {
+    "id": "verbs-ntxuav-khaub-ncaws",
+    "word": "ntxuav khaub ncaws",
+    "gloss": "to do the laundry (ntxuav = wash + khaub ncaws = clothes)",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv ntxuav khaub ncaws.",
+    "english": "I do the laundry.",
+    "ok": null
+  },
+  {
+    "id": "verbs-ntxuav-tais-diav",
+    "word": "ntxuav tais diav",
+    "gloss": "to wash the dishes (ntxuav = wash + tais diav = bowls and spoons, the dishes)",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv ntxuav tais diav.",
+    "english": "I wash the dishes.",
+    "ok": null
+  },
+  {
+    "id": "verbs-nug-lus",
+    "word": "nug lus",
+    "gloss": "to ask a question (nug = ask + lus = words) — ⚠️ check the most natural usage for the dial",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv nug lus.",
+    "english": "I ask a question.",
+    "ok": null
+  },
+  {
+    "id": "verbs-thaij-duab",
+    "word": "thaij duab",
+    "gloss": "to take a photo (thaij = take a photograph + duab = picture, image)",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv thaij duab.",
+    "english": "I take a photo.",
+    "ok": null
+  },
+  {
+    "id": "verbs-tham-lus",
+    "word": "tham lus",
+    "gloss": "to talk, to converse (tham = talk + lus = words, language)",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv tham lus.",
+    "english": "I talk.",
+    "ok": null
+  },
+  {
+    "id": "verbs-txog",
+    "word": "txog",
+    "gloss": "to reach; to arrive at (verb)",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Peb txog tsev lawm.",
+    "english": "We have arrived home.",
+    "ok": null
+  },
+  {
+    "id": "verbs-ua-noj",
+    "word": "ua noj",
+    "gloss": "to cook, to prepare food (ua = do + noj = eat)",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv ua noj.",
+    "english": "I cook.",
+    "ok": null
+  },
+  {
+    "id": "verbs-vam",
+    "word": "vam",
+    "gloss": "to hope — vam tias, to hope that",
+    "set": "verbs",
+    "where": "u-siab (unit 39)",
+    "hmong": "Kuv vam tias nws yuav tuaj.",
+    "english": "I hope he will come.",
+    "ok": null
+  }
+]

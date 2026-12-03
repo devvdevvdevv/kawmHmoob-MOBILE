@@ -6,6 +6,8 @@ import { getUnit, unitExampleWords, isPhraseEntry } from '../data/path.js'
 import { grammarSentences } from '../data/grammarSentences.js'
 import { PATH_SENTENCES } from '../data/pathSentences.js'  // 2026-09-28 — per-unit extras, see pathUnitExercises
 import { isCategoryFree } from './vocabAccess.js'
+import { tagOf } from './partsOfSpeech.js' // gp-describing: "has an adjective" (2026-11-26)
+import { EVERYDAY_SENTENCES } from '../data/everydaySentences.js' // the author's own everyday sentences (2026-11-26)
 
 // SENTENCE BUILDER exercises, derived from the vocabulary — no new content file.
 //
@@ -253,6 +255,28 @@ export function allSentenceExercises() {
     }
   }
 
+  // ── The author's own everyday sentences (2026-11-26) ─────────────────────
+  // src/data/everydaySentences.js: written / checked by the author, so treated as reviewed.
+  // No vocabulary category, so they reach Build by grammar, the grammar drills and Mixed, but
+  // never a topic group. Same dedupe and word-count rules as everything above.
+  for (const s of EVERYDAY_SENTENCES) {
+    if (!s?.hmong || !s?.english) continue
+    const key = s.hmong.trim().toLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    const tokens = tokenizeSentence(s.hmong)
+    if (tokens.length < MIN_TOKENS || tokens.length > MAX_TOKENS) continue
+    out.push({
+      id: s.id,
+      hmong: s.hmong,
+      english: s.english,
+      tokens,
+      word: s.word || '',
+      categoryTitle: 'Everyday sentences',
+      categoryId: 'everyday-author',
+    })
+  }
+
   // ── Then the placeholder grammar sentences ───────────────────────────────
   // AFTER the vocabulary loop on purpose, and sharing its `seen` set: if a
   // speaker-written example and a placeholder are the same sentence, the real
@@ -393,6 +417,15 @@ const GRAMMAR_PATTERNS = [
     any: ['yog'],
   },
   {
+    // 2026-11-26 (author: "dedicated to certain grammar groups, e.g. to be, with muaj, yog, hu ua,
+    // nyob, with a bunch of trick questions"). Every sentence using one of the four; in its drill
+    // the OTHER three always sit among the chips (DECOY_WORDS below).
+    id: 'gp-to-be',
+    title: 'To Be: Muaj, Yog, Hu Ua, Nyob',
+    blurb: 'Four words English says as "to be". Pick the right one: to have, to be, to be called, to be at.',
+    any: ['muaj', 'yog', 'hu ua', 'nyob'],
+  },
+  {
     id: 'gp-wanting',
     title: 'Wanting and Will',
     blurb: 'Xav and yuav — intending, wanting, and what happens next.',
@@ -441,7 +474,27 @@ const GRAMMAR_PATTERNS = [
     id: 'gp-time',
     title: 'When It Happens',
     blurb: 'Hnub no, tagkis, thaum — placing it in time.',
-    any: ['hnub', 'tagkis', 'tag kis', 'naghmo', 'nag hmo', 'nim no', 'thaum', 'xyoo', 'hli', 'teev', 'sij hawm'],
+    // + 'hnub no', 'hmo no' (2026-11-26): they became COMPOUNDS (so their `no` doesn't count as
+    // a pointer), which hides the single word `hnub` inside them, so the phrases are listed here.
+    any: ['hnub', 'tagkis', 'tag kis', 'naghmo', 'nag hmo', 'nim no', 'hnub no', 'hmo no', 'thaum', 'xyoo', 'hli', 'teev', 'sij hawm'],
+  },
+  // ── Added 2026-11-26 for the multi-concept builder (author: "the user would pick classifiers,
+  // with adjectives, with pointers: this dog is very big, tus aub no loj heev") ──
+  {
+    id: 'gp-pointers',
+    title: 'Pointers (This & That)',
+    blurb: 'No, ntawd, ko: this, that, that over there, after the noun.',
+    // `no` inside hnub no / nim no / hmo no ("today", "now", "tonight") is consumed by COMPOUNDS,
+    // so time words don't count as pointing.
+    any: ['no', 'ntawd', 'ko'],
+  },
+  {
+    id: 'gp-describing',
+    title: 'Describing',
+    blurb: 'Describing words after the noun, and how much: loj heev, zoo kawg.',
+    // An adjective the vocabulary already tags (partsOfSpeech.js tagOf), or an intensifier.
+    any: ['heev', 'kawg', 'tshaj', 'dua'],
+    test: (loose) => loose.some((w) => tagOf(w) === 'adjective'),
   },
   // ── Below the threshold on today's data, and deliberately still listed ──
   // sentenceGroups() hides anything under SESSION_LENGTH, so these cost nothing
@@ -487,7 +540,8 @@ const GRAMMAR_PATTERNS = [
     id: 'gp-connectors',
     title: 'Joining Clauses',
     blurb: 'Thiab, tab sis, vim hais tias — two ideas in one sentence.',
-    any: ['thiab', 'tab sis', 'vim hais tias', 'los sis', 'yog tias'],
+    // + 'los yog' (or), 2026-11-26: now a compound, so it's found here rather than under yog.
+    any: ['thiab', 'tab sis', 'vim hais tias', 'los sis', 'los yog', 'yog tias'],
   },
   {
     id: 'gp-particles',
@@ -530,12 +584,21 @@ const GRAMMAR_PATTERNS = [
 // Add to this list, not to a pattern's `not`, when the next one turns up.
 const COMPOUNDS = [
   'vim hais tias', // longest first — see the greedy loop below
+  // 2026-11-26, with gp-to-be: "therefore", "so" and "or" contain yog but aren't "to be".
+  'yog li ntawd',
+  'yog li',
+  'los yog',
   'los sis',
   'yog tias',
   'ib puas',
   'tsis txhob',
   'txhob txwm',
   'tab sis',
+  // 2026-11-26, with gp-pointers: "today", "now", "tonight" contain `no` (this) but don't point
+  // at anything. gp-time lists these phrases itself, so it still finds them.
+  'hnub no',
+  'nim no',
+  'hmo no',
 ].map((c) => c.split(' '))
 
 /** True when the sentence shows this pattern. Whole words only — never substrings. */
@@ -560,7 +623,47 @@ function matchesPattern(hmong, pattern) {
   // wordLookup documents for its tier-2 phrase search.
   const present = (t) => (t.includes(' ') ? joined.includes(` ${t} `) : loose.includes(t))
   if (pattern.not && pattern.not.some(present)) return false
-  return pattern.any.some(present)
+  // `test` (2026-11-26, gp-describing): an extra rule on the loose words, e.g. "has an adjective".
+  return pattern.any.some(present) || Boolean(pattern.test && pattern.test(loose))
+}
+
+// ── PICK YOUR OWN GRAMMAR — 2026-11-26 ──────────────────────────────────────
+// Author: "an additional implementation for the sentence builder: a sentence is provided in
+// English, something that uses different Hmong grammar concepts but is an everyday phrase, that
+// the user has to build … the user picks which concepts they want, e.g. classifiers with
+// adjectives with pointers: 'this dog is very big' → tus aub no loj heev … they can pick
+// whatever they want, e.g. conjunctions and verbs … and a module where everything is randomized."
+//
+// A MIX group id is `mix-<gp-id>~<gp-id>…`: the sentences that show EVERY chosen concept
+// (intersection, so "classifiers + pointers + describing" really gets "tus aub no loj heev").
+// `mix-all` is the randomized one: every reviewed sentence that combines at least TWO concepts,
+// i.e. the sentences that actually mix grammar. No new sentences: the concepts are read from the
+// reviewed sentences' own words, the same way the grammar drills are.
+export const MIX_PREFIX = 'mix-'
+export const MIX_ALL = 'mix-all'
+export const GRAMMAR_CONCEPTS = GRAMMAR_PATTERNS.map(({ id, title, blurb }) => ({ id, title, blurb }))
+
+export function isMixGroup(groupId) {
+  return typeof groupId === 'string' && groupId.startsWith(MIX_PREFIX)
+}
+export function mixGroupId(conceptIds) {
+  return `${MIX_PREFIX}${conceptIds.join('~')}`
+}
+function conceptIdsOf(groupId) {
+  return String(groupId).slice(MIX_PREFIX.length).split('~').filter(Boolean)
+}
+/** The concepts a sentence shows (ids). */
+export function conceptsOf(hmong) {
+  return GRAMMAR_PATTERNS.filter((p) => matchesPattern(hmong, p)).map((p) => p.id)
+}
+/** Reviewed sentences showing ALL of these concepts; MIX_ALL = every sentence with 2+ concepts. */
+export function exercisesForConcepts(conceptIds) {
+  const all = allSentenceExercises().filter((ex) => !PATH_ONLY_CATEGORIES.has(ex.categoryId) && !ex.placeholder)
+  if (!conceptIds || conceptIds.length === 0 || conceptIds[0] === 'all') {
+    return all.filter((ex) => conceptsOf(ex.hmong).length >= 2)
+  }
+  const patterns = conceptIds.map((id) => GRAMMAR_PATTERNS.find((p) => p.id === id)).filter(Boolean)
+  return all.filter((ex) => patterns.every((p) => matchesPattern(ex.hmong, p)))
 }
 
 export function isGrammarGroup(groupId) {
@@ -799,6 +902,9 @@ export function exercisesInGroup(groupId, { freeOnly = false, unitIds = null } =
     const list = unverifiedExercises()
     return freeOnly ? list.filter((ex) => isCategoryFree(ex.categoryId)) : list
   }
+  // Pick-your-own grammar (2026-11-26): whole, like the grammar drills; the session screen's
+  // own free taste / daily allowance still applies.
+  if (isMixGroup(groupId)) return exercisesForConcepts(groupId === MIX_ALL ? ['all'] : conceptIdsOf(groupId))
   if (String(groupId || '').startsWith('path-')) {
     const unitId = groupId.slice('path-'.length)
     const must = getUnit(unitId)?.sentencesMustInclude
@@ -874,6 +980,11 @@ export function groupOpenFor(groupId, isPro) {
 export function sentenceGroupTitle(groupId) {
   if (!groupId || groupId === MIXED) return 'Mixed practice'
   if (groupId === UNVERIFIED) return 'Unverified sentences'
+  // "Classifiers + Pointers + Describing" (2026-11-26).
+  if (groupId === MIX_ALL) return 'Everything, mixed'
+  if (isMixGroup(groupId)) {
+    return conceptIdsOf(groupId).map((id) => GRAMMAR_PATTERNS.find((p) => p.id === id)?.title).filter(Boolean).join(' + ') || 'Sentence builder'
+  }
   if (String(groupId).startsWith('path-')) return getUnit(groupId.slice('path-'.length))?.title || 'Sentence builder'
   if (isGrammarGroup(groupId)) {
     return GRAMMAR_PATTERNS.find((p) => p.id === groupId)?.title || 'Sentence builder'
@@ -895,12 +1006,40 @@ export function sentenceGroupTitle(groupId) {
 // yog li ntawd added 2026-09-28 — the fuller yog li, so the two are twins.
 const SO_THEN_WORDS = ['yog li', 'yog li ntawd', 'thiaj li', 'thiaj', 'ces', 'txawm']
 const DECOY_TWINS = { thiaj: 'thiaj li', 'thiaj li': 'thiaj', 'yog li': 'yog li ntawd', 'yog li ntawd': 'yog li' }
-export const DECOY_WORDS = { 'path-u-so-then': SO_THEN_WORDS, 'so-then': SO_THEN_WORDS }
+// ── TRICK-CHOICE DRILLS — 2026-11-26 (author: "dedicated to certain grammar groups, e.g. to be,
+// with muaj, yog, hu ua, nyob, with a bunch of trick questions: 'My name is ___', and in the
+// builder there'd be nyob, hu ua, yog, muaj there to confuse and trick the learner so they'd
+// have to pick"). Same mechanism as So, Then & Therefore: the set's OTHER words are extra chips.
+const TO_BE_WORDS = ['muaj', 'yog', 'hu ua', 'nyob']
+const DIRECTION_WORDS = ['mus', 'tuaj', 'los']
+const POINTER_WORDS = ['no', 'ntawd', 'ko']
+export const DECOY_WORDS = {
+  'path-u-so-then': SO_THEN_WORDS,
+  'so-then': SO_THEN_WORDS,
+  'gp-to-be': TO_BE_WORDS, // 2026-11-26
+  'gp-direction': DIRECTION_WORDS, // 2026-11-26
+  'gp-pointers': POINTER_WORDS, // 2026-11-26
+}
+/** The drills with trick choices, for the Build by grammar screen (2026-11-26). */
+export const TRICK_DRILLS = [
+  { id: 'gp-to-be', title: 'To be', words: 'muaj · yog · hu ua · nyob', blurb: 'My name is… I have… I am at… Pick the right "to be".' },
+  { id: 'gp-direction', title: 'Coming & going', words: 'mus · tuaj · los', blurb: 'Going away, coming here, coming back.' },
+  { id: 'gp-pointers', title: 'This & that', words: 'no · ntawd · ko', blurb: 'This, that, and that over there.' },
+]
 export function decoysFor(tokens, groupId) {
-  const pool = DECOY_WORDS[groupId]
-  if (!pool) return []
-  const have = new Set(tokens.map((t) => t.toLowerCase()))
-  return pool.filter((w) => !have.has(w) && !have.has(DECOY_TWINS[w]))
+  // A mix that includes a trick-drill concept gets that drill's tricks too (2026-11-26).
+  const pool = isMixGroup(groupId)
+    ? [...new Set(conceptIdsOf(groupId).flatMap((id) => DECOY_WORDS[id] || []))]
+    : DECOY_WORDS[groupId]
+  if (!pool || pool.length === 0) return []
+  // Punctuation stripped before comparing (2026-11-26): a chip like “Yog or lawm.” must still
+  // count as yog / lawm, or a bare "yog" decoy would sit next to it looking like the same word.
+  const norm = tokens.map((t) => t.toLowerCase().replace(/[^\p{L}\s]/gu, '').trim()).filter(Boolean)
+  const have = new Set(norm)
+  // Also check the sentence as a whole: "hu ua" is two chips (hu | ua), so a set lookup alone
+  // would offer a "hu ua" decoy to a sentence that already says it (2026-11-26).
+  const joined = ` ${norm.join(' ')} `
+  return pool.filter((w) => !have.has(w) && !have.has(DECOY_TWINS[w]) && !joined.includes(` ${w} `))
 }
 
 export function buildSentenceSession(count = SESSION_LENGTH, groupId = MIXED, opts = {}) {
@@ -952,6 +1091,117 @@ export function wordAccuracy(placed, exercise) {
   }
   return { correct, total }
 }
+
+
+// compare Build
+
+export function compareBuild(placed, tokens){
+
+  const outro = []
+
+  const total = tokens.length
+
+  for (let i = 0; i < total; i++){
+    // true or false for THIS slot — no `if`, so every word gets pushed, right or wrong.
+    const ok = (placed[i]?.text || '').toLowerCase() === tokens[i].toLowerCase()
+    outro.push({text: placed[i]?.text, ok: ok})
+  }
+
+  return outro
+}
+
+
+
+
+// LONGEST COMMON SUBSEQUENCE (LCS) — which placed words are in the right ORDER.
+// Same output as compareBuild: [{ text, ok }, …], one entry per word the learner placed.
+// Unlike compareBuild (slot by slot), a missing or extra word doesn't turn everything after it red.
+export function compareBuildLcs(placed, tokens){
+
+  // ── PART 1: an empty score table ────────────────────────────────────────────
+  // Rows = placed words + 1, columns = answer words + 1. Every box starts at 0.
+  // The extra row 0 / column 0 are a border of zeros meaning "no words yet = 0 matched".
+  const table = Array.from({length: placed.length + 1}, () => Array(tokens.length + 1).fill(0))
+
+  // ── PART 2: fill in the scores ──────────────────────────────────────────────
+  // Each box = "how many words match, in order, using the first i placed words and the first j
+  // answer words". Start both loops at 1 so the zero border is never overwritten.
+  for (let i = 1; i <= placed.length; i++ ){          // every placed word (a row)
+
+    for (let j = 1; j <= tokens.length; j++){         // against every answer word (a column)
+
+      // The two words this box compares. -1 because the table is one ahead of the word lists
+      // (row 1 is placed[0]). placed holds chip objects (.text); tokens are plain strings.
+      const a = placed[i-1].text.toLowerCase()
+
+      const b = tokens[j-1].toLowerCase()
+
+
+      if (a === b){
+
+        // MATCH: the score before both of these words (up-left box) + 1 point for this match.
+        table[i][j] = table[i-1][j-1] + 1
+
+      } else {
+
+        // NO MATCH: no new point. Carry forward the better score so far — without this placed
+        // word (box above) or without this answer word (box to the left).
+        table[i][j] = Math.max(table[i-1][j], table[i][j-1])
+
+      }
+
+    }
+
+  }
+
+  // ── PART 3: walk back to find WHICH words made the score ────────────────────
+  // Start every placed word as wrong (red); the walk turns the matched ones green.
+  const outro = placed.map((chip) => ({ text: chip.text, ok: false }))
+
+  // Start at the bottom-right box (the final score) and walk back toward the top-left.
+  let i = placed.length
+  let j = tokens.length
+
+  while (i > 0 && j > 0){                             // stop when we hit the zero border
+
+    const a = placed[i-1].text.toLowerCase()          // same two words as in Part 2
+    const b = tokens[j-1].toLowerCase()
+
+    if (a === b){
+
+      // These two matched in Part 2, so this placed word is part of the in-order run: green.
+      outro[i-1].ok = true
+      // Step diagonally (up-left) — both words are used up.
+      i--
+      j--
+
+    } else if (table[i-1][j] >= table[i][j-1]){
+
+      // No match, and the score came from ABOVE: skip this placed word (it stays red).
+      i--
+
+    } else {
+
+      // No match, and the score came from the LEFT: skip this answer word (marks nothing).
+      j--
+
+    }
+
+  }
+
+  // One { text, ok } per placed word — exactly what CompareRows reads.
+  return outro
+
+}
+
+
+
+
+
+
+
+
+
 
 // Points for ONE correctly built sentence. Harder builds are worth more — a
 // 9-chip sentence finished correctly isn't scored the same as a 3-chip warm-up

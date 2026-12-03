@@ -4,6 +4,9 @@ import { toneDrillWords } from './toneDrill.js'
 
 import {categories} from './vocabulary.js'
 import { getUnit, unitWords } from './path.js'
+// Grammar in context COMMENTED OUT 2026-12-02 (author). TO RESTORE: uncomment this import and the
+// two `grammarQuizItems` lines below (questionCount, getQuizDataset).
+// import { grammarQuizItems } from './grammarContext.js' // path unit quizzes' grammar Q (2026-11-27)
 import { isCategoryFree } from '../lib/vocabAccess.js'
 
 // Quiz shape: { id, title, description, questionCount, questionTypes, category, tier? }
@@ -149,7 +152,8 @@ function pathQuizConfig(id) {
     category: 'Path',
     reversible: true,
     tier: unit.free ? 'free' : 'pro',
-    questionCount: unitWords(unit).length,
+    questionCount: unitWords(unit).length, // grammar in context commented out 2026-12-02
+    // questionCount: unitWords(unit).length + grammarQuizItems(unit.id).length, // + grammar Q (2026-11-27)
   }
 }
 
@@ -171,7 +175,8 @@ function pathQuizConfig(id) {
  */
 export function orientDataset(dataset, direction, config) {
   if (direction !== 'english-hmong' || !config?.reversible) return dataset
-  return dataset.map((d) => ({ ...d, prompt: d.answer, answer: d.prompt }))
+  // A fixed-choice item ("Which is right?", 2026-11-27) is one-way by nature: left as is.
+  return dataset.map((d) => (d.fixedOptions ? d : { ...d, prompt: d.answer, answer: d.prompt }))
 }
 
 
@@ -180,12 +185,19 @@ export function getQuizDataset(id) {
   // A path unit's quiz asks the unit's own words — the same shape as a vocab
   // quiz, so every question type and the direction preference work unchanged.
   if (id.startsWith('path-')) {
-    return unitWords(getUnit(id.slice('path-'.length))).map((item) => ({
-      id: item.id,
-      prompt: item.hmongRPA,
-      answer: item.english,
-      audio: item.audioFile,
-    }))
+    const unitId = id.slice('path-'.length)
+    return [
+      ...unitWords(getUnit(unitId)).map((item) => ({
+        id: item.id,
+        prompt: item.hmongRPA,
+        answer: item.english,
+        audio: item.audioFile,
+      })),
+      // + the unit's "Which is right?" grammar question, when it has a Grammar in context
+      // card (2026-11-27, src/data/grammarContext.js). Empty for every other unit.
+      // ...grammarQuizItems(unitId), // commented out 2026-12-02 (author)
+    ]
+    // Was: return unitWords(getUnit(...)).map((item) => ({ id, prompt, answer, audio }))
   }
 
   if (id.startsWith('vocab-')){

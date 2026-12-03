@@ -64,6 +64,22 @@ export function unitIntro(unit) {
     (s) => s.kind === 'practice' && Array.isArray(s.questions) && s.questions.length > 0
   ) || null
 
+  // ── ⚠️ EVERY "CHOOSE THE RIGHT ONE" CHECK, FOR THE UNIT SCREEN — 2026-11-22 ──
+  // Author: "add the 'choose the right' as an additional thing within the paths
+  // directly." The intro card's button (above) was pronouns-only and hidden inside
+  // the collapsible. The unit screen now shows ONE extra row for any unit whose
+  // lesson has practice steps, multi-question (pronouns: 12 situations) OR the
+  // single-question kind ("Yog or nyob?", "Which rau?"). It opens on the FIRST
+  // practice step; the lesson's later practice steps follow it in order.
+  // NOT a path step: not counted, not required, can't re-lock anything (the rule
+  // at the top of this file).
+  const practiceSteps = (lesson?.steps || []).filter((s) => s.kind === 'practice')
+  const firstPractice = practice || practiceSteps[0] || null
+  const questionCount = practiceSteps.reduce(
+    (n, s) => n + (Array.isArray(s.questions) ? s.questions.length : 1),
+    0
+  )
+
   return {
     lesson,
     step,
@@ -79,6 +95,15 @@ export function unitIntro(unit) {
     // exit from the drill returns to this unit rather than to Learn.
     practiceHref: practice
       ? `/learn/${learnUnit.id}/${lesson.id}?fromUnit=${unit.id}&step=${practice.id}`
+      : null,
+    // The unit screen's extra row (2026-11-22). null when the lesson has no practice.
+    extraPractice: firstPractice
+      ? {
+          title: firstPractice.title,
+          stepIds: practiceSteps.map((s) => s.id), // all done → the row shows ✓
+          questionCount,
+          href: `/learn/${learnUnit.id}/${lesson.id}?fromUnit=${unit.id}&step=${firstPractice.id}`,
+        }
       : null,
   }
 }

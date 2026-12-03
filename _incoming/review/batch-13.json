@@ -1,0 +1,402 @@
+[
+  {
+    "id": "cook-kauv",
+    "word": "kauv",
+    "gloss": "to roll",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Nws kauv daim nplooj zaub nrog nqaij rau hauv.",
+    "english": "They roll the vegetable leaf with meat inside.",
+    "ok": null
+  },
+  {
+    "id": "cook-kib",
+    "word": "kib",
+    "gloss": "to deep-fry; to stir-fry",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Peb kib nqaij qaib rau noj hmo no.",
+    "english": "We fry chicken for dinner tonight.",
+    "ok": null
+  },
+  {
+    "id": "cook-kua-dub",
+    "word": "kua dub",
+    "gloss": "soy sauce",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Nws muab kua dub rau cov nqaij qaib.",
+    "english": "They put soy sauce on the chicken.",
+    "ok": null
+  },
+  {
+    "id": "cook-kua-liab",
+    "word": "kua liab",
+    "gloss": "chili sauce",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv nyiam noj nqaij nrog kua liab me ntsis.",
+    "english": "I like to eat meat with a little chili sauce.",
+    "ok": null
+  },
+  {
+    "id": "cook-kua-txob",
+    "word": "kua txob",
+    "gloss": "chili pepper",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Nws txiav kua txob tso rau hauv zaub kib.",
+    "english": "They cut chili peppers into the stir-fried vegetables.",
+    "ok": null
+  },
+  {
+    "id": "cook-nab-pas",
+    "word": "nab pas",
+    "gloss": "fish sauce",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Niam ntxiv nab pas me ntsis rau hauv cov kua zaub kom qab dua.",
+    "english": "Mom adds a little fish sauce to the soup to make it more flavorful.",
+    "ok": null
+  },
+  {
+    "id": "cook-nthua",
+    "word": "nthua",
+    "gloss": "to pan-fry",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Nws nthua cov ntses hauv lub lauj kaub kub.",
+    "english": "They pan-fry the fish in a hot pan.",
+    "ok": null
+  },
+  {
+    "id": "cook-ntsev",
+    "word": "ntsev",
+    "gloss": "salt",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Thov muab ntsev me ntsis rau hauv cov kua zaub.",
+    "english": "Please put a little salt in the soup.",
+    "ok": null
+  },
+  {
+    "id": "cook-piam-nuas",
+    "word": "piam nuas",
+    "gloss": "MSG; monosodium glutamate",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Nws muab piam nuas me ntsis rau hauv cov kua zaub kom qab dua.",
+    "english": "They add a little MSG to the soup to make it more flavorful.",
+    "ok": null
+  },
+  {
+    "id": "cook-piam-thaj",
+    "word": "piam thaj",
+    "gloss": "sugar",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv muab piam thaj me ntsis rau hauv kuv lub khob tshuaj yej.",
+    "english": "I put a little sugar in my cup of tea.",
+    "ok": null
+  },
+  {
+    "id": "cook-pleev",
+    "word": "pleev",
+    "gloss": "to spread",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv pleev kua ntswv rau saum qhaub cij.",
+    "english": "I spread sauce on the bread.",
+    "ok": null
+  },
+  {
+    "id": "cook-qhiav",
+    "word": "qhiav",
+    "gloss": "ginger",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Niam muab qhiav tso rau hauv cov kua zaub qaib.",
+    "english": "Mom puts ginger in the chicken soup.",
+    "ok": null
+  },
+  {
+    "id": "cook-qhwv",
+    "word": "qhwv",
+    "gloss": "to wrap",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Niam qhwv cov nqaij rau hauv nplooj tsawb ua ntej cub.",
+    "english": "Mom wraps the meat in banana leaves before steaming it.",
+    "ok": null
+  },
+  {
+    "id": "cook-suam",
+    "word": "suam",
+    "gloss": "to mince",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Niam suam cov nqaij npuas kom zoo ua ntej kib.",
+    "english": "Mom minces the pork well before frying it.",
+    "ok": null
+  },
+  {
+    "id": "cook-tsuav",
+    "word": "tsuav",
+    "gloss": "to chop finely",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv tsuav qij kom me me tso rau hauv cov nqaij kib.",
+    "english": "I finely chop garlic to put in the stir-fried meat.",
+    "ok": null
+  },
+  {
+    "id": "cook-txhoov",
+    "word": "txhoov",
+    "gloss": "to chop",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Nws txhoov cov zaub rau hauv lub tais.",
+    "english": "They chop the vegetables into a bowl.",
+    "ok": null
+  },
+  {
+    "id": "cook-zom",
+    "word": "zom",
+    "gloss": "to grind",
+    "set": "cooking",
+    "where": "Food & Kitchen",
+    "hmong": "Nws zom kua txob nrog qij ua kua liab.",
+    "english": "They grind chili peppers with garlic to make chili sauce.",
+    "ok": null
+  },
+  {
+    "id": "misc-nplej",
+    "word": "nplej",
+    "gloss": "rice (still on the plant)",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Cov nplej hauv teb tab tom daj lawm.",
+    "english": "The rice in the field is turning golden.",
+    "ok": null
+  },
+  {
+    "id": "misc-paj-kws",
+    "word": "paj kws",
+    "gloss": "corn",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Peb ci paj kws noj thaum tsev neeg sib sau ua ke.",
+    "english": "We grill corn when the family gets together.",
+    "ok": null
+  },
+  {
+    "id": "animal-aub-puv-pij",
+    "word": "aub puv pij",
+    "gloss": "puppy",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Tus aub puv pij no ntxim hlub.",
+    "english": "This puppy is adorable.",
+    "ok": null
+  },
+  {
+    "id": "animal-cua-nab",
+    "word": "cua nab",
+    "gloss": "worm; earthworm",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Tus cua nab nyob hauv av.",
+    "english": "The earthworm lives in the soil.",
+    "ok": null
+  },
+  {
+    "id": "animal-dais",
+    "word": "dais",
+    "gloss": "bear",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Kuv pom ib tus dais.",
+    "english": "I see a bear.",
+    "ok": null
+  },
+  {
+    "id": "animal-dais-nauv-xaum",
+    "word": "dais nauv xaum",
+    "gloss": "dinosaur",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tus dais nauv xaum hauv phau ntawv.",
+    "english": "There is a dinosaur in the book.",
+    "ok": null
+  },
+  {
+    "id": "animal-kheb",
+    "word": "kheb",
+    "gloss": "alligator",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Tus kheb nyob hauv dej.",
+    "english": "The alligator is in the water.",
+    "ok": null
+  },
+  {
+    "id": "animal-liab",
+    "word": "liab",
+    "gloss": "monkey",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Tus liab nce saum tsob ntoo.",
+    "english": "The monkey climbs the tree.",
+    "ok": null
+  },
+  {
+    "id": "animal-liab-tsab-tws",
+    "word": "liab tsab tws",
+    "gloss": "ape",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Kuv pom ib tus liab tsab tws.",
+    "english": "I see an ape.",
+    "ok": null
+  },
+  {
+    "id": "animal-lwj",
+    "word": "lwj",
+    "gloss": "deer — the general word; specifically the sambar deer, native to Southeast Asia and Laos",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Kuv pom ib tus lwj.",
+    "english": "I see a deer.",
+    "ok": null
+  },
+  {
+    "id": "animal-nab-qa",
+    "word": "nab qa",
+    "gloss": "lizard",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tus nab qa saum phab ntsa.",
+    "english": "There is a lizard on the wall.",
+    "ok": null
+  },
+  {
+    "id": "animal-nas-ncuav",
+    "word": "nas ncuav",
+    "gloss": "squirrel",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Tus nas ncuav nce saum tsob ntoo.",
+    "english": "The squirrel climbs the tree.",
+    "ok": null
+  },
+  {
+    "id": "animal-nas-tsaug",
+    "word": "nas tsaug",
+    "gloss": "mouse",
+    "set": "animals",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tus nas tsaug nyob hauv tsev.",
+    "english": "There is a mouse in the house.",
+    "ok": null
+  },
+  {
+    "id": "animal-nas-tsuag",
+    "word": "nas tsuag",
+    "gloss": "rat",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tus nas tsuag nyob hauv tsev.",
+    "english": "There is a rat in the house.",
+    "ok": null
+  },
+  {
+    "id": "animal-noog-liaj",
+    "word": "noog liaj",
+    "gloss": "owl",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Tus noog liaj ya thaum hmo ntuj.",
+    "english": "The owl flies at night.",
+    "ok": null
+  },
+  {
+    "id": "animal-ntseeb",
+    "word": "ntseeb",
+    "gloss": "wasp",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tus ntseeb nyob saum ru tsev.",
+    "english": "There is a wasp on the roof.",
+    "ok": null
+  },
+  {
+    "id": "animal-ntses-ntxhuav-loj",
+    "word": "ntses ntxhuav loj",
+    "gloss": "octopus",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Tus ntses ntxhuav loj nyob hauv hiav txwv.",
+    "english": "The octopus lives in the ocean.",
+    "ok": null
+  },
+  {
+    "id": "animal-ntses-pas-thus",
+    "word": "ntses pas thus",
+    "gloss": "tuna",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Kuv txiv yuav ib tus ntses pas thus.",
+    "english": "My father bought a tuna.",
+    "ok": null
+  },
+  {
+    "id": "animal-ntses-pas-vas",
+    "word": "ntses pas vas",
+    "gloss": "whale",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Tus ntses pas vas loj heev.",
+    "english": "The whale is very large.",
+    "ok": null
+  },
+  {
+    "id": "animal-ntses-xab-lam",
+    "word": "ntses xab lam",
+    "gloss": "shark",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Tus ntses xab lam ua luam dej ceev heev.",
+    "english": "The shark swims very fast.",
+    "ok": null
+  },
+  {
+    "id": "animal-ntsuam",
+    "word": "ntsuam",
+    "gloss": "ant",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tus ntsuam saum rooj.",
+    "english": "There is an ant on the table.",
+    "ok": null
+  },
+  {
+    "id": "animal-ntxhw",
+    "word": "ntxhw",
+    "gloss": "elephant",
+    "set": "animals",
+    "where": "Nature & Animals",
+    "hmong": "Ib tus ntxhw nyob hauv lub vaj tsiaj.",
+    "english": "An elephant lives at the zoo.",
+    "ok": null
+  },
+  {
+    "id": "animal-phaw-nyuj",
+    "word": "phaw nyuj",
+    "gloss": "bull",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Kuv pom ib tus phaw nyuj.",
+    "english": "I see a bull.",
+    "ok": null
+  }
+]

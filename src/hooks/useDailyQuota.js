@@ -97,6 +97,20 @@ export function useDailyQuota(name, limit, { enabled = true, scope = '' } = {}) 
     return true
   }, [key, limit, enabled]) // rebuilt if any of these change, so it always uses current values
 
+  // ── GIVE BACK n units — 2026-11-13, for the rewarded ad ──────────────────
+  // Lowers today's count (floored at 0) rather than raising the limit, so the
+  // stored record keeps its one shape and tomorrow's reset needs no special case.
+  // Re-reads storage for the same reason consume() does.
+  const grant = useCallback(async (n = 1) => {
+    if (!enabled) return
+    const today = dayKey()
+    const stored = await loadJSON(key, null)
+    const count = stored && stored.date === today ? stored.count : 0
+    const next = Math.max(0, count - n)
+    await saveJSON(key, { date: today, count: next })
+    setUsed(next)
+  }, [key, enabled])
+
   // What the screen consumes: numbers for the badge, booleans to gate, consume() to spend.
-  return { used, limit, remaining, exhausted, ready, enabled, consume }
+  return { used, limit, remaining, exhausted, ready, enabled, consume, grant }
 }

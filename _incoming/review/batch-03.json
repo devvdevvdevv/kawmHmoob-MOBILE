@@ -1,0 +1,402 @@
+[
+  {
+    "id": "question-words-when",
+    "word": "thaum twg?",
+    "gloss": "when?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj yuav tuaj thaum twg?",
+    "english": "When will you come?",
+    "ok": null
+  },
+  {
+    "id": "question-words-where",
+    "word": "qhov twg?",
+    "gloss": "where?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj nyob qhov twg?",
+    "english": "Where are you?",
+    "ok": null
+  },
+  {
+    "id": "question-words-which",
+    "word": "twg?",
+    "gloss": "which? — added to the classifier of the noun you ask about: tus twg, leej twg, qhov twg, l",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj nyiam lub twg?",
+    "english": "Which one do you like?",
+    "ok": null
+  },
+  {
+    "id": "question-words-which-animate",
+    "word": "tus twg?",
+    "gloss": "which one? — for people and animals (classifier tus)",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Tus aub twg yog koj li?",
+    "english": "Which dog is yours?",
+    "ok": null
+  },
+  {
+    "id": "question-words-which-day",
+    "word": "hnub twg?",
+    "gloss": "which day?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj yuav tuaj hnub twg?",
+    "english": "Which day will you come?",
+    "ok": null
+  },
+  {
+    "id": "question-words-which-thing",
+    "word": "lub twg?",
+    "gloss": "which one? — for things (classifier lub)",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj lub tsev yog lub twg?",
+    "english": "Which one is your house?",
+    "ok": null
+  },
+  {
+    "id": "question-words-who",
+    "word": "leej twg?",
+    "gloss": "who?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Tus neeg ntawd yog leej twg?",
+    "english": "Who is that person?",
+    "ok": null
+  },
+  {
+    "id": "question-words-why",
+    "word": "vim li cas?",
+    "gloss": "why?",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Vim Licas koj tsis tuaj?",
+    "english": "Why did you not come?",
+    "ok": null
+  },
+  {
+    "id": "question-words-yes-no",
+    "word": "puas",
+    "gloss": "yes/no question marker — goes right before the verb",
+    "set": "question-words",
+    "where": "u-questions (unit 15)",
+    "hmong": "Koj puas noj mov lawm?",
+    "english": "Have you eaten yet?",
+    "ok": null
+  },
+  {
+    "id": "grammar-not",
+    "word": "tsis",
+    "gloss": "not; do not; does not",
+    "set": "grammar",
+    "where": "u-tense (unit 16)",
+    "hmong": "Kuv tsis paub lo lus ntawd.",
+    "english": "I do not know that word.",
+    "ok": null
+  },
+  {
+    "id": "grammar-very",
+    "word": "heev",
+    "gloss": "very (intensifier)",
+    "set": "grammar",
+    "where": "u-tense (unit 16)",
+    "hmong": "Hnub no kub heev.",
+    "english": "It is very hot today.",
+    "ok": null
+  },
+  {
+    "id": "time-context-tas-los-no",
+    "word": "tas los no",
+    "gloss": "the past one, the one before",
+    "set": "time-context",
+    "where": "u-tense (unit 16)",
+    "hmong": "Kuv nyiam zaj nkauj tas los no.",
+    "english": "I liked the previous song.",
+    "ok": null
+  },
+  {
+    "id": "neg-thov-tsis-txhob",
+    "word": "thov tsis txhob",
+    "gloss": "please don't",
+    "set": "negation",
+    "where": "u-negation (unit 18)",
+    "hmong": "Thov tsis txhob chwv lub qhov txhab ntawd.",
+    "english": "Please do not touch that wound.",
+    "ok": null
+  },
+  {
+    "id": "neg-tsis-paub",
+    "word": "tsis paub",
+    "gloss": "don't know",
+    "set": "negation",
+    "where": "u-negation (unit 18)",
+    "hmong": "Kuv tsis paub lo lus ntawd.",
+    "english": "I do not know that word.",
+    "ok": null
+  },
+  {
+    "id": "neg-tsis-yog",
+    "word": "tsis yog",
+    "gloss": "is not; no, that's not it",
+    "set": "negation",
+    "where": "u-negation (unit 18)",
+    "hmong": "Nws tsis yog kuv tus kwv.",
+    "english": "He is not my younger brother.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-fast",
+    "word": "sai",
+    "gloss": "fast, quick, soon",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Tus menyuam no khiav sai heev.",
+    "english": "This child runs very fast.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-lazy",
+    "word": "tub nkeeg",
+    "gloss": "lazy",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Kuv tus nus tub nkeeg heev.",
+    "english": "My brother is very lazy.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-loveable",
+    "word": "ntxim hlub",
+    "gloss": "loveable",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Tus menyuam mos no ntxim hlub heev.",
+    "english": "This baby is very lovable.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-mature",
+    "word": "paub taub",
+    "gloss": "mature",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Nws tseem hluas tiamsis paub taub.",
+    "english": "She is young but mature.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-not-lazy",
+    "word": "nquag",
+    "gloss": "not lazy, diligent",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Kuv tus tub nquag kawm ntawv.",
+    "english": "My son studies diligently.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-overweight",
+    "word": "rog",
+    "gloss": "overweight",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Tus aub ntawd rog heev.",
+    "english": "That dog is very overweight.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-short",
+    "word": "qib taub",
+    "gloss": "short",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Tus menyuam no qib taub heev.",
+    "english": "This child is very short.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-short-objects",
+    "word": "luv",
+    "gloss": "short (objects)",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Lub tsho no luv dhau.",
+    "english": "This shirt is too short.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-skinny",
+    "word": "yuag",
+    "gloss": "skinny",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Tus miv no yuag heev.",
+    "english": "This cat is very skinny.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-smiley",
+    "word": "kheev luag",
+    "gloss": "smiley",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Koj kheev luag nyob vim li cas?",
+    "english": "Why are you smiley?",
+    "ok": null
+  },
+  {
+    "id": "descriptions-talkative",
+    "word": "kheev tham",
+    "gloss": "talkative",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Kuv tus muam kheev tham.",
+    "english": "My sister is talkative.",
+    "ok": null
+  },
+  {
+    "id": "descriptions-well-mannered",
+    "word": "paub cai",
+    "gloss": "well-mannered",
+    "set": "descriptions",
+    "where": "u-adjective-words (unit 21)",
+    "hmong": "Tus tub no paub cai heev.",
+    "english": "This boy is very well-mannered.",
+    "ok": null
+  },
+  {
+    "id": "gen-nog",
+    "word": "nog",
+    "gloss": "to strap onto something",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Nws nog lub hnab rau nws nraub qaum.",
+    "english": "He straps the bag onto his back.",
+    "ok": null
+  },
+  {
+    "id": "gen-nuam-yaj",
+    "word": "nuam yaj",
+    "gloss": "to sightsee",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Peb mus nuam yaj thaum so.",
+    "english": "We go sightseeing during vacation.",
+    "ok": null
+  },
+  {
+    "id": "gen-puab",
+    "word": "puab",
+    "gloss": "to make by molding",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Lawv puab lub lauj kaub av.",
+    "english": "They mold a clay pot.",
+    "ok": null
+  },
+  {
+    "id": "gen-sawblawj",
+    "word": "sawblawj",
+    "gloss": "to take everything",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Lawv sawblawj cov khoom hauv tsev.",
+    "english": "They took everything in the house.",
+    "ok": null
+  },
+  {
+    "id": "locprep-ib-sab",
+    "word": "ib sab",
+    "gloss": "beside, next to; one side",
+    "set": "locations-prepositions",
+    "where": "u-location (unit 22)",
+    "hmong": "Kuv zaum ib sab ntawm nws.",
+    "english": "I sit beside him.",
+    "ok": null
+  },
+  {
+    "id": "locprep-nram",
+    "word": "nram",
+    "gloss": "down, downhill, below — down there",
+    "set": "locations-prepositions",
+    "where": "u-location (unit 22)",
+    "hmong": "Peb lub zos nyob nram hav.",
+    "english": "Our village is down in the valley.",
+    "ok": null
+  },
+  {
+    "id": "locprep-nram-qab",
+    "word": "nram qab",
+    "gloss": "in back, behind",
+    "set": "locations-prepositions",
+    "where": "u-location (unit 22)",
+    "hmong": "Tus aub nyob nram qab tsev.",
+    "english": "The dog is behind the house.",
+    "ok": null
+  },
+  {
+    "id": "locprep-qab-teb",
+    "word": "qab teb",
+    "gloss": "south",
+    "set": "locations-prepositions",
+    "where": "u-location (unit 22)",
+    "hmong": "Kuv niam nyob qab teb.",
+    "english": "My mother lives in the south.",
+    "ok": null
+  },
+  {
+    "id": "locprep-qaum-teb",
+    "word": "qaum teb",
+    "gloss": "north",
+    "set": "locations-prepositions",
+    "where": "u-location (unit 22)",
+    "hmong": "Kuv tsev nyob qaum teb.",
+    "english": "My house is in the north.",
+    "ok": null
+  },
+  {
+    "id": "locprep-sab-hnub-poob",
+    "word": "sab hnub poob",
+    "gloss": "west (lit. \"where the sun falls\")",
+    "set": "locations-prepositions",
+    "where": "u-location (unit 22)",
+    "hmong": "Lub hnub poob sab hnub poob.",
+    "english": "The sun sets in the west.",
+    "ok": null
+  },
+  {
+    "id": "locprep-sab-hnub-tuaj",
+    "word": "sab hnub tuaj",
+    "gloss": "east (lit. \"where the sun comes\")",
+    "set": "locations-prepositions",
+    "where": "u-location (unit 22)",
+    "hmong": "Lub hnub tawm sab hnub tuaj.",
+    "english": "The sun rises in the east.",
+    "ok": null
+  },
+  {
+    "id": "misc-caum",
+    "word": "caum",
+    "gloss": "chase; pursue · follow after",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Tus aub caum tus miv hauv vaj.",
+    "english": "The dog chased the cat in the yard.",
+    "ok": null
+  },
+  {
+    "id": "misc-dhia",
+    "word": "dhia",
+    "gloss": "to jump; to dance — and of a pulse or a heart, to beat.",
+    "set": "reading-motion",
+    "where": "u-location (unit 22)",
+    "hmong": "Tus menyuam nyiam dhia ua si.",
+    "english": "The child likes to jump while playing.",
+    "ok": null
+  }
+]

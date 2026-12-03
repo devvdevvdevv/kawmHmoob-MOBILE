@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Link, useLocalSearchParams, useRouter } from 'expo-router'
 import { getCategory, groupReturn } from '../../data/vocabulary.js'
 import { lessonReturn } from '../../data/lessons.js'
+import { getUnit } from '../../data/path.js'
 import { useProgress } from '../../hooks/useProgress.js'
 import { useQuizPrefs } from '../../lib/quizPrefs.js'
 import { useQuizSettings } from '../../context/QuizSettingsContext.jsx'
@@ -33,7 +34,11 @@ import { glossFor, domainOf } from '../../lib/senses.js'
 // token was deleted and this note is the record.
 // TO RESTORE: re-add those two classes to the card classNames below.
 export default function VocabList() {
-  const { categoryId, fromGroup, fromLesson, fromUnit } = useLocalSearchParams()
+  // `mode` + `fromPath` — 2026-11-22: a finished path unit's "See the full flashcards"
+  // button opens the set with ?mode=study (straight into Study Mode) and
+  // ?fromPath=<unitId> (a "Back to <unit>" button below).
+  const { categoryId, fromGroup, fromLesson, fromUnit, mode: modeParam, fromPath } = useLocalSearchParams()
+  const pathBack = fromPath ? getUnit(String(fromPath)) : null
   const router = useRouter()
   const cat = getCategory(categoryId)
   // Opened from a theme page → back goes to that theme (2026-09-26). Null when
@@ -48,7 +53,8 @@ export default function VocabList() {
   // Was: group ? `?fromGroup=${group.id}` : ''
   const keep = [group && `fromGroup=${group.id}`, lessonBack && lessonBack.query].filter(Boolean).join('&')
   const groupQuery = keep ? `?${keep}` : ''
-  const [mode, setMode] = useState('list')
+  // Was: useState('list'). ?mode=study opens on the cards (2026-11-22).
+  const [mode, setMode] = useState(modeParam === 'study' ? 'flashcard' : 'list')
   const [cardIdx, setCardIdx] = useState(0)
   const { vocabProgress, quizScores } = useProgress()
   const { theme } = useTheme()
@@ -155,6 +161,13 @@ export default function VocabList() {
       {lessonBack && (
         <Button variant="secondary" size="sm" className="self-start mb-4" onPress={() => router.dismissTo(lessonBack.href)}>
           ← Back to the lesson
+        </Button>
+      )}
+      {/* From a finished path unit (2026-11-22). dismissTo, same reason as the lesson
+          one: the unit is still open underneath, so go back to it, don't stack a copy. */}
+      {!lessonBack && pathBack && (
+        <Button variant="secondary" size="sm" className="self-start mb-4" onPress={() => router.dismissTo(`/path/${pathBack.id}`)}>
+          ← Back to {pathBack.title}
         </Button>
       )}
 
@@ -272,7 +285,8 @@ export default function VocabList() {
         // above already used. HEADER_CONTENT_HEIGHT / TAB_BAR_HEIGHT are exported
         // by those components precisely so this arithmetic cannot drift.
         <View style={{ minHeight: studyViewportHeight, justifyContent: 'center' }}>
-          <Flashcard word={word} />
+          {/* bigMarks, 2026-11-22: Learning / Known look like Review's. Was: <Flashcard word={word} /> */}
+          <Flashcard word={word} bigMarks />
 
           {/* Prev / next as large round targets flanking the counter — ported
               from the web study mode. Prev is a neutral cream circle; next is the

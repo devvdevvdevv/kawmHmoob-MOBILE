@@ -212,7 +212,8 @@ export default function StoryQuiz() {
       // dismisses without navigating, so a perfect scorer can still sit on
       // their 5/5.
       if (score === questions.length) {
-        celebrate(story.title, () => router.push('/reading'))
+        // adBreak — 2026-11-13: see CelebrationOverlay.
+        celebrate(story.title, () => router.push('/reading'), { adBreak: true })
       }
     } else {
       setIndex((i) => i + 1)
@@ -469,7 +470,8 @@ export default function StoryQuiz() {
                   disabled={answered}
                   className={`rounded-md flex-row items-center gap-3 px-4 py-4 ${skin}`}
                 >
-                  <Text className={`text-base font-medium flex-1 ${ink}`}>{option}</Text>
+                  {/* font-semibold, 2026-11-22 (author: answer selections heavier). Was: font-medium */}
+                  <Text className={`text-base font-semibold flex-1 ${ink}`}>{option}</Text>
 
                   {/* A mark, not just a colour. Colour alone fails for the ~8%
                       of men with red-green colour blindness — for whom lime-200

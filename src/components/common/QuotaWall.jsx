@@ -1,8 +1,13 @@
+import { useState } from 'react'
 import { View, Text, useWindowDimensions } from 'react-native'
 import { Link } from 'expo-router'
 import { useAuth } from '../../context/AuthContext.jsx'
 import Button from '../ui/Button.jsx'
 import Eyebrow from '../ui/Eyebrow.jsx'
+// ⚠️ NO '.js' ON THIS IMPORT, unlike the rest of the repo — 2026-11-13. An explicit
+// extension makes Metro load ads.js on web too, skipping ads.web.js, and the AdMob
+// package cannot bundle for web (it broke `expo export --platform web`).
+import { useAds } from '../../lib/ads'
 
 // ⚠️ CARD BORDER REMOVED HERE — 2026-08-29. The 1px cream hairline
 // (`border` + `border-cream-200`) read too dark on cream; shadow-warm and the
@@ -40,9 +45,15 @@ import Eyebrow from '../ui/Eyebrow.jsx'
 // flex-1 on a scroll child collapses to its content height unless the container
 // also sets flexGrow — a fix that would have to be made in every screen that
 // shows a wall. A measured minHeight needs nothing from the parent.
-export default function QuotaWall({ kind = 'daily' }) {
+// `onReward` — 2026-11-13. A caller that can grant more of a DAILY allowance
+// passes it (today only the sentence builder). The button shows only when ads are
+// on, the user is not Pro and there is an ad unit — useAds().active says all
+// three. A trial cap never gets one: a free preview is not bought back with ads.
+export default function QuotaWall({ kind = 'daily', onReward = null, rewardLabel = 'Watch an ad for 3 more rounds' }) {
   const { user } = useAuth()
   const { height } = useWindowDimensions()
+  const { active: adsActive, showRewarded } = useAds()
+  const [adState, setAdState] = useState('idle') // 'idle' | 'loading' | 'none'
 
   const trial = kind === 'trial'
 
@@ -52,7 +63,7 @@ export default function QuotaWall({ kind = 'daily' }) {
 
   return (
     <View style={{ minHeight, justifyContent: 'center' }}>
-      <View className="rounded-md bg-cream-50 shadow-warm p-8 items-center">
+      <View className="rounded-md bg-cream-50 shadow-warm p-6 items-center">
 
         <Eyebrow tone="accent" className="mb-3">
           {trial ? 'Free Preview Used' : 'Daily Limit Reached'}
@@ -85,6 +96,26 @@ export default function QuotaWall({ kind = 'daily' }) {
               <Button variant="primary">See Pro</Button>
             </Link>
           </>
+        )}
+
+        {/* The opt-in ad. Secondary to Pro on purpose — Pro stays the first button. */}
+        {onReward && !trial && adsActive && (
+          <View className="mt-3 items-center">
+            <Button
+              variant="ghost"
+              disabled={adState === 'loading'}
+              onPress={async () => {
+                setAdState('loading')
+                const earned = await showRewarded(onReward)
+                setAdState(earned ? 'idle' : 'none')
+              }}
+            >
+              {adState === 'loading' ? 'Loading ad…' : rewardLabel}
+            </Button>
+            {adState === 'none' && (
+              <Text className="text-xs text-stone-600 mt-1">No ad available right now.</Text>
+            )}
+          </View>
         )}
 
       </View>

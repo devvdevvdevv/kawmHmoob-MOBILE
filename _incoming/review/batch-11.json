@@ -1,0 +1,402 @@
+[
+  {
+    "id": "relatives-tij-nyab",
+    "word": "tij nyab",
+    "gloss": "brother's wife (female speaker)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv tij nyab muaj ob tus menyuam.",
+    "english": "My brother's wife has two children.",
+    "ok": null
+  },
+  {
+    "id": "relatives-tijlaug",
+    "word": "tij laug",
+    "gloss": "older brother (male speaker)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv tij laug pab kuv kawm.",
+    "english": "My older brother helps me study.",
+    "ok": null
+  },
+  {
+    "id": "relatives-txiv-laus",
+    "word": "txiv laus",
+    "gloss": "older sister's husband",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv txiv laus ua haujlwm txhua hnub.",
+    "english": "My older sister's husband works every day.",
+    "ok": null
+  },
+  {
+    "id": "relatives-txiv-ntxawm",
+    "word": "txiv ntxawm",
+    "gloss": "father's younger brother (paternal uncle)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv txiv ntxawm ua liaj ua teb.",
+    "english": "My paternal uncle farms.",
+    "ok": null
+  },
+  {
+    "id": "relatives-yawg",
+    "word": "yawg",
+    "gloss": "paternal grandfather",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv yawg nyiam cog zaub.",
+    "english": "My grandfather likes growing vegetables.",
+    "ok": null
+  },
+  {
+    "id": "relatives-yawg-koob",
+    "word": "yawg koob",
+    "gloss": "great-grandfather",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv yawg koob laus heev.",
+    "english": "My great-grandfather is very old.",
+    "ok": null
+  },
+  {
+    "id": "relatives-yawg-laus",
+    "word": "yawg laus",
+    "gloss": "husband of father's sister (paternal aunt's husband)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv yawg laus nyiam nuv ntses.",
+    "english": "My aunt's husband enjoys fishing.",
+    "ok": null
+  },
+  {
+    "id": "relatives-yawm-txiv",
+    "word": "yawm txiv",
+    "gloss": "maternal grandfather",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv yawm txiv qhia kuv ua noj.",
+    "english": "My maternal grandfather teaches me to cook.",
+    "ok": null
+  },
+  {
+    "id": "relatives-yawm-yij",
+    "word": "yawm yij",
+    "gloss": "husband of mother's sister (maternal aunt's husband)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv yawm yij nyiam ua teb.",
+    "english": "My aunt's husband likes farming.",
+    "ok": null
+  },
+  {
+    "id": "time-cov-caij-nyoog",
+    "word": "cov caij nyoog",
+    "gloss": "seasons; periods of time",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Kuv nyiam cov caij nyoog hauv Xeev Minnesota.",
+    "english": "I like the seasons in Minnesota.",
+    "ok": null
+  },
+  {
+    "id": "time-lub-caij-ntuj-no",
+    "word": "lub caij ntuj no",
+    "gloss": "winter",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Lub caij ntuj no hauv Xeev Minnesota muaj daus ntau.",
+    "english": "Winter in Minnesota has a lot of snow.",
+    "ok": null
+  },
+  {
+    "id": "time-lub-caij-ntuj-sov",
+    "word": "lub caij ntuj sov",
+    "gloss": "summer",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Lub caij ntuj sov peb nyiam mus ua si tom pas dej.",
+    "english": "In summer, we like to go to the lake.",
+    "ok": null
+  },
+  {
+    "id": "time-lub-caij-ntuj-tsaug",
+    "word": "lub caij ntuj tsaug",
+    "gloss": "autumn; fall",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Lub caij ntuj tsaug, cov nplooj hloov xim thiab poob los.",
+    "english": "In autumn, the leaves change color and fall.",
+    "ok": null
+  },
+  {
+    "id": "time-lub-caij-ntuj-tshiab",
+    "word": "lub caij ntuj tshiab",
+    "gloss": "spring",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Lub caij ntuj tshiab, cov paj pib tawg thiab huab cua sov zuj zus.",
+    "english": "In spring, flowers begin to bloom and the weather gradually gets warmer.",
+    "ok": null
+  },
+  {
+    "id": "time-thib",
+    "word": "thib",
+    "gloss": "ordinal number marker",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Nws tau qhov chaw thib ib hauv kev sib tw.",
+    "english": "They got first place in the competition.",
+    "ok": null
+  },
+  {
+    "id": "time-xum",
+    "word": "xum",
+    "gloss": "would rather",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Kuv xum nyob tsev dua li tawm mus thaum nag los.",
+    "english": "I would rather stay home than go out when it is raining.",
+    "ok": null
+  },
+  {
+    "id": "time-yuav-tsum",
+    "word": "yuav tsum",
+    "gloss": "must; have to",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Koj yuav tsum kawm kom tiav ua ntej koj mus ua si.",
+    "english": "You must finish studying before you go play.",
+    "ok": null
+  },
+  {
+    "id": "time-zoo-li-cas",
+    "word": "zoo li cas",
+    "gloss": "what does it look like?; how is it?; what is it like?; in what way?",
+    "set": "seasons-time",
+    "where": "Time, Numbers & Money",
+    "hmong": "Koj xav tias zaj yeeb yaj duab ntawd zoo li cas?",
+    "english": "What do you think the movie is like?",
+    "ok": null
+  },
+  {
+    "id": "ag-chais",
+    "word": "chais",
+    "gloss": "to shave; to slice thinly",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Nws chais cov nqaij nyias nyias rau hauv lub lauj kaub.",
+    "english": "They slice the meat thinly into the pan.",
+    "ok": null
+  },
+  {
+    "id": "ag-dib-liab",
+    "word": "dib liab",
+    "gloss": "watermelon",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Peb noj dib liab txias txias tom qab ua si sab nraum zoov.",
+    "english": "We eat cold watermelon after playing outside.",
+    "ok": null
+  },
+  {
+    "id": "ag-dib-ntsuab",
+    "word": "dib ntsuab",
+    "gloss": "cucumber",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv noj dib ntsuab nrog kua txob thiab ntsev.",
+    "english": "I eat cucumber with chili pepper and salt.",
+    "ok": null
+  },
+  {
+    "id": "ag-dib-pag",
+    "word": "dib pag",
+    "gloss": "cantaloupe",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv muab dib pag tso rau hauv lub tub yees kom txias.",
+    "english": "I put the cantaloupe in the refrigerator to chill.",
+    "ok": null
+  },
+  {
+    "id": "ag-dib-pag-do-hau",
+    "word": "dib pag do hau",
+    "gloss": "honeydew melon",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Lub dib pag do hau no qab zib heev.",
+    "english": "This honeydew melon is very sweet.",
+    "ok": null
+  },
+  {
+    "id": "ag-dib-txaij",
+    "word": "dib txaij",
+    "gloss": "melon",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Peb cog dib txaij hauv vaj.",
+    "english": "We grow melons in the garden.",
+    "ok": null
+  },
+  {
+    "id": "ag-dos",
+    "word": "dos",
+    "gloss": "green onion; shallot",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Nws txiav dos rau saum cov kua zaub.",
+    "english": "They chop green onions onto the soup.",
+    "ok": null
+  },
+  {
+    "id": "ag-dos-loj",
+    "word": "dos loj",
+    "gloss": "large onion",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv txiav ib lub dos loj.",
+    "english": "I cut a large onion.",
+    "ok": null
+  },
+  {
+    "id": "ag-duaj",
+    "word": "duaj",
+    "gloss": "peach",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Tus me nyuam noj ib lub duaj thaum tav su.",
+    "english": "The child eats a peach in the afternoon.",
+    "ok": null
+  },
+  {
+    "id": "ag-kaus-taum",
+    "word": "kaus taum",
+    "gloss": "bean sprouts",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv muab kaus taum rau hauv kuv lub tais pho.",
+    "english": "I put bean sprouts in my bowl of pho.",
+    "ok": null
+  },
+  {
+    "id": "ag-khoom-rau-nqaij",
+    "word": "khoom rau nqaij",
+    "gloss": "spices; seasonings for meat",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv muab khoom rau nqaij ua ntej kib.",
+    "english": "I add seasonings to the meat before frying it.",
+    "ok": null
+  },
+  {
+    "id": "ag-kua-txob",
+    "word": "kua txob",
+    "gloss": "pepper; chili pepper",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv nyiam noj kua txob nrog nqaij ci.",
+    "english": "I like to eat chili peppers with grilled meat.",
+    "ok": null
+  },
+  {
+    "id": "ag-kua-txob-loj",
+    "word": "kua txob loj",
+    "gloss": "large pepper; bell pepper",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Niam txiav kua txob loj tso rau hauv cov zaub kib.",
+    "english": "Mom cuts bell pepper into the stir-fried vegetables.",
+    "ok": null
+  },
+  {
+    "id": "ag-lub-qij",
+    "word": "lub qij",
+    "gloss": "garlic",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv muab lub qij tso rau hauv kua zaub.",
+    "english": "I put garlic in the soup.",
+    "ok": null
+  },
+  {
+    "id": "ag-lwm-tsib",
+    "word": "lwm tsib",
+    "gloss": "lychee",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Cov lwm tsib no qab zib thiab txias heev.",
+    "english": "These lychees are very sweet and cool.",
+    "ok": null
+  },
+  {
+    "id": "ag-moj-mib",
+    "word": "moj mib",
+    "gloss": "jackfruit",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Peb yuav moj mib siav tom khw.",
+    "english": "We buy ripe jackfruit at the market.",
+    "ok": null
+  },
+  {
+    "id": "ag-moj-phaub",
+    "word": "moj phaub",
+    "gloss": "coconut",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Nws haus dej moj phaub thaum huab cua kub.",
+    "english": "They drink coconut water when the weather is hot.",
+    "ok": null
+  },
+  {
+    "id": "ag-nceb",
+    "word": "nceb",
+    "gloss": "mushroom",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv khaws nceb tom hav zoov.",
+    "english": "I gather mushrooms in the forest.",
+    "ok": null
+  },
+  {
+    "id": "ag-nkaus-taw",
+    "word": "nkaus taw",
+    "gloss": "mango",
+    "set": "agriculture-foodstuffs",
+    "where": "Food & Kitchen",
+    "hmong": "Kuv nyiam noj nkaus taw siav thaum lub caij ntuj sov.",
+    "english": "I like to eat ripe mangoes in summer.",
+    "ok": null
+  },
+  {
+    "id": "ag-noob-taum-lag",
+    "word": "noob taum lag",
+    "gloss": "bean",
+    "set": "agriculture-foodstuffs-2",
+    "where": "Food & Kitchen",
+    "hmong": "Peb cog noob taum lag hauv vaj.",
+    "english": "We plant beans in the garden.",
+    "ok": null
+  },
+  {
+    "id": "ag-nplej-ntxhuav-kws",
+    "word": "nplej ntxhuav kws",
+    "gloss": "wheat",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Qhaub cij no ua los ntawm nplej ntxhuav kws.",
+    "english": "This bread is made from wheat.",
+    "ok": null
+  },
+  {
+    "id": "ag-nplooj-maj-naus",
+    "word": "nplooj maj naus",
+    "gloss": "lime leaves",
+    "set": "agriculture-foodstuffs-3",
+    "where": "Food & Kitchen",
+    "hmong": "Niam tso nplooj maj naus rau hauv cov kua zaub kom tsw qab.",
+    "english": "Mom puts lime leaves in the soup so it smells fragrant.",
+    "ok": null
+  }
+]

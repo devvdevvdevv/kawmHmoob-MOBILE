@@ -1,0 +1,402 @@
+[
+  {
+    "id": "misc-raug",
+    "word": "raug",
+    "gloss": "undergo; experience; be affected by — usually something unwanted or imposed on the subject",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Nws raug mob thaum ua haujlwm.",
+    "english": "He was injured while working.",
+    "ok": null
+  },
+  {
+    "id": "misc-rov",
+    "word": "rov",
+    "gloss": "back; again — returning to a previous place or state · again; once more · restore; revive ",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Nws rov los tsev yav tsaus ntuj.",
+    "english": "He came back home in the evening.",
+    "ok": null
+  },
+  {
+    "id": "misc-sab",
+    "word": "sab",
+    "gloss": "side",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Nws sawv ntawm sab qhov rooj.",
+    "english": "She is standing beside the door.",
+    "ok": null
+  },
+  {
+    "id": "misc-saum",
+    "word": "saum",
+    "gloss": "on; on top of · above; over · upper; top — \"saum toj\", on top",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Phau ntawv nyob saum rooj.",
+    "english": "The book is on the table.",
+    "ok": null
+  },
+  {
+    "id": "misc-sense-ib",
+    "word": "ib",
+    "gloss": "a, an — Hmong has no separate indefinite article, so \"ib\" does this job too: \"ib tug txiv ",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Muaj ib tus neeg nyob ntawd.",
+    "english": "There is a person over there.",
+    "ok": null
+  },
+  {
+    "id": "misc-sense-thov",
+    "word": "thov",
+    "gloss": "to plead, to beg, to ask for — \"thov kom lawv tso nws mus\", begged them to let him go",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Nws thov kom lawv zam txim.",
+    "english": "He pleaded for their forgiveness.",
+    "ok": null
+  },
+  {
+    "id": "misc-sib",
+    "word": "sib",
+    "gloss": "each other; one another (reciprocal marker) · mutual action marker placed before a verb (v",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Ob tus menyuam sib cav tsis tu.",
+    "english": "The two children keep arguing with each other.",
+    "ok": null
+  },
+  {
+    "id": "misc-taub",
+    "word": "taub",
+    "gloss": "squash, gourd; separately, in \"to taub\", to understand",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Peb cog taub hauv vaj.",
+    "english": "We grow squash in the garden.",
+    "ok": null
+  },
+  {
+    "id": "misc-teb-chaws",
+    "word": "teb chaws",
+    "gloss": "a country, a nation — preferred spelling Tebchaws, joined (author, 2026-09-26); this space",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Kuv xav mus txawv teb chaws.",
+    "english": "I want to travel abroad.",
+    "ok": null
+  },
+  {
+    "id": "misc-thuam",
+    "word": "thuam",
+    "gloss": "to taunt, to mock, to insult",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Tsis txhob thuam lwm tus neeg.",
+    "english": "Do not insult other people.",
+    "ok": null
+  },
+  {
+    "id": "misc-tom",
+    "word": "tom",
+    "gloss": "at; over at; located at (locative marker / preposition) · bite (transitive verb) · tom qab",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Kuv nyob tom tsev hnub no.",
+    "english": "I am at home today.",
+    "ok": null
+  },
+  {
+    "id": "misc-tsev",
+    "word": "tsev",
+    "gloss": "house; home · building; institution; establishment — in compounds",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Kuv nyob hauv tsev txhua hmo.",
+    "english": "I stay home every night.",
+    "ok": null
+  },
+  {
+    "id": "misc-tsev-neeg",
+    "word": "tsev neeg",
+    "gloss": "family",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Kuv tsev neeg nyob ze ntawm no.",
+    "english": "My family lives nearby.",
+    "ok": null
+  },
+  {
+    "id": "misc-tsib-leeg",
+    "word": "tsib leeg",
+    "gloss": "five people",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Muaj tsib leeg tuaj noj mov.",
+    "english": "Five people came to eat.",
+    "ok": null
+  },
+  {
+    "id": "misc-tso-siab",
+    "word": "tso siab",
+    "gloss": "to trust; to put one's heart at ease",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Kuv tso siab rau kuv tus phooj ywg.",
+    "english": "I trust my friend.",
+    "ok": null
+  },
+  {
+    "id": "misc-tuag",
+    "word": "tuag",
+    "gloss": "die · dead · extinguished; no longer functioning — \"lub teeb tuag lawm\", the light has gon",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Lub teeb tuag lawm.",
+    "english": "The light has gone out.",
+    "ok": null
+  },
+  {
+    "id": "misc-txhaum",
+    "word": "txhaum",
+    "gloss": "wrong; incorrect · make a mistake; be mistaken · violate; break a law or rule · guilty; at",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Nws txhaum txoj cai ntawd.",
+    "english": "He violated that law.",
+    "ok": null
+  },
+  {
+    "id": "misc-txiav",
+    "word": "txiav",
+    "gloss": "cut; slice; sever · decide; determine — in \"txiav txim\" · judge; rule on a case — legal, i",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Kuv txiav zaub rau noj hmo.",
+    "english": "I cut vegetables for dinner.",
+    "ok": null
+  },
+  {
+    "id": "misc-txim",
+    "word": "txim",
+    "gloss": "fault; blame · offense; wrongdoing; crime · punishment; penalty; sentence",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Nws lees tias yog nws qhov txim.",
+    "english": "He admits that it was his fault.",
+    "ok": null
+  },
+  {
+    "id": "misc-txiv-neej",
+    "word": "txiv neej",
+    "gloss": "a man",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Muaj ib tus txiv neej nyob ntawd.",
+    "english": "There is a man over there.",
+    "ok": null
+  },
+  {
+    "id": "misc-txoj-kev",
+    "word": "txoj kev",
+    "gloss": "the road",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Txoj kev no mus rau lub zos.",
+    "english": "This road goes to the village.",
+    "ok": null
+  },
+  {
+    "id": "misc-txwv",
+    "word": "txwv",
+    "gloss": "to forbid, to prevent",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Txoj cai txwv kev haus luam yeeb.",
+    "english": "The law forbids smoking.",
+    "ok": null
+  },
+  {
+    "id": "misc-xuav-kauv",
+    "word": "xuav kauv",
+    "gloss": "to whistle; a whistling or hissing sound",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Nws xuav kauv thaum taug kev.",
+    "english": "He whistles while walking.",
+    "ok": null
+  },
+  {
+    "id": "misc-xwb",
+    "word": "xwb",
+    "gloss": "only; just; merely (restrictive particle) · that’s all; no more than that (sentence-final ",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Kuv paub qhov no xwb.",
+    "english": "I only know this.",
+    "ok": null
+  },
+  {
+    "id": "misc-yaus",
+    "word": "yaus",
+    "gloss": "young; small; immature (adjective) · menyuam yaus = children; young ones (compound noun)",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Cov menyuam yaus ua si nraum zoov.",
+    "english": "The young children play outside.",
+    "ok": null
+  },
+  {
+    "id": "misc-zam-txim",
+    "word": "zam txim",
+    "gloss": "to forgive, to pardon",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Nws txiav txim siab zam txim rau nws.",
+    "english": "She decided to forgive him.",
+    "ok": null
+  },
+  {
+    "id": "misc-zej-zog",
+    "word": "zej zog",
+    "gloss": "community, neighbourhood",
+    "set": "reading-people",
+    "where": "Reading Support",
+    "hmong": "Peb pab zej zog tu lub tsev.",
+    "english": "Our community helped clean the house.",
+    "ok": null
+  },
+  {
+    "id": "phr-hauv-paus",
+    "word": "hauv paus",
+    "gloss": "the base, the foot of something",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Nws zaum ntawm hauv paus ntoo.",
+    "english": "He sat at the base of the tree.",
+    "ok": null
+  },
+  {
+    "id": "phr-hu-npe",
+    "word": "hu npe",
+    "gloss": "to be named, to be called",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Tus menyuam hu npe hu ua Nplooj.",
+    "english": "The child is named Nplooj.",
+    "ok": null
+  },
+  {
+    "id": "phr-ib-ntus",
+    "word": "ib ntus",
+    "gloss": "for a time, for a while",
+    "set": "reading-time",
+    "where": "Reading Support",
+    "hmong": "Nws nyob ntawm no ib ntus.",
+    "english": "She stayed here for a while.",
+    "ok": null
+  },
+  {
+    "id": "phr-ib-nyuag-ntu",
+    "word": "ib nyuag ntu",
+    "gloss": "a short while, a little stretch of time",
+    "set": "reading-time",
+    "where": "Reading Support",
+    "hmong": "Tos kuv ib nyuag ntu xwb.",
+    "english": "Wait for me a short while.",
+    "ok": null
+  },
+  {
+    "id": "phr-kws-lij-choj",
+    "word": "kws lij choj",
+    "gloss": "a lawyer, an attorney",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Kws lij choj pab nws hauv tsev hais plaub.",
+    "english": "The lawyer helps him in court.",
+    "ok": null
+  },
+  {
+    "id": "phr-lo-lus",
+    "word": "lo lus",
+    "gloss": "a word; a remark or a question",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Kuv tsis nkag siab lo lus no.",
+    "english": "I do not understand this word.",
+    "ok": null
+  },
+  {
+    "id": "phr-lwj",
+    "word": "lwj",
+    "gloss": "to rot, to decay; rotten, spoiled — of food, wood, anything gone bad (verb / adjective) · ",
+    "set": "reading-qualities",
+    "where": "Reading Support",
+    "hmong": "Cov zaub lwj lawm.",
+    "english": "The vegetables have gone rotten.",
+    "ok": null
+  },
+  {
+    "id": "phr-mob-siab",
+    "word": "mob siab",
+    "gloss": "grief; to be heartsick",
+    "set": "reading-body",
+    "where": "Reading Support",
+    "hmong": "Nws mob siab tom qab poob nws txiv.",
+    "english": "She grieved after losing her father.",
+    "ok": null
+  },
+  {
+    "id": "phr-niaj-hnub",
+    "word": "niaj hnub",
+    "gloss": "every day; these days — \"niaj hnub no\", to this day",
+    "set": "reading-time",
+    "where": "Reading Support",
+    "hmong": "Kuv kawm ntawv niaj hnub.",
+    "english": "I study every day.",
+    "ok": null
+  },
+  {
+    "id": "phr-nplooj",
+    "word": "nplooj",
+    "gloss": "a leaf — on a plant or a tree (noun, singular) · a page — in a book or on paper (noun, sin",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Nplooj ntoo poob rau hauv av.",
+    "english": "The tree leaf fell to the ground.",
+    "ok": null
+  },
+  {
+    "id": "phr-npoo-av",
+    "word": "npoo av",
+    "gloss": "ground level — \"saum npoo av\", above the ground",
+    "set": "reading-place",
+    "where": "Reading Support",
+    "hmong": "Lub pob nyob saum npoo av.",
+    "english": "The ball is above ground level.",
+    "ok": null
+  },
+  {
+    "id": "phr-pob",
+    "word": "pob",
+    "gloss": "a ball; a round lump, a rounded object (noun)",
+    "set": "reading-general",
+    "where": "Reading Support",
+    "hmong": "Cov menyuam ncaws pob.",
+    "english": "The children play football.",
+    "ok": null
+  },
+  {
+    "id": "phr-pov-thawj",
+    "word": "pov thawj",
+    "gloss": "proof, evidence — \"neeg ua pov thawj\", a witness",
+    "set": "reading-law",
+    "where": "Reading Support",
+    "hmong": "Tub ceev xwm nrhiav pov thawj ntxiv.",
+    "english": "The police are looking for more evidence.",
+    "ok": null
+  }
+]

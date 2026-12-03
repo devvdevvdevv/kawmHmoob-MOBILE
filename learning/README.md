@@ -36,6 +36,13 @@ each with a comprehension quiz. Written to be implemented yourself, in order.
   (Modal, three ways to close, the flash-on-close fix), then optional pinch-zoom and
   swipe-to-close. You build it.
 
+## 🤖 training/
+Turning the app's Hmong↔English data into an AI training set (also feeds the NyobZoo Ai annotation work).
+- **01-training-playbook.md** — what "training" means, what you need, the ~4,800 pairs we have and
+  which to keep out (unreviewed GPT sentences), the master JSONL record, the 9-step pipeline,
+  compute/cost, evaluation with ruling checks, pitfalls. Try-it-yourself at the end.
+- **training-playbook.html** — the same content as a page; open it in a browser.
+
 ## 🧩 ui-patterns/
 Reusable UI/interaction patterns.
 - **collapsible-dropdown-lesson.md** — an accordion (boolean + conditional render).
@@ -50,6 +57,10 @@ How existing app features work (explainers + a conversion guide).
 - **auth-context-explained.md**: who the user is: Supabase Auth (the ID card) vs the
   `profiles` table (the file), the startup flow, each function, what `getSession()`
   returns, and a quick check.
+- **progress-tracking-explained.md**: HOW PROGRESS IS TRACKED, start to finish: the one
+  blob in `ProgressContext`, where it's saved (guest vs Supabase) and when, the four
+  writers and their XP, step ids, "derived, never stored" (path, lessons, quizzes,
+  SRS), what lives outside the blob, and the gotchas. Exercises at the end.
 - **notebook-logic-explained.md**
 - **quiz-engine-explained.md** — the one engine behind every quiz: id → config + dataset,
   prefs, `buildQuestions`, the four gates, the reducer, one tap end to end. Exercises at the end.
@@ -79,6 +90,18 @@ How existing app features work (explainers + a conversion guide).
 - **fill-the-blank-drill-guide.md** — FUTURE, not built: a fill-the-blank drill that puts
   learned words back into sentences (pick the right conjunction, the right pronoun), with 3
   strikes. Measured readiness, the "secretly right wrong answer" problem, where to start.
+- **feedback-sheet-guide.md**: the Vocab Practice "Correct! / Not quite + Continue"
+  panel that slides up from the bottom (2026-11-22). Lifting state up, why it isn't a
+  `<Modal>`, the `nextRef` trick, layout animations, sitting above the tab bar.
+- **foundations-content-guide.md** (2026-11-22): how the newer Foundations content works.
+  One list sets the course order; consonant lessons GENERATED from the alphabet; look-alike
+  wrong answers drawn only from letters already taught (and the tie bug); fixed shuffles;
+  your explanations over the + h / n + rule; the two-part review; letter mode + decoys in
+  the comprehension step; the panel's sentence details; nyob's meaning in context.
+- **vocab-practice-guide.md**: HOW VOCAB PRACTICE WORKS, and BUILD IT YOURSELF: the
+  five files, tap → URL → lesson → step, the `onResult` contract, two tracking layers,
+  who sees what; then the comprehension step (hear → build from chips) in four stages
+  with hints and self-checks, a troubleshooting table, and how to add content.
 - **second-voice-audio-guide.md** — how Emily's (female) recordings were wired in: files
   into `assets/`, why the audio map needs a literal `require` per file, an ADDED
   `audioFemale` field rather than a rename, `pickVoice` and when a fallback is honest,

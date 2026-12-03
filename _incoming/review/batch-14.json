@@ -1,0 +1,402 @@
+[
+  {
+    "id": "animal-qaib-cog",
+    "word": "qaib cog",
+    "gloss": "rooster",
+    "set": "animals",
+    "where": "Nature & Animals",
+    "hmong": "Tus qaib cog sawv thaum sawv ntxov.",
+    "english": "The rooster wakes up in the morning.",
+    "ok": null
+  },
+  {
+    "id": "animal-tshis",
+    "word": "tshis",
+    "gloss": "goat",
+    "set": "animals",
+    "where": "Nature & Animals",
+    "hmong": "Kuv pog muaj ib tus tshis.",
+    "english": "My grandmother has a goat.",
+    "ok": null
+  },
+  {
+    "id": "animal-tsiaj",
+    "word": "tsiaj",
+    "gloss": "animal",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Kuv nyiam saib tsiaj.",
+    "english": "I like watching animals.",
+    "ok": null
+  },
+  {
+    "id": "animal-tsiaj-yug-me-nyuam-noj-mis",
+    "word": "tsiaj yug me nyuam noj mis",
+    "gloss": "mammal",
+    "set": "animals-3",
+    "where": "Nature & Animals",
+    "hmong": "Tus tsiaj yug me nyuam noj mis no loj heev.",
+    "english": "This mammal is very large.",
+    "ok": null
+  },
+  {
+    "id": "animal-tsov-ntxhuav",
+    "word": "tsov ntxhuav",
+    "gloss": "lion",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Tus tsov ntxhuav pw hauv qhov ntxoov ntxoo.",
+    "english": "The lion sleeps in the shade.",
+    "ok": null
+  },
+  {
+    "id": "animal-yaj-yuam",
+    "word": "yaj yuam",
+    "gloss": "peacock",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Tus yaj yuam muaj plaub zoo nkauj.",
+    "english": "The peacock has beautiful feathers.",
+    "ok": null
+  },
+  {
+    "id": "animal-yoov",
+    "word": "yoov",
+    "gloss": "fly",
+    "set": "animals-2",
+    "where": "Nature & Animals",
+    "hmong": "Tus yoov ya ncig saum rooj.",
+    "english": "The fly circles above the table.",
+    "ok": null
+  },
+  {
+    "id": "animals-chicken",
+    "word": "qaib",
+    "gloss": "chicken",
+    "set": "animals",
+    "where": "Nature & Animals",
+    "hmong": "Kuv pom ib tus qaib.",
+    "english": "I see a chicken.",
+    "ok": null
+  },
+  {
+    "id": "animals-pig",
+    "word": "npua",
+    "gloss": "pig",
+    "set": "animals",
+    "where": "Nature & Animals",
+    "hmong": "Kuv pom ib tus npua.",
+    "english": "I see a pig.",
+    "ok": null
+  },
+  {
+    "id": "bot-av",
+    "word": "av",
+    "gloss": "soil; dirt; earth",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Cov av hauv lub vaj no zoo rau cog zaub.",
+    "english": "The soil in this garden is good for growing vegetables.",
+    "ok": null
+  },
+  {
+    "id": "bot-ceg-ntoo",
+    "word": "ceg ntoo",
+    "gloss": "branch",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Tus noog zaum saum ib ceg ntoo.",
+    "english": "The bird sits on a tree branch.",
+    "ok": null
+  },
+  {
+    "id": "bot-daim-nplooj",
+    "word": "daim nplooj",
+    "gloss": "leaf",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Ib daim nplooj poob los rau hauv dej.",
+    "english": "A leaf fell into the water.",
+    "ok": null
+  },
+  {
+    "id": "bot-hmab",
+    "word": "hmab",
+    "gloss": "vine",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Cov hmab taub nce raws lub laj kab.",
+    "english": "The squash vines climb along the fence.",
+    "ok": null
+  },
+  {
+    "id": "bot-noob",
+    "word": "noob",
+    "gloss": "seed",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Kuv cog noob zaub rau hauv av ntub.",
+    "english": "I plant vegetable seeds in moist soil.",
+    "ok": null
+  },
+  {
+    "id": "bot-nroj",
+    "word": "nroj",
+    "gloss": "weed",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Kuv rho cov nroj tawm hauv lub vaj zaub.",
+    "english": "I pull the weeds out of the vegetable garden.",
+    "ok": null
+  },
+  {
+    "id": "bot-nyom",
+    "word": "nyom",
+    "gloss": "grass",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Cov me nyuam ua si saum cov nyom ntsuab.",
+    "english": "The children play on the green grass.",
+    "ok": null
+  },
+  {
+    "id": "bot-paj",
+    "word": "paj",
+    "gloss": "flower",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Cov paj hauv lub vaj tab tom tawg zoo nkauj.",
+    "english": "The flowers in the garden are blooming beautifully.",
+    "ok": null
+  },
+  {
+    "id": "bot-tauj-nroj",
+    "word": "tauj nroj",
+    "gloss": "bush",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib tsob tauj nroj loj nyob ze lub laj kab.",
+    "english": "There is a large bush near the fence.",
+    "ok": null
+  },
+  {
+    "id": "bot-tshuaj-ntsuab",
+    "word": "tshuaj ntsuab",
+    "gloss": "herbs; herbal medicine; traditional plant medicine",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Yawg siv tshuaj ntsuab los pab daws nws qhov mob khaub thuas.",
+    "english": "Grandfather uses herbal medicine to help relieve his cold.",
+    "ok": null
+  },
+  {
+    "id": "bot-tsob-ntoo",
+    "word": "tsob ntoo",
+    "gloss": "tree",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Tsob ntoo ntawd muab duab ntxoov ntxoo rau peb.",
+    "english": "That tree gives us shade.",
+    "ok": null
+  },
+  {
+    "id": "bot-yub-nroj-tsuag",
+    "word": "yub nroj tsuag",
+    "gloss": "plant",
+    "set": "botany",
+    "where": "Nature & Animals",
+    "hmong": "Peb yub nroj tsuag tshiab rau hauv lub vaj.",
+    "english": "We plant new plants in the garden.",
+    "ok": null
+  },
+  {
+    "id": "gen-qabntug",
+    "word": "qabntug",
+    "gloss": "horizon",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Lub hnub poob dhau qabntug.",
+    "english": "The sun sets beyond the horizon.",
+    "ok": null
+  },
+  {
+    "id": "gen-suab-puam",
+    "word": "suab puam",
+    "gloss": "desert; barren area",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Suab puam no qhuav heev.",
+    "english": "This desert is very dry.",
+    "ok": null
+  },
+  {
+    "id": "gen-zoov-nujtxeeg",
+    "word": "zoov nujtxeeg",
+    "gloss": "jungle; forest",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Lawv taug kev hauv zoov nujtxeeg.",
+    "english": "They walked through the jungle.",
+    "ok": null
+  },
+  {
+    "id": "geo-afivkas",
+    "word": "Afivkas",
+    "gloss": "Africa",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ntxhw nyob hauv Afivkas.",
+    "english": "There are elephants in Africa.",
+    "ok": null
+  },
+  {
+    "id": "geo-amelika",
+    "word": "Amelika",
+    "gloss": "the Americas — for the United States, say Meskas",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Amelika muaj ob lub teb chaws loj.",
+    "english": "The Americas are two continents.",
+    "ok": null
+  },
+  {
+    "id": "geo-amelika-qab-teb",
+    "word": "Amelika Qab Teb",
+    "gloss": "South America",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Nws mus ncig Amelika Qab Teb.",
+    "english": "He traveled around South America.",
+    "ok": null
+  },
+  {
+    "id": "geo-amelika-qaum-teb",
+    "word": "Amelika Qaum Teb",
+    "gloss": "North America",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Tebchaws Meskas nyob hauv Amelika Qaum Teb.",
+    "english": "The United States is in North America.",
+    "ok": null
+  },
+  {
+    "id": "geo-asias",
+    "word": "Asias",
+    "gloss": "Asia — also written Es Xias; for Asian (the continent and the people), see Exsias",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Tebchaws Nplog nyob hauv Asias.",
+    "english": "Laos is in Asia.",
+    "ok": null
+  },
+  {
+    "id": "geo-australia",
+    "word": "Australia",
+    "gloss": "Australia",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Australia yog ib lub teb chaws loj.",
+    "english": "Australia is a continent.",
+    "ok": null
+  },
+  {
+    "id": "geo-chaw-lim-dej",
+    "word": "chaw lim dej",
+    "gloss": "wetland; marsh; swamp",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Muaj noog ntau nyob hauv chaw lim dej.",
+    "english": "Many birds live in the wetland.",
+    "ok": null
+  },
+  {
+    "id": "geo-cheeb-tsam",
+    "word": "cheeb tsam",
+    "gloss": "bay; region; area; county",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Cheeb tsam no muaj neeg coob heev.",
+    "english": "This region has many people.",
+    "ok": null
+  },
+  {
+    "id": "geo-dej-huv",
+    "word": "dej huv",
+    "gloss": "fresh water; clean water",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Peb yuav tsum haus dej huv.",
+    "english": "We should drink clean water.",
+    "ok": null
+  },
+  {
+    "id": "geo-exsias",
+    "word": "Exsias",
+    "gloss": "Asian; Asia — the continent and its people (neeg Exsias, Asian people)",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Hmoob yog neeg Exsias.",
+    "english": "Hmong people are Asian.",
+    "ok": null
+  },
+  {
+    "id": "geo-hiav-txwv",
+    "word": "hiav txwv",
+    "gloss": "ocean; sea",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Peb pom hiav txwv deb heev.",
+    "english": "We can see the ocean far away.",
+    "ok": null
+  },
+  {
+    "id": "geo-kwj-deg",
+    "word": "kwj deg",
+    "gloss": "canal; stream",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Muaj ib kwj deg hla lub zos.",
+    "english": "A stream runs through the village.",
+    "ok": null
+  },
+  {
+    "id": "geo-ntug-hiav-txwv",
+    "word": "ntug hiav txwv",
+    "gloss": "beach; seashore",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Peb taug kev ntawm ntug hiav txwv.",
+    "english": "We walked along the beach.",
+    "ok": null
+  },
+  {
+    "id": "geo-pas-dej",
+    "word": "pas dej",
+    "gloss": "gulf; lake",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Cov menyuam ua si ze pas dej.",
+    "english": "The children play near the lake.",
+    "ok": null
+  },
+  {
+    "id": "geo-phab-ntug-dej-loj",
+    "word": "phab ntug dej loj",
+    "gloss": "gulf",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Lub zos nyob ze phab ntug dej loj.",
+    "english": "The village is near the gulf.",
+    "ok": null
+  },
+  {
+    "id": "geo-tebchaws-loj",
+    "word": "teb chaws loj",
+    "gloss": "continent; a large land",
+    "set": "geography",
+    "where": "Nature & Animals",
+    "hmong": "Ntiaj teb muaj xya lub teb chaws loj.",
+    "english": "The world has seven continents.",
+    "ok": null
+  }
+]

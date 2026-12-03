@@ -1,0 +1,402 @@
+[
+  {
+    "id": "bld-chaw-ua-hauj-lwm-tua-hluav-taws",
+    "word": "chaw ua hauj lwm tua hluav taws",
+    "gloss": "fire station",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Lub chaw ua hauj lwm tua hluav taws nyob ze no.",
+    "english": "The fire station is nearby.",
+    "ok": null
+  },
+  {
+    "id": "bld-daim-teb",
+    "word": "daim teb",
+    "gloss": "a field — with \"daim\", the classifier for flat things",
+    "set": "places",
+    "where": "Home & Places",
+    "hmong": "Kuv pog muaj ib daim teb loj.",
+    "english": "My grandmother has a large field.",
+    "ok": null
+  },
+  {
+    "id": "bld-khw-muag-khoom-noj",
+    "word": "khw muag khoom noj",
+    "gloss": "cafeteria",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Peb noj mov hauv khw muag khoom noj.",
+    "english": "We eat in the cafeteria.",
+    "ok": null
+  },
+  {
+    "id": "bld-khw-muag-ntawv",
+    "word": "khw muag ntawv",
+    "gloss": "bookstore",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Kuv yuav phau ntawv tom khw muag ntawv.",
+    "english": "I buy books at the bookstore.",
+    "ok": null
+  },
+  {
+    "id": "bld-lub-pej-thuam",
+    "word": "lub pej thuam",
+    "gloss": "tower",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Lub pej thuam pom deb heev.",
+    "english": "The tower can be seen from far away.",
+    "ok": null
+  },
+  {
+    "id": "bld-nkauj",
+    "word": "nkuaj",
+    "gloss": "stable",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Cov nees nyob hauv nkuaj.",
+    "english": "The horses are in the stable.",
+    "ok": null
+  },
+  {
+    "id": "bld-nkuaj",
+    "word": "nkuaj",
+    "gloss": "jail",
+    "set": "places",
+    "where": "Home & Places",
+    "hmong": "Tub ceev xwm coj nws mus nkuaj.",
+    "english": "The police took him to jail.",
+    "ok": null
+  },
+  {
+    "id": "bld-qhov-taub-me",
+    "word": "qhov taub me",
+    "gloss": "small jail; local jail",
+    "set": "places",
+    "where": "Home & Places",
+    "hmong": "Muaj ib qhov taub me nyob ze lub zos.",
+    "english": "There is a small local jail near the village.",
+    "ok": null
+  },
+  {
+    "id": "bld-teb",
+    "word": "teb",
+    "gloss": "farm; field",
+    "set": "places",
+    "where": "Home & Places",
+    "hmong": "Kuv txiv mus ua teb txhua hnub.",
+    "english": "My father farms every day.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-hauj-sam",
+    "word": "tsev hauj sam",
+    "gloss": "Buddhist temple",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Muaj ib lub tsev hauj sam saum roob.",
+    "english": "There is a Buddhist temple on the mountain.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-haus-dej-haus-cawv",
+    "word": "tsev haus dej haus cawv",
+    "gloss": "bar",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Lawv sib ntsib ntawm tsev haus dej haus cawv.",
+    "english": "They meet at the bar.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-huab-tais",
+    "word": "tsev huab tais",
+    "gloss": "palace",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Lub tsev huab tais loj thiab zoo nkauj.",
+    "english": "The palace is large and beautiful.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-iav",
+    "word": "tsev iav",
+    "gloss": "greenhouse",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Niam cog zaub hauv tsev iav.",
+    "english": "Mom grows vegetables in the greenhouse.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-kaw-neeg",
+    "word": "tsev kaw neeg",
+    "gloss": "prison; jail",
+    "set": "places",
+    "where": "Home & Places",
+    "hmong": "Tus neeg ntawd raug kaw hauv tsev kaw neeg.",
+    "english": "That person is locked up in prison.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-laus",
+    "word": "tsev laus",
+    "gloss": "tent",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Peb pw hauv ib lub tsev laus.",
+    "english": "We sleep in a tent.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-liaj",
+    "word": "tsev liaj",
+    "gloss": "barn",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Cov tsiaj nyob hauv tsev liaj.",
+    "english": "The animals are in the barn.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-niam-plig",
+    "word": "tsev niam plig",
+    "gloss": "monastery",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Lawv mus xyuas tsev niam plig.",
+    "english": "They visit the monastery.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-qiv-ntawv",
+    "word": "tsev qiv ntawv",
+    "gloss": "library — literally the borrowing house",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Nws qiv phau ntawv ntawm tsev qiv ntawv.",
+    "english": "She borrows a book from the library.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-rau-khoom",
+    "word": "tsev rau khoom",
+    "gloss": "warehouse",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Lawv khaws khoom ntau hauv tsev rau khoom.",
+    "english": "They store many things in the warehouse.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-sawv-cev-rau-tsoom-fwv-lwm-lub-teb-chaws",
+    "word": "tsev sawv cev rau tsoom fwv lwm lub teb chaws",
+    "gloss": "embassy",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Nws mus rau tsev sawv cev rau tsoom fwv lwm lub teb chaws.",
+    "english": "She goes to the foreign embassy.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-so",
+    "word": "tsev so",
+    "gloss": "condominium; lodging",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Peb nyob hauv ib lub tsev so.",
+    "english": "We are staying in a condominium.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-teev-hawm",
+    "word": "tsev teev hawm",
+    "gloss": "mosque; house of worship",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Muaj ib lub tsev teev hawm nyob ntawd.",
+    "english": "There is a place of worship there.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-tshoom-ntuj",
+    "word": "tsev tshoom ntuj",
+    "gloss": "skyscraper",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Lub tsev tshoom ntuj siab heev.",
+    "english": "The skyscraper is extremely tall.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-twv-txiaj",
+    "word": "tsev twv txiaj",
+    "gloss": "casino",
+    "set": "buildings-3",
+    "where": "Home & Places",
+    "hmong": "Lawv tsis mus rau tsev twv txiaj.",
+    "english": "They do not go to the casino.",
+    "ok": null
+  },
+  {
+    "id": "bld-tsev-xyaum-ib-ce",
+    "word": "tsev xyaum ib ce",
+    "gloss": "gym",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Kuv mus tsev xyaum ib ce yav tsaus ntuj.",
+    "english": "I go to the gym in the evening.",
+    "ok": null
+  },
+  {
+    "id": "bld-tshav-ncaws-pob",
+    "word": "tshav ncaws pob",
+    "gloss": "stadium; sports field; soccer field; playground",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Cov menyuam ua si hauv tshav ncaws pob.",
+    "english": "The children play on the sports field.",
+    "ok": null
+  },
+  {
+    "id": "bld-tuam-tsev-ua-chav-nyob",
+    "word": "tuam tsev ua chav nyob",
+    "gloss": "apartment block",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Muaj ib lub tuam tsev ua chav nyob tshiab.",
+    "english": "There is a new apartment block.",
+    "ok": null
+  },
+  {
+    "id": "bld-tuam-txhab-nyiaj",
+    "word": "tuam txhab nyiaj",
+    "gloss": "bank; financial institution",
+    "set": "places",
+    "where": "Home & Places",
+    "hmong": "Kuv mus tuam txhab nyiaj qhib ib lub txhab nyiaj.",
+    "english": "I go to the bank to open an account.",
+    "ok": null
+  },
+  {
+    "id": "buildings-momkaum",
+    "word": "momkaum",
+    "gloss": "porch",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Peb zaum ua si ntawm momkaum.",
+    "english": "We sit and relax on the porch.",
+    "ok": null
+  },
+  {
+    "id": "buildings-tsev-duplex",
+    "word": "tsev dusplhej",
+    "gloss": "duplex",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Kuv tus phooj ywg nyob hauv tsev dusplhej.",
+    "english": "My friend lives in a duplex.",
+    "ok": null
+  },
+  {
+    "id": "buildings-tsev-rhuavlawj",
+    "word": "tsev rhuav lawj",
+    "gloss": "trailer home / manufactured home",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Lawv nyob hauv ib lub tsev rhuav lawj.",
+    "english": "They live in a manufactured home.",
+    "ok": null
+  },
+  {
+    "id": "buildings-xab",
+    "word": "xab",
+    "gloss": "floor / level / story",
+    "set": "buildings-2",
+    "where": "Home & Places",
+    "hmong": "Kuv chav nyob rau thawj xab.",
+    "english": "My room is on the first floor.",
+    "ok": null
+  },
+  {
+    "id": "dir-dhau",
+    "word": "dhau",
+    "gloss": "past; to pass",
+    "set": "directions",
+    "where": "Home & Places",
+    "hmong": "Mus dhau lub khw ces lem.",
+    "english": "Pass the store, then turn.",
+    "ok": null
+  },
+  {
+    "id": "dir-kev-tshuam",
+    "word": "kev tshuam",
+    "gloss": "intersection",
+    "set": "directions",
+    "where": "Home & Places",
+    "hmong": "Peb ntsib ntawm kev tshuam ntawd.",
+    "english": "We will meet at that intersection.",
+    "ok": null
+  },
+  {
+    "id": "dir-lem",
+    "word": "lem",
+    "gloss": "to turn",
+    "set": "directions",
+    "where": "Home & Places",
+    "hmong": "Koj lem sab laug ntawm no.",
+    "english": "Turn left here.",
+    "ok": null
+  },
+  {
+    "id": "dir-ncaj-qha",
+    "word": "ncaj qha",
+    "gloss": "straight",
+    "set": "directions",
+    "where": "Home & Places",
+    "hmong": "Mus ncaj qha txog lub teeb.",
+    "english": "Go straight to the light.",
+    "ok": null
+  },
+  {
+    "id": "dir-nkag",
+    "word": "nkag",
+    "gloss": "to enter; to go in",
+    "set": "directions",
+    "where": "Home & Places",
+    "hmong": "Nkag ntawm lub qhov rooj loj.",
+    "english": "Enter through the main door.",
+    "ok": null
+  },
+  {
+    "id": "dir-nres",
+    "word": "nres",
+    "gloss": "to stop",
+    "set": "directions",
+    "where": "Home & Places",
+    "hmong": "Nres ntawm lub teeb liab.",
+    "english": "Stop at the red light.",
+    "ok": null
+  },
+  {
+    "id": "dir-pib",
+    "word": "pib",
+    "gloss": "to start; to begin",
+    "set": "directions",
+    "where": "Home & Places",
+    "hmong": "Pib taug kev ntawm no.",
+    "english": "Start walking from here.",
+    "ok": null
+  },
+  {
+    "id": "dir-tawm",
+    "word": "tawm",
+    "gloss": "to exit; to go out",
+    "set": "directions",
+    "where": "Home & Places",
+    "hmong": "Tawm ntawm lub qhov rooj no.",
+    "english": "Exit through this door.",
+    "ok": null
+  }
+]

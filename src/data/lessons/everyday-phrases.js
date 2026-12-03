@@ -44,14 +44,16 @@ export const everydayPhrases = {
 
         '## Is greeting someone the same as asking how they are?',
 
-        '**"Nyob zoo"** can greet someone without asking a question. **"Koj puas nyob zoo?"** asks how the person is doing. When you say **"Nyob zoo, koj puas nyob zoo?"**, you greet the person and then ask about their well-being.',
+        '**"Nyob zoo"** can greet someone without asking a question. **"Koj nyob licas?"** asks how the person is doing. When you say **"Nyob zoo, koj nyob licas?"**, you greet the person and then ask about their well-being.',
 
-        '> Nyob zoo, koj puas nyob zoo? — Hello, how are you?',
+        '> Nyob zoo, koj nyob licas? — Hello, how are you?',
         '> Kuv nyob zoo. — I am well.',
 
-        'The response **"kuv nyob zoo"** answers the question about how you are. Do not treat **"koj puas nyob zoo?"** as only another way to say hello: it is a question, and the other person can answer it.',
+        'The response **"kuv nyob zoo"** answers the question about how you are. Do not treat **"koj nyob licas?"** as only another way to say hello: it is a question, and the other person can answer it.',
 
-        'The phrase **"koj nyob zoo"** is also in the vocabulary set. It can express that someone is well or serve as a greeting-like expression, but it is not the same wording as the explicit question **"koj puas nyob zoo?"**.',
+        // 2026-11-26: the question is "koj nyob licas?" now. Was: "…not the same wording as the
+        // explicit question **"koj puas nyob zoo?"**."
+        'The phrase **"koj nyob zoo"** is also in the vocabulary set. It can express that someone is well or serve as a greeting-like expression, but it is not a question. To ask how someone is, say **"koj nyob licas?"**.',
 
         '## When should you say “mus zoo” or “sib ntsib dua”?',
 
@@ -111,7 +113,7 @@ export const everydayPhrases = {
 
         'A conversation often moves through several stages: greet the person, ask how they are, respond, and then part when it is time to go. Not every conversation needs every phrase, and a greeting does not require a full question-and-answer exchange.',
 
-        '> Nyob zoo, koj puas nyob zoo? — Hello, how are you?',
+        '> Nyob zoo, koj nyob licas? — Hello, how are you?',
         '> Kuv nyob zoo. — I am well.',
         '> Zoo siab ntsib koj. — Nice to meet you.',
         '> Sib ntsib dua. — See you again.',
@@ -133,7 +135,7 @@ export const everydayPhrases = {
           note: 'Use as a greeting when meeting someone. In a parting context, it can express a wish for the other person to stay well.'
         },
         {
-          hmong: 'Koj puas nyob zoo?',
+          hmong: 'Koj nyob licas?',
           english: 'How are you?',
           note: 'Use when you want to ask about someone’s well-being, often after greeting them.'
         },
@@ -211,7 +213,7 @@ export const everydayPhrases = {
       intro: 'Read each exchange from beginning to end. The phrases do different jobs at different points in the conversation.',
       items: [
         {
-          hmong: 'Nyob zoo, koj puas nyob zoo?\nKuv nyob zoo.\nZoo siab ntsib koj.\nSib ntsib dua.',
+          hmong: 'Nyob zoo, koj nyob licas?\nKuv nyob zoo.\nZoo siab ntsib koj.\nSib ntsib dua.',
           english: 'Hello, how are you?\nI am well.\nNice to meet you.\nSee you again.',
           note: 'A short meeting: greet and ask, answer, acknowledge the meeting, then say goodbye.'
         },
@@ -244,12 +246,16 @@ export const everydayPhrases = {
             'Pattern: person + condition + question about how. “Li cas” asks about manner or condition in this construction.'
         },
 
-        {
-          hmong: 'Koj puas nyob zoo?',
-          english: 'Are you well?',
-          note:
-            'Pattern: subject + puas + predicate. “Puas” commonly introduces a yes-or-no question. It is not interchangeable with every question word.'
-        },
+        // ⚠️ COMMENTED OUT 2026-11-26 (author: "replace 'How are you' all instances with Koj nyob
+        // licas, instead of Koj puas nyob zoo", and change the puas-example lessons too). This was
+        // the lesson's puas (yes/no) example; replaced it would duplicate the "Koj nyob li cas?"
+        // entry just above. TO RESTORE: uncomment.
+        // {
+        //   hmong: 'Koj puas nyob zoo?',
+        //   english: 'Are you well?',
+        //   note:
+        //     'Pattern: subject + puas + predicate. “Puas” commonly introduces a yes-or-no question. It is not interchangeable with every question word.'
+        // },
 
         {
           hmong: 'Koj ne?',
@@ -279,14 +285,14 @@ export const everydayPhrases = {
           situation: 'You have just arrived and want to greet someone while asking how they are. What do you say?',
           sentence: 'Choose the phrase for this moment.',
           choices: [
-            'Nyob zoo, koj puas nyob zoo?',
+            'Nyob zoo, koj nyob licas?',
             'Sib ntsib dua',
             'Mus zoo',
             'Ua tsaug ntau'
           ],
-          answer: 'Nyob zoo, koj puas nyob zoo?',
+          answer: 'Nyob zoo, koj nyob licas?',
           translation: 'Hello, how are you?',
-          explanation: 'A greeting plus a question about well-being fits this situation. **"Nyob zoo"** greets the person, and **"koj puas nyob zoo?"** asks how they are.'
+          explanation: 'A greeting plus a question about well-being fits this situation. **"Nyob zoo"** greets the person, and **"koj nyob licas?"** asks how they are.'
         },
         {
           id: 'phrases-practice-reply',
@@ -338,7 +344,7 @@ export const everydayPhrases = {
             'Sib ntsib dua',
             'Mus zoo',
             'Thov txim',
-            'Koj puas nyob zoo?'
+            'Koj nyob licas?'
           ],
           answer: 'Sib ntsib dua',
           translation: 'See you again.',

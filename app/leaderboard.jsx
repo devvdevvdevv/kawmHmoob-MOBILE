@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useCallback } from 'react'
+import Icon from '../src/components/ui/Icon.jsx'
 import { View, Text } from 'react-native'
 // import { Link } from 'expo-router'  ← the page's only Link was the /pass one
 // in the placeholder footnote below; restore both together (2026-09-23).
@@ -108,7 +109,11 @@ export default function Leaderboard() {
       {/* Last week's winner — a settled record, kept static for now. */}
       <View className="rounded-md bg-cream-50 p-5 mb-4">
         <Text className="text-xs uppercase tracking-wider font-semibold text-stone-600 mb-2">Last week's winner</Text>
-        <Text className="font-serif text-2xl text-stone-900">🏆 {lastWeekWinner.name}</Text>
+        {/* Was: <Text …>🏆 {lastWeekWinner.name}</Text> — icon since 2026-11-13. */}
+        <View className="flex-row items-center gap-2">
+          <Icon name="trophy" size={22} tone="accent" />
+          <Text className="font-serif text-2xl text-stone-900">{lastWeekWinner.name}</Text>
+        </View>
         <Text className="text-sm font-medium text-stone-700 mt-1">{lastWeekWinner.weekPoints.toLocaleString()} pts</Text>
         <Text className="text-xs text-stone-600 mt-1">{lastWeekWinner.week}</Text>
       </View>
@@ -125,7 +130,7 @@ export default function Leaderboard() {
         // coming back.
         <SkeletonList count={6} />
       ) : error ? (
-        <View className="rounded-md bg-cream-50 p-8 items-center">
+        <View className="rounded-md bg-cream-50 p-6 items-center">
           <Text className="font-serif text-xl text-stone-900 mb-2 text-center">{error}</Text>
           <Button variant="primary" onPress={load}>Retry</Button>
         </View>

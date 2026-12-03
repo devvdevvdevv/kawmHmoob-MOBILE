@@ -68,10 +68,12 @@ export const speakGroups = [
         tip: 'Both syllables carry a high, even tone — keep them level, don’t let "zoo" fall.',
       },
       {
-        id: 'speak-koj-puas-nyob-zoo',
-        hmong: 'Koj puas nyob zoo?',
+        id: 'speak-koj-puas-nyob-zoo', // id kept (progress key)
+        hmong: 'Koj nyob licas?', // 2026-11-26: was 'Koj puas nyob zoo?' (author)
         english: 'How are you?',
-        audio: '/assets/audio/grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-koj-puas-nyob-zoo.mp3',
+        // Blank until "Koj nyob licas" is recorded (2026-11-26). Was the koj-puas-nyob-zoo clip:
+        // '/assets/audio/grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-koj-puas-nyob-zoo.mp3'
+        audio: '',
         tip: 'The "-j" in "Koj" is a falling tone: start high, drop.',
       },
       {

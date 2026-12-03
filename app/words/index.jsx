@@ -73,7 +73,7 @@ export default function Words() {
         <Text className="font-serif text-4xl text-stone-900 mb-1.5">A few words a day.</Text>
         <Text className="font-sans text-sm text-stone-800">
           Short, game-like reps. Your review queue is spaced so words come back right
-          before you'd forget them.
+          before you&apos;d forget them.
         </Text>
       </PageIntro>
 
@@ -143,7 +143,8 @@ export default function Words() {
 
       {/* Renamed from "Drill another way" — this list IS the vocabulary hub. */}
       <Text className="font-serif text-2xl text-stone-900 mb-3">Hmong Vocabulary Hub</Text>
-      <View className="gap-2">
+      {/* gap-2 → gap-3 with the bigger tiles (2026-11-22). */}
+      <View className="gap-3">
         <DrillTile to="/vocabulary" icon="layers" title="Vocabulary & quizzes" blurb="Flashcards by category, then test what stuck." />
         {/* Quizzes merged INTO Vocabulary — the tile above is both doors now.
             Restore this line with the quiz menu. See notes/2026-08-29-vocabulary-quiz-merge. */}
@@ -230,18 +231,24 @@ function StatTile({ icon, label, value }) {
   )
 }
 
+// ⚠️ BIGGER TILES — 2026-11-22 (author: "for the hmong vocabulary hub, we need to
+// increase the sizing of each of the buttons"). More padding (p-3 → p-5), a bigger icon
+// disc (40 → 48), title text-base → text-xl, blurb text-xs → text-sm, a shadow so each
+// reads as a button. Same layout: icon, words, arrow.
+// Was: Pressable 'rounded-md bg-cream-50 p-3 flex-row items-center gap-3 active:bg-cream-100',
+// icon disc 'h-10 w-10' + size 20, title 'font-serif text-base', blurb 'font-sans text-xs', arrow 18.
 function DrillTile({ to, icon, title, blurb }) {
   return (
     <Link href={to} asChild>
-      <Pressable className="rounded-md bg-cream-50 p-3 flex-row items-center gap-3 active:bg-cream-100">
-        <View className="h-10 w-10 rounded-full bg-clay-600/12 items-center justify-center">
-          <Icon name={icon} size={20} tone="accent" />
+      <Pressable className="rounded-md bg-cream-50 shadow-warm p-5 flex-row items-center gap-4 active:bg-cream-100">
+        <View className="h-12 w-12 rounded-full bg-clay-600/12 items-center justify-center">
+          <Icon name={icon} size={24} tone="accent" />
         </View>
         <View className="flex-1">
-          <Text className="font-serif text-base text-stone-900">{title}</Text>
-          <Text className="font-sans text-xs text-stone-600 mt-0.5">{blurb}</Text>
+          <Text className="font-serif text-xl text-stone-900">{title}</Text>
+          <Text className="font-sans text-sm text-stone-600 mt-1">{blurb}</Text>
         </View>
-        <Icon name="arrowRight" size={18} tone="muted" />
+        <Icon name="arrowRight" size={20} tone="muted" />
       </Pressable>
     </Link>
   )

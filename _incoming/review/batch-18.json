@@ -1,0 +1,402 @@
+[
+  {
+    "id": "art-kev-kos-duab-txiaj-zoo-nkauj",
+    "word": "kev kos duab txiaj zoo nkauj",
+    "gloss": "mosaic art",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Lub tsev teev ntuj muaj kev kos duab txiaj zoo nkauj rau ntawm phab ntsa.",
+    "english": "The church has beautiful mosaic art on the wall.",
+    "ok": null
+  },
+  {
+    "id": "art-kev-sau-ntawv-qhia",
+    "word": "kev sau ntawv qhia",
+    "gloss": "explanatory writing; instructional writing",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Phau ntawv no muaj kev sau ntawv qhia txog kev cog zaub.",
+    "english": "This book contains instructional writing about growing vegetables.",
+    "ok": null
+  },
+  {
+    "id": "art-kev-yees-duab-zoo-nkauj",
+    "word": "kev yees duab zoo nkauj",
+    "gloss": "beautiful photography",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Nws kev yees duab zoo nkauj qhia tau lub hnub poob saum roob.",
+    "english": "Their beautiful photography shows the sunset over the mountains.",
+    "ok": null
+  },
+  {
+    "id": "art-kos-duab",
+    "word": "kos duab",
+    "gloss": "art; painting; to draw",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Tus me nyuam ntawd nyiam kos duab tsiaj hauv nws phau ntawv.",
+    "english": "That child likes to draw animals in their notebook.",
+    "ok": null
+  },
+  {
+    "id": "art-kos-duab-phab-ntsa",
+    "word": "kos duab phab ntsa",
+    "gloss": "graffiti; wall art",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Cov tub ntxhais hluas kos duab phab ntsa muaj xim ci ntsa iab.",
+    "english": "The young people made bright, colorful wall art.",
+    "ok": null
+  },
+  {
+    "id": "art-lus-paj-huam",
+    "word": "lus paj huam",
+    "gloss": "poetry",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Nws sau lus paj huam hais txog lub caij nplooj ntoos hlav.",
+    "english": "They write poetry about spring.",
+    "ok": null
+  },
+  {
+    "id": "art-yeeb-yaj-duab-kas-tsoos",
+    "word": "yeeb yaj duab kas tsoos",
+    "gloss": "comics",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Kuv tus kwv nyeem yeeb yaj duab kas tsoos txhua hmo.",
+    "english": "My younger brother reads comics every night.",
+    "ok": null
+  },
+  {
+    "id": "arts-tua",
+    "word": "tua",
+    "gloss": "to beat; to strike an instrument (transitive verb)",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Nws tua nruas hauv kev lom zem.",
+    "english": "He beats the drum at the celebration.",
+    "ok": null
+  },
+  {
+    "id": "country-afas-kas-qab-teb",
+    "word": "Afas Kas Qab Teb",
+    "gloss": "South Africa",
+    "set": "countries-3",
+    "where": "Countries & Culture",
+    "hmong": "Nws xav mus rau Afas Kas Qab Teb.",
+    "english": "She wants to go to South Africa.",
+    "ok": null
+  },
+  {
+    "id": "country-askiv",
+    "word": "Askiv",
+    "gloss": "English — the people, and the language",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Kuv kawm lus Askiv hauv tsev.",
+    "english": "I study English at home.",
+    "ok": null
+  },
+  {
+    "id": "country-fabkis",
+    "word": "Fabkis",
+    "gloss": "French — the people, and the language",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Nws kawm lus Fabkis hauv tsev kawm.",
+    "english": "She studies French at school.",
+    "ok": null
+  },
+  {
+    "id": "country-fiv-las",
+    "word": "Fiv Las",
+    "gloss": "Finland",
+    "set": "countries-3",
+    "where": "Countries & Culture",
+    "hmong": "Kuv xav mus xyuas Fiv Las.",
+    "english": "I want to visit Finland.",
+    "ok": null
+  },
+  {
+    "id": "country-iyi",
+    "word": "Iyi",
+    "gloss": "Egypt",
+    "set": "countries-3",
+    "where": "Countries & Culture",
+    "hmong": "Lawv mus ncig teb chaws Iyi.",
+    "english": "They traveled around Egypt.",
+    "ok": null
+  },
+  {
+    "id": "country-kaus-lim",
+    "word": "Kaus Lim",
+    "gloss": "Korean — the people, and the language",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Kuv nyiam mloog lus Kaus Lim.",
+    "english": "I enjoy listening to Korean.",
+    "ok": null
+  },
+  {
+    "id": "country-nyab-laj",
+    "word": "Nyab Laj",
+    "gloss": "Vietnamese — the people, and the language",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Nws paub lus Nyab Laj zoo.",
+    "english": "She knows Vietnamese well.",
+    "ok": null
+  },
+  {
+    "id": "country-nyij-pooj",
+    "word": "Nyij Pooj",
+    "gloss": "Japanese — the people, and the language",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Nws kawm lus Nyij Pooj.",
+    "english": "He studies Japanese.",
+    "ok": null
+  },
+  {
+    "id": "country-poo-las",
+    "word": "Poo Las",
+    "gloss": "Poland",
+    "set": "countries-3",
+    "where": "Countries & Culture",
+    "hmong": "Kuv tus phooj ywg nyob Poo Las.",
+    "english": "My friend lives in Poland.",
+    "ok": null
+  },
+  {
+    "id": "country-qhab-meem",
+    "word": "Qhab Meem",
+    "gloss": "Cambodian — the people, and the language",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Kuv tus phooj ywg yog Qhab Meem.",
+    "english": "My friend is Cambodian.",
+    "ok": null
+  },
+  {
+    "id": "country-suav",
+    "word": "Suav",
+    "gloss": "Chinese — the people, and the language",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Kuv kawm lus Suav txhua hnub.",
+    "english": "I study Chinese every day.",
+    "ok": null
+  },
+  {
+    "id": "country-thaib",
+    "word": "Thaib",
+    "gloss": "Thai — the people, and the language",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Kuv muaj ib tus phooj ywg Thaib.",
+    "english": "I have a Thai friend.",
+    "ok": null
+  },
+  {
+    "id": "country-yus-khees",
+    "word": "Yus Khees",
+    "gloss": "Ukraine",
+    "set": "countries-3",
+    "where": "Countries & Culture",
+    "hmong": "Kuv xav kawm txog Yus Khees.",
+    "english": "I want to learn about Ukraine.",
+    "ok": null
+  },
+  {
+    "id": "eth-khej-dub",
+    "word": "Khej Dub",
+    "gloss": "African; Black person",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Kuv muaj ib tus phooj ywg Khej Dub.",
+    "english": "I have a Black friend.",
+    "ok": null
+  },
+  {
+    "id": "eth-meskas",
+    "word": "Meskas",
+    "gloss": "American; a white person — white people in general",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Kuv tus phooj ywg yog Meskas.",
+    "english": "My friend is American.",
+    "ok": null
+  },
+  {
+    "id": "eth-mev",
+    "word": "Mev",
+    "gloss": "Mexican; Hispanic; Latino",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Kuv tus neeg nyob ze yog Mev.",
+    "english": "My neighbor is Mexican.",
+    "ok": null
+  },
+  {
+    "id": "eth-qhab",
+    "word": "Qhab",
+    "gloss": "Native American",
+    "set": "ethnicities",
+    "where": "Countries & Culture",
+    "hmong": "Nws yog ib tus Qhab.",
+    "english": "He is Native American.",
+    "ok": null
+  },
+  {
+    "id": "misc-keeb-kwm",
+    "word": "keeb kwm",
+    "gloss": "history",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Peb kawm keeb kwm Hmoob hauv chav kawm.",
+    "english": "We study Hmong history in class.",
+    "ok": null
+  },
+  {
+    "id": "misc-xib-xub",
+    "word": "xib xub",
+    "gloss": "arrow",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Tus neeg tua hneev tua ib rab xib xub rau ntawm lub hom phiaj.",
+    "english": "The archer shot an arrow at the target.",
+    "ok": null
+  },
+  {
+    "id": "misc-xov-xwm",
+    "word": "xov xwm",
+    "gloss": "news",
+    "set": "arts-culture",
+    "where": "Countries & Culture",
+    "hmong": "Kuv saib xov xwm thaum sawv ntxov ua ntej kuv mus ua haujlwm.",
+    "english": "I watch the news in the morning before I go to work.",
+    "ok": null
+  },
+  {
+    "id": "war-caws-foob-pob",
+    "word": "caws foob pob",
+    "gloss": "land mine",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Thaj chaw ntawd muaj caws foob pob, ces tsis txhob taug kev mus ntawd.",
+    "english": "That area has land mines, so do not walk there.",
+    "ok": null
+  },
+  {
+    "id": "war-kaus-mom",
+    "word": "kaus mom",
+    "gloss": "helmet",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Tus caij maus taus hnav kaus mom kom nyab xeeb.",
+    "english": "The motorcycle rider wears a helmet for safety.",
+    "ok": null
+  },
+  {
+    "id": "war-kev-thaj-yeeb",
+    "word": "kev thaj yeeb",
+    "gloss": "peace; peacetime",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Txhua tus xav kom muaj kev thaj yeeb hauv lawv lub zej zog.",
+    "english": "Everyone wants peace in their community.",
+    "ok": null
+  },
+  {
+    "id": "war-npoos",
+    "word": "npoos",
+    "gloss": "bomb",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Cov neeg khiav mus nkaum thaum lawv hnov npoos tawg.",
+    "english": "People ran for shelter when they heard a bomb explode.",
+    "ok": null
+  },
+  {
+    "id": "war-phom",
+    "word": "phom",
+    "gloss": "gun; firearm",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Tub ceev xwm nqa phom raws li txoj cai thiab kev cob qhia.",
+    "english": "Police carry firearms according to law and training.",
+    "ok": null
+  },
+  {
+    "id": "war-sib-tawm-tsam",
+    "word": "sib tawm tsam",
+    "gloss": "to battle each other; battle",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Ob pab tub rog sib tawm tsam ze ntawm lub nroog.",
+    "english": "The two armies battle each other near the city.",
+    "ok": null
+  },
+  {
+    "id": "war-tawm-khiav",
+    "word": "tawm khiav",
+    "gloss": "to retreat; flee",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Cov neeg nyob hauv zos tau tawm khiav thaum muaj kev sib ntaus.",
+    "english": "The villagers fled when fighting began.",
+    "ok": null
+  },
+  {
+    "id": "war-tawm-tsam",
+    "word": "tawm tsam",
+    "gloss": "to attack; to oppose",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Cov pejxeem tawm tsam txoj cai tshiab ntawd.",
+    "english": "The people oppose that new law.",
+    "ok": null
+  },
+  {
+    "id": "war-tseb-tua-nrog",
+    "word": "tseb tua nrog",
+    "gloss": "invasion",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Cov pejxeem ntshai tsam muaj kev tseb tua nrog los ntawm lwm lub teb chaws.",
+    "english": "The people fear an invasion from another country.",
+    "ok": null
+  },
+  {
+    "id": "war-tsov-rog",
+    "word": "tsov rog",
+    "gloss": "war — the literal word for war",
+    "set": "war-conflict",
+    "where": "Countries & Culture",
+    "hmong": "Tsov rog ua rau ntau tsev neeg tau khiav tawm lawv lub zos.",
+    "english": "War caused many families to flee their villages.",
+    "ok": null
+  },
+  {
+    "id": "tense-pattern-past-continuous",
+    "word": "thaum + tab tom + verb",
+    "gloss": "past continuous — was …-ing; a time word puts tab tom in the past",
+    "set": "tense-patterns",
+    "where": "More",
+    "hmong": "Naghmo thaum kuv tab tom noj mov, kuv niam hu xov tooj tuaj.",
+    "english": "Yesterday, while I was eating, my mom called.",
+    "ok": null
+  },
+  {
+    "id": "gen-ceeb-toom",
+    "word": "ceeb toom",
+    "gloss": "to warn; to notify",
+    "set": "reading-speech",
+    "where": "Reading Support",
+    "hmong": "Kuv ceeb toom nws ua ntej tawm mus.",
+    "english": "I warned him before leaving.",
+    "ok": null
+  }
+]

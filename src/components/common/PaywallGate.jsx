@@ -34,7 +34,7 @@ function UpgradeCard({ contentLabel }) {
 
   return (
     <View style={{ minHeight, justifyContent: 'center' }}>
-    <View className="rounded-md bg-cream-50 p-8 items-center max-w-xl self-center w-full">
+    <View className="rounded-md bg-cream-50 p-6 items-center max-w-xl self-center w-full">
       <Eyebrow tone="accent" className="mb-3">Pro content</Eyebrow>
       <Text className="font-serif text-3xl text-stone-900 mb-3 text-center">
         {contentLabel || 'This is part of KawmHmong Pro'}

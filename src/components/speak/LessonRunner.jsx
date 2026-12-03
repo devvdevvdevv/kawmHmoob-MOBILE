@@ -85,7 +85,7 @@ export default function LessonRunner({ lesson, onExit, onStep }) {
 
       <View className="flex-row gap-3 mt-8">
         {i > 0 && <Button variant="secondary" onPress={back}>Back</Button>}
-        <Button onPress={next}>{last ? 'Finish 🎉' : 'Next'}</Button>
+        <Button onPress={next}>{last ? 'Finish' /* was 'Finish 🎉' — 2026-11-13 */ : 'Next'}</Button>
       </View>
     </View>
   )

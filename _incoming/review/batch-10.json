@@ -1,0 +1,402 @@
+[
+  {
+    "id": "misc-xim",
+    "word": "xim",
+    "gloss": "colour",
+    "set": "colors",
+    "where": "u-colors (unit 40)",
+    "hmong": "Koj nyiam xim dab tsi?",
+    "english": "What colour do you like?",
+    "ok": null
+  },
+  {
+    "id": "clothing-hlua-khau",
+    "word": "hlua khau",
+    "gloss": "shoelace",
+    "set": "clothing-2",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv khi hlua khau kom ruaj.",
+    "english": "I tie the shoelace tightly.",
+    "ok": null
+  },
+  {
+    "id": "clothing-hnab-nra",
+    "word": "hnab nra",
+    "gloss": "backpack",
+    "set": "clothing",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv nqa hnab nra mus kawm ntawv.",
+    "english": "I carry my backpack to school.",
+    "ok": null
+  },
+  {
+    "id": "clothing-hnab-ris",
+    "word": "hnab ris",
+    "gloss": "pants pocket",
+    "set": "clothing-2",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv khaws xov tooj hauv hnab ris.",
+    "english": "I keep my phone in my pants pocket.",
+    "ok": null
+  },
+  {
+    "id": "clothing-hnab-tsho",
+    "word": "hnab tsho",
+    "gloss": "shirt pocket",
+    "set": "clothing-2",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv muab nyiaj tso rau hauv hnab tsho.",
+    "english": "I put money in my shirt pocket.",
+    "ok": null
+  },
+  {
+    "id": "clothing-khau-hlau",
+    "word": "khau hlau",
+    "gloss": "boots",
+    "set": "clothing-2",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv rau khau hlau thaum los nag.",
+    "english": "I wear boots when it rains.",
+    "ok": null
+  },
+  {
+    "id": "clothing-khau-luj-siab",
+    "word": "khau luj siab",
+    "gloss": "slippers",
+    "set": "clothing",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv tso khau luj siab ntawm qhov rooj.",
+    "english": "I leave my slippers by the door.",
+    "ok": null
+  },
+  {
+    "id": "clothing-khawm",
+    "word": "khawm",
+    "gloss": "button",
+    "set": "clothing-2",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Ib lub khawm ntawm kuv lub tsho poob lawm.",
+    "english": "A button fell off my shirt.",
+    "ok": null
+  },
+  {
+    "id": "clothing-ntsej-tsho",
+    "word": "ntsej tsho",
+    "gloss": "collar (of a shirt)",
+    "set": "clothing-2",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Lub ntsej tsho no qias lawm.",
+    "english": "This shirt collar is dirty.",
+    "ok": null
+  },
+  {
+    "id": "clothing-ris-ntaub-tsuj",
+    "word": "ris ntaub tsuj",
+    "gloss": "jeans",
+    "set": "clothing",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv hnav ris ntaub tsuj mus ua haujlwm.",
+    "english": "I wear jeans to work.",
+    "ok": null
+  },
+  {
+    "id": "clothing-ris-xoob",
+    "word": "ris hauv",
+    "gloss": "underwear",
+    "set": "clothing",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv hnav ris hauv txhua hnub.",
+    "english": "I wear underwear every day.",
+    "ok": null
+  },
+  {
+    "id": "clothing-saw-caj-dab",
+    "word": "saw caj dab",
+    "gloss": "necklace",
+    "set": "clothing-2",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Nws coj saw caj dab zoo nkauj.",
+    "english": "She wears a beautiful necklace.",
+    "ok": null
+  },
+  {
+    "id": "clothing-saw-npab",
+    "word": "saw npab",
+    "gloss": "bracelet",
+    "set": "clothing-2",
+    "where": "u-wearing (unit 41)",
+    "hmong": "Kuv nyiam saw npab no heev.",
+    "english": "I really like this bracelet.",
+    "ok": null
+  },
+  {
+    "id": "will-cog-lus",
+    "word": "cog lus",
+    "gloss": "to promise; to make a commitment — Literally 'hold/grasp words'; used for promises",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Nws cog lus tias nws yuav los.",
+    "english": "He/she promised that they would come.",
+    "ok": null
+  },
+  {
+    "id": "will-khib",
+    "word": "khib",
+    "gloss": "to be jealous; to envy — Can describe envy or possessive jealousy",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Tsis txhob khib lwm tus.",
+    "english": "Do not envy others.",
+    "ok": null
+  },
+  {
+    "id": "will-khwv",
+    "word": "khwv",
+    "gloss": "to work hard; to labor; to earn a living — More than simply 'do work'; often suggests sust",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Nws khwv nyiaj txhua hnub.",
+    "english": "He/she works to earn money every day.",
+    "ok": null
+  },
+  {
+    "id": "will-kub-siab",
+    "word": "kub siab",
+    "gloss": "to be enthusiastic; to be determined; to be eager — Literally 'hot heart'; strong motivati",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Nws kub siab kawm.",
+    "english": "He/she is eager to study.",
+    "ok": null
+  },
+  {
+    "id": "will-ntshaw",
+    "word": "ntshaw",
+    "gloss": "to long for; to yearn for; to strongly desire — Stronger and more emotional than xav ('wan",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Kuv ntshaw mus tsev.",
+    "english": "I long to go home.",
+    "ok": null
+  },
+  {
+    "id": "will-ntxias",
+    "word": "ntxias",
+    "gloss": "to persuade; to coax; to entice — Can be neutral, affectionate, or manipulative depending ",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Nws ntxias kuv mus.",
+    "english": "He/she persuaded me to go.",
+    "ok": null
+  },
+  {
+    "id": "will-tiv-taus",
+    "word": "tiv taus",
+    "gloss": "to withstand; to endure; to tolerate — Ability to bear pain, stress, weather, or pressure",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Kuv tiv tsis taus lawm.",
+    "english": "I cannot endure it anymore.",
+    "ok": null
+  },
+  {
+    "id": "will-tso-cai",
+    "word": "tso cai",
+    "gloss": "to permit; to authorize; to give permission — Used for permission, rights, or official app",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Lawv tso cai rau kuv mus.",
+    "english": "They gave me permission to go.",
+    "ok": null
+  },
+  {
+    "id": "will-txiav-txim-siab",
+    "word": "txiav txim siab",
+    "gloss": "to decide; to make up one's mind — Often used for a firm or consequential decision",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Kuv txiav txim siab mus.",
+    "english": "I decided to go.",
+    "ok": null
+  },
+  {
+    "id": "will-yeem",
+    "word": "yeem",
+    "gloss": "willing; voluntary; consent — Agreeing freely or acting by choice",
+    "set": "will-permission",
+    "where": "Greetings & Everyday",
+    "hmong": "Kuv yeem pab.",
+    "english": "I am willing to help.",
+    "ok": null
+  },
+  {
+    "id": "relatives-kwv",
+    "word": "kwv",
+    "gloss": "younger brother (male speaker)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv kwv nyiam ncaws pob.",
+    "english": "My younger brother likes playing soccer.",
+    "ok": null
+  },
+  {
+    "id": "relatives-kwvlaug",
+    "word": "kwv laug",
+    "gloss": "older brother (female speaker)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv kwv laug ua haujlwm hauv nroog.",
+    "english": "My older brother works in the city.",
+    "ok": null
+  },
+  {
+    "id": "relatives-kwvtij",
+    "word": "cov kwv tij",
+    "gloss": "paternal family / patrilineal clan relatives",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv cov kwv tij nyob deb.",
+    "english": "My father's relatives live far away.",
+    "ok": null
+  },
+  {
+    "id": "relatives-muam",
+    "word": "muam",
+    "gloss": "sister (male speaker's sister)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv muam kawm ntawv zoo.",
+    "english": "My sister does well in school.",
+    "ok": null
+  },
+  {
+    "id": "relatives-neejtsa",
+    "word": "cov neej tsa",
+    "gloss": "maternal relatives; wife's/mother's side",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Peb mus xyuas cov neej tsa.",
+    "english": "We are visiting our maternal relatives.",
+    "ok": null
+  },
+  {
+    "id": "relatives-niam-dablaug",
+    "word": "niam dab laug",
+    "gloss": "wife of mother's brother (maternal uncle's wife)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv niam dab laug ua zaub mov.",
+    "english": "My maternal uncle's wife cooks food.",
+    "ok": null
+  },
+  {
+    "id": "relatives-niam-hlob",
+    "word": "niam hlob",
+    "gloss": "wife of father's older brother (paternal aunt by marriage)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv niam hlob nyiam xaws khaub ncaws.",
+    "english": "My paternal aunt likes sewing clothes.",
+    "ok": null
+  },
+  {
+    "id": "relatives-niam-hluas",
+    "word": "niam hluas",
+    "gloss": "younger sister (female speaker)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv niam hluas tseem kawm ntawv.",
+    "english": "My younger sister is still in school.",
+    "ok": null
+  },
+  {
+    "id": "relatives-niam-laus",
+    "word": "niam laus",
+    "gloss": "older sister (female speaker)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv niam laus nyiam nyeem ntawv.",
+    "english": "My older sister likes reading.",
+    "ok": null
+  },
+  {
+    "id": "relatives-niam-ntxawm",
+    "word": "niam ntxawm",
+    "gloss": "wife of father's younger brother (paternal aunt by marriage)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv niam ntxawm muaj ib lub vaj.",
+    "english": "My aunt has a garden.",
+    "ok": null
+  },
+  {
+    "id": "relatives-niam-ntxawm-sil",
+    "word": "niam ntxawm",
+    "gloss": "brother's wife (male speaker)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv niam ntxawm nyob ze peb.",
+    "english": "My sister-in-law lives near us.",
+    "ok": null
+  },
+  {
+    "id": "relatives-niam-tais",
+    "word": "niam tais",
+    "gloss": "maternal grandmother",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Niam tais hu kuv tuaj noj mov.",
+    "english": "Grandmother calls me over for a meal.",
+    "ok": null
+  },
+  {
+    "id": "relatives-niam-tij",
+    "word": "niam tij",
+    "gloss": "older brother's wife (sister-in-law)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv niam tij ua mov qab heev.",
+    "english": "My sister-in-law makes great food.",
+    "ok": null
+  },
+  {
+    "id": "relatives-nus",
+    "word": "nus",
+    "gloss": "brother (female speaker's brother, any age)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv nus hu kuv naghmo.",
+    "english": "My brother called me yesterday.",
+    "ok": null
+  },
+  {
+    "id": "relatives-pog",
+    "word": "pog",
+    "gloss": "paternal grandmother",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv pog ua mov qab heev.",
+    "english": "My grandmother makes delicious food.",
+    "ok": null
+  },
+  {
+    "id": "relatives-pog-koob",
+    "word": "pog koob",
+    "gloss": "great-grandmother",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv pog koob nyob pem roob.",
+    "english": "My great-grandmother lives in the mountains.",
+    "ok": null
+  },
+  {
+    "id": "relatives-tais",
+    "word": "tais",
+    "gloss": "mother's sister (maternal aunt)",
+    "set": "relatives",
+    "where": "People & Family",
+    "hmong": "Kuv tais nyob hauv nroog.",
+    "english": "My maternal aunt lives in the city.",
+    "ok": null
+  }
+]

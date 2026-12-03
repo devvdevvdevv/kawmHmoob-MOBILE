@@ -200,7 +200,9 @@ export const PATH_SENTENCES = {
     { word: 'dab tsi', hmong: 'Koj ua dab tsi? Kuv sau ntawv.', english: 'What are you doing? I am writing.' },
     { word: 'qhov twg', hmong: 'Nws nyob qhov twg? Nws nyob hauv tsev.', english: 'Where is he? He is in the house.', was: 'answer "Hauv tsev" — the answer keeps the question’s order' },
     { word: 'puas → the verb', hmong: 'Koj puas mus tom khw? Kuv mus.', english: 'Are you going to the market? I am going.', was: '"Koj puas mus? — Yog, kuv mus." — yes to a puas question is the verb said back' },
-    { word: 'aws', hmong: 'Koj puas nyob zoo? Aws, kuv nyob zoo.', english: 'Are you well? Yes, I am well.', was: '"Koj nyob zoo? — Aws, kuv zoo."' },
+    // ⚠️ COMMENTED OUT 2026-11-26: "How are you" became "Koj nyob licas" (author), an open question,
+    // so "Aws" (yes) no longer answers it. TO RESTORE: needs a yes/no question in front of "Aws".
+    // Was: { word: 'aws', hmong: 'Koj puas nyob zoo? Aws, kuv nyob zoo.', english: 'Are you well? Yes, I am well.', was: '"Koj nyob zoo? — Aws, kuv zoo."' },
     { word: 'thaum twg', hmong: 'Peb mus thaum twg? Peb mus tagkis.', english: 'When do we go? We go tomorrow.', was: 'answer "Tagkis"' },
     { word: 'pes tsawg', hmong: 'Muaj pes tsawg tus aub? Muaj ob tus.', english: 'How many dogs are there? There are two.', was: '"Muaj pes tsawg? — Muaj ob tug." (a first fix, Koj muaj … Kuv muaj ob tus, was 10 chips)' },
   ],

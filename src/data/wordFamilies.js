@@ -38,7 +38,9 @@
 // nothing until real scoring exists (notes/19 covers calibrating it honestly).
 export const PASS_SCORE = 80
 
-import { consonantGroups, vowelGroups } from './reference.js'
+import { consonantGroups, vowelGroups, tones } from './reference.js' // + tones, 2026-11-22
+import { VOWEL_TONE_AUDIO, VOWEL_TONE_AUDIO_FEMALE } from './vowelToneAudio.js'
+import { toneSlug } from '../lib/syllableTable.js'
 
 // Consonant drills — one per consonant type (single / double / triple /
 // quadruple). DERIVED from `consonantGroups` in reference.js, so each drill
@@ -117,9 +119,60 @@ const vowelFamilies = vowelGroups.map((g) => ({
   })),
 }))
 
+// ── Tone drills: ONE TONE ON EVERY VOWEL — 2026-11-22 (author: "for the eight tones within
+// the alphabet drill, add the tones + vowels, and comment out the current tones. For each
+// tone, have the user see the tone on every vowel + tone they see, kind of like how it is in
+// reference, but include the record / playback feature").
+//
+// One drill per tone (8), each holding that tone on all 13 vowels: High → ab, eb, ib, ob, ub,
+// wb, aib, aub… The same grouping as Reference's /tone/<marker> page, but on the Speak family
+// screen, which has the tiles, "Hear it again", and record + play back + compare.
+// Replaces the old "The tones" cards on the Speak tab's Alphabet section (the Cim-name drill,
+// speak.js group 'speak-tones'), which are commented out there, not deleted.
+//
+// ⚠️ kind: 'tone' here means "one tone, every vowel". The note at the top of this file
+// imagined 'tone' as "one syllable, every tone" (pob/poj/pov…). This is the reverse; the
+// family screen reads `kind === 'tone'` to show "vowel + tone letter" instead of "N letters,
+// one sound". Nothing else filtered on kind 'tone' before this.
+// Both voices: `audio` = the male clip, `audioFemale` = Emily's, chosen at render time by
+// the voice preference, like every other alphabet drill. All 104 exist in both.
+// Word ids `family-tone-<slug>-<vowel>` are progress keys: don't rename.
+const toneVowelOrder = vowelGroups.flatMap((g) => g.items.map((v) => v.letter))
+const toneFamilies = tones.map((t) => {
+  const slug = toneSlug(t)
+  // + the Hmong name (2026-11-22, author: "still refer to them by their Hmong name too, for
+  // example, b high tone is still Cim Siab"): "High tone (b) · Cim Siab".
+  // Was: `${t.name} tone (b)`
+  const cim = t.example2 || ''
+  const name = `${t.name} tone${t.marker ? ` (${t.marker})` : ' (no letter)'}${cim ? ` · ${cim}` : ''}`
+  return {
+    id: `family-tone-${slug}`,
+    kind: 'tone',
+    focus: slug,
+    marker: t.marker,
+    title: name,
+    description: `${t.description}. Hear it on every vowel, then record yourself and compare.`,
+    pattern: t.marker
+      ? `vowel + ${t.marker}. The "${t.marker}" is never said: it sets the pitch.`
+      : 'vowel + no tone letter (the mid tone).',
+    words: toneVowelOrder.map((v) => ({
+      id: `family-tone-${slug}-${v}`,
+      hmong: cap(v + t.marker),
+      english: `${v} + ${t.name.toLowerCase()} tone${cim ? ` (${cim})` : ''}`,
+      vowelPart: v,
+      toneMarker: t.marker,
+      toneName: t.name,
+      toneCim: cim, // the Hmong name, shown on the syllable card (2026-11-22)
+      audio: VOWEL_TONE_AUDIO[v + t.marker] || '',
+      audioFemale: VOWEL_TONE_AUDIO_FEMALE[v + t.marker] || '',
+    })),
+  }
+})
+
 export const wordFamilies = [
   ...consonantFamilies,
   ...vowelFamilies,
+  ...toneFamilies, // 2026-11-22: one tone on every vowel, with record / playback
   // ── COMMENTED OUT: no recordings yet ──────────────────────────────────────
   // Speak should only show families that can actually be recorded + scored.
   // These two ("The a family", "Telling the time") are entirely audio: '' —

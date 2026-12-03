@@ -1,0 +1,402 @@
+[
+  {
+    "id": "time-tagkis-no",
+    "word": "tagkis no",
+    "gloss": "this morning",
+    "set": "timeframes",
+    "where": "u-time (unit 32)",
+    "hmong": "Tagkis no kuv mus ua haujlwm.",
+    "english": "This morning I go to work.",
+    "ok": null
+  },
+  {
+    "id": "time-tavsu-dua",
+    "word": "tav su dua",
+    "gloss": "afternoon (lit. \"past noon\")",
+    "set": "timeframes",
+    "where": "u-time (unit 32)",
+    "hmong": "Peb sib ntsib tav su dua.",
+    "english": "We meet in the afternoon.",
+    "ok": null
+  },
+  {
+    "id": "timeframes-all-the-time",
+    "word": "tas hnub",
+    "gloss": "all the time, all day and all night",
+    "set": "timeframes-days",
+    "where": "u-time (unit 32)",
+    "hmong": "Nws ua haujlwm tas hnub.",
+    "english": "She works all day.",
+    "ok": null
+  },
+  {
+    "id": "calendar-date",
+    "word": "hnub tim",
+    "gloss": "date",
+    "set": "calendar",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Hnub tim twg yog koj hnub yug?",
+    "english": "What date is your birthday?",
+    "ok": null
+  },
+  {
+    "id": "calendar-day",
+    "word": "hnub",
+    "gloss": "day",
+    "set": "calendar",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Hnub no huab cua zoo heev.",
+    "english": "The weather is very nice today.",
+    "ok": null
+  },
+  {
+    "id": "calendar-year",
+    "word": "xyoo",
+    "gloss": "year",
+    "set": "calendar",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Kuv kawm lus Hmoob tau ob xyoo.",
+    "english": "I have studied Hmong for two years.",
+    "ok": null
+  },
+  {
+    "id": "days-of-week-friday-informal",
+    "word": "hnub tsib (informal)",
+    "gloss": "Friday",
+    "set": "days-of-week",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Hnub tsib peb mus noj mov.",
+    "english": "On Friday we go out to eat.",
+    "ok": null
+  },
+  {
+    "id": "days-of-week-saturday-informal",
+    "word": "hnub rau (informal)",
+    "gloss": "Saturday",
+    "set": "days-of-week",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Hnub rau kuv ntxuav tsev.",
+    "english": "On Saturday I clean the house.",
+    "ok": null
+  },
+  {
+    "id": "days-of-week-sunday-informal",
+    "word": "hnub xya (informal)",
+    "gloss": "Sunday",
+    "set": "days-of-week",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Hnub xya peb mus tsev teev ntuj.",
+    "english": "On Sunday we go to church.",
+    "ok": null
+  },
+  {
+    "id": "days-of-week-thursday-informal",
+    "word": "hnub plaub (informal)",
+    "gloss": "Thursday",
+    "set": "days-of-week",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Hnub plaub kuv nyob tsev.",
+    "english": "On Thursday I stay home.",
+    "ok": null
+  },
+  {
+    "id": "days-of-week-tuesday-informal",
+    "word": "hnub ob (informal)",
+    "gloss": "Tuesday",
+    "set": "days-of-week",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Hnub ob kuv mus ua haujlwm.",
+    "english": "On Tuesday I go to work.",
+    "ok": null
+  },
+  {
+    "id": "days-of-week-wednesday-informal",
+    "word": "hnub peb (informal)",
+    "gloss": "Wednesday",
+    "set": "days-of-week",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Hnub peb kuv kawm lus Hmoob.",
+    "english": "On Wednesday I study Hmong.",
+    "ok": null
+  },
+  {
+    "id": "months-april",
+    "word": "lub plaub hlis ntuj",
+    "gloss": "April",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Lub plaub hlis ntuj muaj nag ntau.",
+    "english": "There is a lot of rain in April.",
+    "ok": null
+  },
+  {
+    "id": "months-august",
+    "word": "lub yim hlis ntuj",
+    "gloss": "August",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Kuv yug rau lub yim hlis ntuj.",
+    "english": "I was born in August.",
+    "ok": null
+  },
+  {
+    "id": "months-december",
+    "word": "lub kaum ob hlis ntuj",
+    "gloss": "December",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Peb tsev neeg sib sau ua ke lub kaum ob hlis ntuj.",
+    "english": "Our family gathers together in December.",
+    "ok": null
+  },
+  {
+    "id": "months-february",
+    "word": "lub ob hlis ntuj",
+    "gloss": "February",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Lub ob hlis ntuj kuv mus ncig.",
+    "english": "I travel in February.",
+    "ok": null
+  },
+  {
+    "id": "months-january",
+    "word": "lub ib hlis ntuj",
+    "gloss": "January",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Lub ib hlis ntuj no txias heev.",
+    "english": "This January is very cold.",
+    "ok": null
+  },
+  {
+    "id": "months-july",
+    "word": "lub xya hlis ntuj",
+    "gloss": "July",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Lub xya hlis ntuj peb mus xyuas tsev neeg.",
+    "english": "We visit family in July.",
+    "ok": null
+  },
+  {
+    "id": "months-june",
+    "word": "lub rau hlis ntuj",
+    "gloss": "June",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Lub rau hlis ntuj hnub ntev heev.",
+    "english": "The days are very long in June.",
+    "ok": null
+  },
+  {
+    "id": "months-march",
+    "word": "lub peb hlis ntuj",
+    "gloss": "March",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Lub peb hlis ntuj huab cua sov dua.",
+    "english": "The weather gets warmer in March.",
+    "ok": null
+  },
+  {
+    "id": "months-may",
+    "word": "lub tsib hlis ntuj",
+    "gloss": "May",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Lub tsib hlis ntuj kuv cog zaub.",
+    "english": "I plant vegetables in May.",
+    "ok": null
+  },
+  {
+    "id": "months-november",
+    "word": "lub kaum ib hlis ntuj",
+    "gloss": "November",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Peb yuav mus xyuas pog lub kaum ib hlis ntuj.",
+    "english": "We will visit Grandma in November.",
+    "ok": null
+  },
+  {
+    "id": "months-october",
+    "word": "lub kaum hlis ntuj",
+    "gloss": "October",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Huab cua txias thaum lub kaum hlis ntuj.",
+    "english": "The weather gets cold in October.",
+    "ok": null
+  },
+  {
+    "id": "months-september",
+    "word": "lub cuaj hlis ntuj",
+    "gloss": "September",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Cov menyuam pib kawm ntawv lub cuaj hlis ntuj.",
+    "english": "The children start school in September.",
+    "ok": null
+  },
+  {
+    "id": "phr-cuaj-hlis",
+    "word": "Cuaj Hlis",
+    "gloss": "September, short form of \"lub cuaj hlis ntuj\"",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Kuv pib kawm ntawv thaum Cuaj Hlis.",
+    "english": "I start school in September.",
+    "ok": null
+  },
+  {
+    "id": "phr-peb-hlis",
+    "word": "Peb Hlis",
+    "gloss": "March, short form of \"lub peb hlis ntuj\"",
+    "set": "months",
+    "where": "u-calendar (unit 34)",
+    "hmong": "Huab cua sov dua thaum Peb Hlis.",
+    "english": "The weather gets warmer in March.",
+    "ok": null
+  },
+  {
+    "id": "chore-cheb",
+    "word": "cheb",
+    "gloss": "to sweep",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv cheb hauv tsev txhua hnub.",
+    "english": "I sweep the house every day.",
+    "ok": null
+  },
+  {
+    "id": "chore-cheb-plua-plav",
+    "word": "cheb plua plav",
+    "gloss": "to dust",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv cheb plua plav txhua hnub.",
+    "english": "I dust every day.",
+    "ok": null
+  },
+  {
+    "id": "chore-kaus-daus",
+    "word": "kaus daus",
+    "gloss": "to shovel snow",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv kaus daus thaum sawv ntxov.",
+    "english": "I shovel snow in the morning.",
+    "ok": null
+  },
+  {
+    "id": "chore-kaus-nplooj",
+    "word": "kaus nplooj",
+    "gloss": "to rake leaves",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv kaus nplooj tom vaj.",
+    "english": "I rake leaves in the yard.",
+    "ok": null
+  },
+  {
+    "id": "chore-ntsaig-tais-diav",
+    "word": "ntsaig tais diav",
+    "gloss": "to clear the table",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv ntsaig tais diav tom qab noj mov.",
+    "english": "I clear the table after eating.",
+    "ok": null
+  },
+  {
+    "id": "chore-so",
+    "word": "so",
+    "gloss": "to wipe",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv so lub rooj.",
+    "english": "I wipe the table.",
+    "ok": null
+  },
+  {
+    "id": "chore-them-nuj-nqis",
+    "word": "them nuj nqis",
+    "gloss": "to pay bills",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv them nuj nqis txhua hli.",
+    "english": "I pay the bills every month.",
+    "ok": null
+  },
+  {
+    "id": "chore-txhuam",
+    "word": "txhuam",
+    "gloss": "to scrub",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv txhuam lub dab da dej.",
+    "english": "I scrub the bathtub.",
+    "ok": null
+  },
+  {
+    "id": "chore-txuag",
+    "word": "txuag",
+    "gloss": "to spray",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv txuag tshuaj rau nroj.",
+    "english": "I spray chemicals on the weeds.",
+    "ok": null
+  },
+  {
+    "id": "chore-ua-mov",
+    "word": "ua mov",
+    "gloss": "to cook; to cook rice",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv ua mov rau tsev neeg.",
+    "english": "I cook food for the family.",
+    "ok": null
+  },
+  {
+    "id": "chore-yaug",
+    "word": "yaug",
+    "gloss": "to rinse",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv yaug tais diav.",
+    "english": "I rinse the dishes.",
+    "ok": null
+  },
+  {
+    "id": "chore-zov-menyuam",
+    "word": "zov menyuam",
+    "gloss": "to babysit",
+    "set": "chores",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv zov menyuam hmo no.",
+    "english": "I babysit tonight.",
+    "ok": null
+  },
+  {
+    "id": "daily-life-tua",
+    "word": "tua",
+    "gloss": "to turn off; to put out, to extinguish — a light, a fire (transitive verb): \"tua teeb\", \"t",
+    "set": "daily-life",
+    "where": "u-daily (unit 37)",
+    "hmong": "Kuv tua lub teeb ua ntej pw.",
+    "english": "I turn off the light before sleeping.",
+    "ok": null
+  },
+  {
+    "id": "body-chaw-mos",
+    "word": "chaw mos",
+    "gloss": "genitals",
+    "set": "human-anatomy-lower-body",
+    "where": "u-body (unit 38)",
+    "hmong": "Tus kws kho mob tshuaj xyuas chaw mos.",
+    "english": "The doctor examines the genitals.",
+    "ok": null
+  }
+]

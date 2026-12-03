@@ -14,7 +14,7 @@ export default function SpeakComingSoon() {
         <Text className="font-serif text-4xl text-stone-900">Say it like it's yours.</Text>
       </View>
 
-      <View className="rounded-lg bg-cream-50 shadow-warm p-8 items-center">
+      <View className="rounded-lg bg-cream-50 shadow-warm p-6 items-center">
         <View className="h-16 w-16 rounded-full bg-clay-600/12 items-center justify-center mb-4">
           <Icon name="mic" size={28} tone="accent" />
         </View>

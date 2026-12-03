@@ -12,7 +12,7 @@ import TabScreen from '../src/components/TabScreen.jsx'
 import Reanimated, { ZoomIn, FadeInUp } from 'react-native-reanimated'
 import Icon from '../src/components/ui/Icon.jsx'
 import Eyebrow from '../src/components/ui/Eyebrow.jsx'
-import Confetti from '../src/components/common/Confetti.jsx'
+// import Confetti from '../src/components/common/Confetti.jsx'  ← unused since 2026-11-13: confetti is milestones-only
 import { useTheme } from '../src/context/ThemeContext.jsx'
 import { THEME_TOKENS } from '../src/lib/themes.js'
 
@@ -58,14 +58,20 @@ export default function Review() {
   }, [])
 
   const [idx, setIdx] = useState(0)
-  // The furthest card reached, so → after going back walks forward through cards already seen,
-  // and never jumps past one the learner hasn't reached (Skip does that).
-  const [furthest, setFurthest] = useState(0)
+  // ⚠️ → IS NO LONGER CAPPED AT THE FURTHEST CARD — 2026-11-13 (author: "the known / learning
+  // prevents it from moving, if the user already knows the word, it prevents them from pressing
+  // the arrows"). → was disabled on any card not yet passed, so on a word you already knew the
+  // only ways on were re-marking it or Skip, and the arrow looked broken. It now moves on from
+  // any card, same as the daily session. Marking is optional: an unmarked word keeps its old
+  // due date and comes back (setVocabStatus is the only thing that moves one).
+  // TO RESTORE the cap: uncomment `furthest`, put setFurthest back in advance(), and restore
+  // forward / canForward from the "Was" lines below.
+  // const [furthest, setFurthest] = useState(0)
 
   if (dueWords.length === 0) {
     return (
       <TabScreen>
-        <View className="rounded-md bg-cream-50 p-10 items-center">
+        <View className="rounded-md bg-cream-50 p-6 items-center">
           <Text className="font-serif text-3xl text-stone-900 mb-2">All caught up.</Text>
           <Text className="text-stone-700 mb-6 text-center">
             No words due for review right now. Browse vocabulary to add new ones, or come back later.
@@ -94,16 +100,14 @@ export default function Review() {
   }
 
   const word = dueWords[idx]
-  // Was: const advance = () => setIdx((i) => i + 1)
-  const advance = () => {
-    const next = idx + 1
-    setIdx(next)
-    setFurthest((f) => Math.max(f, next))
-  }
+  // Was (2026-09-28 → 2026-11-13): advance also ran setFurthest((f) => Math.max(f, next)).
+  const advance = () => setIdx((i) => i + 1)
   const back = () => setIdx((i) => Math.max(0, i - 1))
-  const forward = () => setIdx((i) => Math.min(furthest, i + 1))
+  // Was: const forward = () => setIdx((i) => Math.min(furthest, i + 1))
+  const forward = advance
   const canBack = idx > 0
-  const canForward = idx < furthest
+  // Was: const canForward = idx < furthest
+  const canForward = true
 
   const t = THEME_TOKENS[theme] || THEME_TOKENS.light
   const arrowColor = `rgb(${t['--c-stone-800']})`
@@ -122,8 +126,16 @@ export default function Review() {
           />
         </View>
       </View>
-      {/* advanceOnKnown (2026-09-28): in Review, Mark Known AND Mark Learning both move on. */}
-      <Flashcard word={word} key={word.id} onAdvance={advance} advanceOnKnown />
+      {/* bigMarks — 2026-11-13: the same full-width Learning / Known as the daily session. */}
+      {/* MARKING NO LONGER MOVES ON — 2026-11-22 (author: "make it so that it doesn't
+          force users to go ahead once they press learning or known"). Learning / Known
+          now only mark the word (the button lights up, the schedule updates) and the
+          learner stays on the card: flip it again, hear it, change their mind, then
+          move on with → or Skip. Same as the daily session (app/words/session.jsx),
+          which stopped advancing on Learning 2026-11-13.
+          TO RESTORE: Was (2026-09-28): both marks moved on after 250ms:
+          <Flashcard word={word} key={word.id} onAdvance={advance} advanceOnKnown bigMarks /> */}
+      <Flashcard word={word} key={word.id} onAdvance={advance} advanceOnKnown={false} advanceOnLearning={false} bigMarks />
       {/* Was (2026-09-28 — author: arrows to go back, and "color in the skip button"):
           <View className="mt-4 items-center">
             <Button onPress={advance} variant="ghost" size="sm">Skip →</Button>
@@ -137,7 +149,12 @@ export default function Review() {
           <ArrowLeftIcon color={arrowColor} />
         </Pressable>
 
-        <Button onPress={advance} size="sm">Skip</Button>
+        {/* Bigger Skip — 2026-11-22 (author: "make the skip button a bit bigger").
+            Now the main way on (marking no longer advances), so it fills the space
+            between the arrows at the large size. Was: <Button onPress={advance} size="sm">Skip</Button> */}
+        <View className="flex-1">
+          <Button onPress={advance} size="lg">Skip</Button>
+        </View>
 
         <Pressable
           onPress={canForward ? forward : undefined}
@@ -179,7 +196,7 @@ function ReviewDone({ count }) {
     <View style={{ flex: 1 }}>
       <TabScreen fill>
         <View className="flex-1 justify-center py-6">
-          <View className="rounded-2xl bg-cream-50 shadow-warm px-6 py-10 items-center">
+          <View className="rounded-md bg-cream-50 shadow-warm px-6 py-6 items-center">
 
             <Reanimated.View entering={ZoomIn.springify().damping(11)}>
               <View className="h-36 w-36 rounded-full bg-lime-200/50 items-center justify-center">
@@ -229,7 +246,7 @@ function ReviewDone({ count }) {
           </View>
         </View>
       </TabScreen>
-      <Confetti count={60} />
+      {/* <Confetti count={60} /> — confetti is for milestones only since 2026-11-13 (unit / lesson / story / Pro); a routine drill is not one. TO RESTORE: uncomment. */}
     </View>
   )
 }

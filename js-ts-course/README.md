@@ -64,6 +64,7 @@ Do these in order. Each lesson builds on the ones before it.
 | 12 | [TypeScript II: generics, unions, and reducers](12-typescript-advanced.md) | `p12-generics.mts` | `loadJSON`, `useQuizState`, `POINT_SOURCES` |
 | 13 | [Converting KawmHmoob to TypeScript](13-migrating-the-app.md) | the real app | `lib/` → `hooks/` → `context/` → screens |
 | 14 | [Debugging like you mean it](14-debugging.md) | habits | the red box, Metro, `scripts/check-*.mjs` |
+| 15 | [Separating audiences: learners vs schools](15-separating-audiences.md) | `p15-audiences.mjs` | `lib/ads.js`, `SubscriptionContext.jsx`, `lib/access.js` |
 
 ### Extras
 
@@ -102,6 +103,7 @@ Tick these as you go (edit this file and change `[ ]` to `[x]`):
 - [ ] 12 TypeScript II
 - [ ] 13 Migration: first file converted
 - [ ] 14 Debugging
+- [ ] 15 Separating audiences
 
 ---
 

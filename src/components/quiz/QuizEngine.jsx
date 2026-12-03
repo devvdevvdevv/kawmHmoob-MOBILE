@@ -64,12 +64,37 @@ function buildQuestions(config, dataset, prefs = {}) {
   //     ? [prefs.questionType]
   //     : config.questionTypes || ['multiple-choice']
   const types = config.questionTypes || ['multiple-choice']
+  // ⚠️ FIXED-CHOICE ITEMS — 2026-11-27 (a path unit's "Which is right?" grammar question,
+  // src/data/grammarContext.js). They are ALWAYS asked, whatever the question count, and they
+  // never lend their answers to the word questions as distractors (a sentence offered as the
+  // meaning of a word would be a giveaway). Was:
+  //   const count = resolveCount(prefs.questionCount, dataset.length)
+  //   const pool = shuffle(dataset).slice(0, count)
+  const fixed = dataset.filter((d) => d.fixedOptions)
+  const words = fixed.length ? dataset.filter((d) => !d.fixedOptions) : dataset
   const count = resolveCount(prefs.questionCount, dataset.length)
-  const pool = shuffle(dataset).slice(0, count)
+  const pool = fixed.length
+    ? shuffle([...fixed, ...shuffle(words).slice(0, Math.max(0, count - fixed.length))])
+    : shuffle(dataset).slice(0, count)
   return pool.map((item, i) => {
+    if (item.fixedOptions) {
+      return {
+        type: 'multiple-choice',
+        prompt: item.prompt,
+        answer: item.answer,
+        options: shuffle([...new Set(item.fixedOptions)]),
+        audio: null,
+        audioFemale: null,
+        audioKey: item.id,
+        audioRevealsAnswer: false,
+        why: item.why || null,
+        sentence: true,
+      }
+    }
+    // Word questions draw distractors / pairs from `words` (= dataset when nothing is fixed).
     const type = types[i % types.length]
     if (type === 'matching') {
-      const pairs = shuffle(dataset).slice(0, Math.min(4, dataset.length))
+      const pairs = shuffle(words).slice(0, Math.min(4, words.length))
       if (!pairs.find((p) => p.prompt === item.prompt)) pairs[0] = item
       return {
         type: 'matching',
@@ -91,9 +116,9 @@ function buildQuestions(config, dataset, prefs = {}) {
     // but silently unfair when it happens, and only a real risk once a quiz can
     // be reversed.
     const alsoCorrect = new Set(
-      dataset.filter((d) => d.prompt === item.prompt).map((d) => d.answer)
+      words.filter((d) => d.prompt === item.prompt).map((d) => d.answer)
     )
-    const distinctWrong = [...new Set(dataset.map((d) => d.answer))].filter(
+    const distinctWrong = [...new Set(words.map((d) => d.answer))].filter(
       (a) => !alsoCorrect.has(a)
     )
     const distractors = shuffle(distinctWrong).slice(0, 3)
@@ -300,7 +325,7 @@ export default function QuizEngine() {
         <Breadcrumbs
           items={crumbs}
         />
-        <View className="w-full max-w-md items-center rounded-md bg-cream-50 p-8">
+        <View className="w-full max-w-md items-center rounded-md bg-cream-50 p-6">
           <View className="h-14 w-14 items-center justify-center rounded-full bg-cream-100 mb-4">
             <Text className="text-2xl">🔒</Text>
           </View>
@@ -383,9 +408,9 @@ export default function QuizEngine() {
             Question {state.currentIndex + 1} / {state.questions.length}
           </Text>
           <View className="flex-row items-center gap-2">
-            <Pill bg="bg-cream-200" textColor="text-clay-700">⏱ {elapsed}s</Pill>
-            <Pill bg="bg-orange-200" textColor="text-orange-900">🔥 {state.streak}</Pill>
-            <Pill bg="bg-cream-100" textColor="text-stone-800">★ {state.score}</Pill>
+            <Pill bg="bg-cream-200" textColor="text-clay-700">{elapsed}s</Pill>
+            <Pill bg="bg-orange-200" textColor="text-orange-900">Streak {state.streak}</Pill>
+            <Pill bg="bg-cream-100" textColor="text-stone-800">{state.score} pts</Pill>
             {/* ⚙ REMOVED FROM THE RUNNING QUIZ — commented out 2026-08-29.
                 It was wedged among the ⏱/🔥/★ chips, which wrap on a phone, so it
                 was effectively invisible; and by the time a quiz is running its
@@ -451,9 +476,13 @@ export default function QuizEngine() {
               feedback === 'correct' ? 'bg-emerald-100' : 'bg-red-100'
             }`}
           >
-            <Text className={`font-semibold ${feedback === 'correct' ? 'text-emerald-900' : 'text-red-900'}`}>
-              {feedback === 'correct' ? 'Correct ✓' : `Not quite — answer: ${q.answer}`}
-            </Text>
+            <View className="flex-1 min-w-[180px]">
+              <Text className={`font-semibold ${feedback === 'correct' ? 'text-emerald-900' : 'text-red-900'}`}>
+                {feedback === 'correct' ? 'Correct ✓' : `Not quite — answer: ${q.answer}`}
+              </Text>
+              {/* The grammar question's reason, right or wrong (2026-11-27). */}
+              {q.why ? <Text className="text-sm font-medium text-stone-700 mt-1 leading-snug">{q.why}</Text> : null}
+            </View>
             <Button onPress={() => { setFeedback(null); next() }} variant="secondary">
               {state.currentIndex + 1 >= state.questions.length ? 'Finish' : 'Next'}
             </Button>
@@ -498,12 +527,15 @@ function MultipleChoice({ question, feedback, onPick }) {
         {/* Was: audioSrc={null} — always disabled. Now the question's own clip;
             a word with no recording still shows the greyed button, as before.
             Held until answered when the clip would give the answer away. */}
-        <AudioButton
-          audioSrc={pickVoice(question, voice)}
-          wordId={question.audioKey || question.prompt}
-          disabled={question.audioRevealsAnswer && !feedback}
-          size="lg"
-        />
+        {/* No speaker on a "Which is right?" grammar question (2026-11-27): it has no clip. */}
+        {question.sentence ? null : (
+          <AudioButton
+            audioSrc={pickVoice(question, voice)}
+            wordId={question.audioKey || question.prompt}
+            disabled={question.audioRevealsAnswer && !feedback}
+            size="lg"
+          />
+        )}
         <Text className="font-serif text-3xl text-stone-900 flex-1">{question.prompt}</Text>
       </View>
       <View className="gap-2">
@@ -520,7 +552,9 @@ function MultipleChoice({ question, feedback, onPick }) {
               disabled={showResult}
               className={`rounded border p-3 ${cls}`}
             >
-              <Text className="text-sm text-stone-800">{opt}</Text>
+              {/* font-semibold, 2026-11-22 (author: "give the answer selections font
+                  weight higher"). Was: className="text-sm text-stone-800" */}
+              <Text className="text-sm font-semibold text-stone-900">{opt}</Text>
             </Pressable>
           )
         })}
@@ -590,7 +624,8 @@ function Matching({ question, feedback, onComplete }) {
                   used ? 'border-cream-300 bg-cream-100 opacity-50' : 'border-cream-300 bg-cream-50'
                 }`}
               >
-                <Text className="text-sm text-stone-800">{r}</Text>
+                {/* font-semibold, 2026-11-22, to match the left column. Was: "text-sm text-stone-800" */}
+                <Text className="text-sm font-semibold text-stone-900">{r}</Text>
               </Pressable>
             )
           })}

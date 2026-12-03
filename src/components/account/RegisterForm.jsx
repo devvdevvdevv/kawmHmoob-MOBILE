@@ -60,7 +60,7 @@ export default function RegisterForm() {
 
   if (pendingEmail) {
     return (
-      <View className="max-w-md w-full self-center rounded-md bg-cream-50 p-8 items-center">
+      <View className="max-w-md w-full self-center rounded-md bg-cream-50 p-6 items-center">
         <Text className="font-serif text-3xl text-stone-900 mb-3">Check your email</Text>
         <Text className="text-stone-700 text-center">
           We sent a confirmation link to <Text className="font-bold">{pendingEmail}</Text>. Click it, then come back and log in.

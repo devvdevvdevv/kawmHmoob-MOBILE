@@ -85,7 +85,12 @@ const A = {
   // The SAME WORDS as "hello" — said by the person LEAVING, to those who stay.
   // A separate recording, hence -2.
   nyobZooStay: '/assets/audio/grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-nyob-zoo-2.mp3',
-  kojPuasNyobZoo: '/assets/audio/grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-koj-puas-nyob-zoo.mp3',
+  // ⚠️ BLANKED 2026-11-26 (author: "replace 'How are you' all instances with Koj nyob licas,
+  // instead of Koj puas nyob zoo"; chose "change the text, re-record later"). The lines now say
+  // "Koj nyob licas?", and this clip says the OLD phrase, so it is off until "Koj nyob licas" is
+  // recorded. Put the new file's path here then (the key name can stay).
+  // Was: '/assets/audio/grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-koj-puas-nyob-zoo.mp3'
+  kojPuasNyobZoo: '',
   kuvNyobZoo: '/assets/audio/grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-kuv-nyob-zoo.mp3',
   uaTsaug: '/assets/audio/grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-ua-tsaug.mp3',
   sibNtsibDua: '/assets/audio/grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-sib-ntsib-dua.mp3',
@@ -302,14 +307,14 @@ const greetings = {
     {
       id: 'speak-lesson-greetings-hear-3',
       type: 'hear',
-      hmong: 'Koj puas nyob zoo?',
+      hmong: 'Koj nyob licas?',
       english: 'How are you?',
       audio: A.kojPuasNyobZoo,
     },
     {
       id: 'speak-lesson-greetings-say-3',
       type: 'say',
-      hmong: 'Koj puas nyob zoo?',
+      hmong: 'Koj nyob licas?',
       english: 'How are you?',
       audio: A.kojPuasNyobZoo,
     },
@@ -383,7 +388,7 @@ const greetings = {
     {
       id: 'speak-lesson-greetings-build-2',
       type: 'recall',
-      hmong: 'Koj puas nyob zoo?',
+      hmong: 'Koj nyob licas?',
       english: 'How are you?',
       audio: A.kojPuasNyobZoo,
     },
@@ -400,7 +405,7 @@ const greetings = {
     {
       id: 'speak-lesson-greetings-listen-1',
       type: 'listen',
-      hmong: 'Koj puas nyob zoo?',
+      hmong: 'Koj nyob licas?',
       english: 'How are you?',
       audio: A.kojPuasNyobZoo,
     },

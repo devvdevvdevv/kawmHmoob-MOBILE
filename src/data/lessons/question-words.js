@@ -120,7 +120,10 @@ export const questionWords = {
 
         '> **“puas”** + verb or adjective → a direct question, to confirm: Puas zoo? — Is it good?',
 
-        '> subject + **“puas”** + verb or adjective → a more open question, still to confirm: Koj puas nyob zoo? — Are you well?',
+        // 2026-11-26 (author: "How are you" is Koj nyob licas now, and the puas lessons change too):
+        // the example is an existing reviewed sentence with the same subject + puas + verb shape.
+        // Was: '… still to confirm: Koj puas nyob zoo? — Are you well?'
+        '> subject + **“puas”** + verb or adjective → a more open question, still to confirm: Peb puas mus tagkis? — Are we going tomorrow?',
 
         '> Koj puas noj mov lawm? — Have you eaten yet?',
 

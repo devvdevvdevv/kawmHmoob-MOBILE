@@ -1,0 +1,402 @@
+[
+  {
+    "id": "np-pattern",
+    "word": "noun + verb (what it is for)",
+    "gloss": "the verb after a noun says what the thing is used for — used to tell apart things that sha",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv muaj ib phau ntawv kawm.",
+    "english": "I have a textbook.",
+    "ok": null
+  },
+  {
+    "id": "np-phau-ntawv-kawm",
+    "word": "phau ntawv kawm",
+    "gloss": "a textbook (book + study)",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv phau ntawv kawm nyob hauv kuv lub hnab.",
+    "english": "My textbook is in my bag.",
+    "ok": null
+  },
+  {
+    "id": "np-phau-ntawv-nyeem",
+    "word": "phau ntawv nyeem",
+    "gloss": "a novel, a book for reading (book + read)",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Nws yuav ib phau ntawv nyeem tshiab.",
+    "english": "She bought a new novel.",
+    "ok": null
+  },
+  {
+    "id": "np-riam-txiav-nqaij",
+    "word": "riam txiav nqaij",
+    "gloss": "a meat knife (knife + cut meat) — rab riam txiav nqaij",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Rab riam txiav nqaij ntse heev.",
+    "english": "The meat knife is very sharp.",
+    "ok": null
+  },
+  {
+    "id": "np-riam-txiav-zaub",
+    "word": "riam txiav zaub",
+    "gloss": "a vegetable knife (knife + cut vegetables) — rab riam txiav zaub",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Muab rab riam txiav zaub rau kuv.",
+    "english": "Give me the vegetable knife.",
+    "ok": null
+  },
+  {
+    "id": "np-rooj-sau-ntawv",
+    "word": "rooj sau ntawv",
+    "gloss": "a writing desk (table + write) — lub rooj sau ntawv",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv lub rooj sau ntawv nyob hauv kuv chav pw.",
+    "english": "My desk is in my bedroom.",
+    "ok": null
+  },
+  {
+    "id": "np-tsav-tsheb",
+    "word": "tus tsav tsheb",
+    "gloss": "a driver (person + drive a vehicle)",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Tus tsav tsheb tos peb.",
+    "english": "The driver is waiting for us.",
+    "ok": null
+  },
+  {
+    "id": "np-txaj-pw",
+    "word": "txaj pw",
+    "gloss": "a bed (bed + sleep) — lub txaj pw",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv lub txaj pw loj heev.",
+    "english": "My bed is very big.",
+    "ok": null
+  },
+  {
+    "id": "phr-kws-kho-mob",
+    "word": "kws kho mob",
+    "gloss": "a doctor",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kws kho mob saib kuv hnub no.",
+    "english": "The doctor examined me today.",
+    "ok": null
+  },
+  {
+    "id": "phr-rooj-noj-mov",
+    "word": "rooj noj mov",
+    "gloss": "a dining table",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Peb zaum ntawm rooj noj mov.",
+    "english": "We sit at the dining table.",
+    "ok": null
+  },
+  {
+    "id": "phr-tus-kws-txiav-txim",
+    "word": "tus kws txiav txim",
+    "gloss": "a judge",
+    "set": "noun-purpose",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Tus kws txiav txim mloog rooj plaub.",
+    "english": "The judge hears the case.",
+    "ok": null
+  },
+  {
+    "id": "rooms-chav-ntxhua-khaubncaws",
+    "word": "chav ntxhua khaub ncaws",
+    "gloss": "laundry room (lit. \"room for washing clothes\")",
+    "set": "household-rooms",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Kuv ntxhua khaub ncaws hauv chav ntxhua khaub ncaws.",
+    "english": "I wash clothes in the laundry room.",
+    "ok": null
+  },
+  {
+    "id": "rooms-qabdaus",
+    "word": "qab daus",
+    "gloss": "basement",
+    "set": "household-rooms",
+    "where": "u-noun-purpose (unit 24)",
+    "hmong": "Peb khaws khoom hauv qab daus.",
+    "english": "We store things in the basement.",
+    "ok": null
+  },
+  {
+    "id": "reciprocals-fight",
+    "word": "sib ntaus",
+    "gloss": "to fight each other",
+    "set": "reciprocals",
+    "where": "u-sib (unit 26)",
+    "hmong": "Ob tus tub sib ntaus ntawm tsev kawm ntawv.",
+    "english": "Two boys fight each other at school.",
+    "ok": null
+  },
+  {
+    "id": "reciprocals-help",
+    "word": "sib pab",
+    "gloss": "to help each other",
+    "set": "reciprocals",
+    "where": "u-sib (unit 26)",
+    "hmong": "Peb yuav tsum sib pab.",
+    "english": "We should help each other.",
+    "ok": null
+  },
+  {
+    "id": "reciprocals-meet-again",
+    "word": "sib ntsib dua",
+    "gloss": "to meet again (goodbye)",
+    "set": "reciprocals",
+    "where": "u-sib (unit 26)",
+    "hmong": "Peb yuav sib ntsib dua tagkis.",
+    "english": "We will meet again tomorrow.",
+    "ok": null
+  },
+  {
+    "id": "reciprocals-see",
+    "word": "sib pom",
+    "gloss": "to see each other",
+    "set": "reciprocals",
+    "where": "u-sib (unit 26)",
+    "hmong": "Peb sib pom txhua hnub tom haujlwm.",
+    "english": "We see each other every day at work.",
+    "ok": null
+  },
+  {
+    "id": "reciprocals-talk",
+    "word": "sib tham",
+    "gloss": "to talk with each other",
+    "set": "reciprocals",
+    "where": "u-sib (unit 26)",
+    "hmong": "Peb zaum sib tham tom qab noj mov.",
+    "english": "We sit and talk with each other after eating.",
+    "ok": null
+  },
+  {
+    "id": "discourse-lov",
+    "word": "lov",
+    "gloss": "(softens a question or statement — yes/no questions, invitations)",
+    "set": "discourse-particles",
+    "where": "u-particles (unit 27)",
+    "hmong": "Koj noj mov lov?",
+    "english": "Are you eating?",
+    "ok": null
+  },
+  {
+    "id": "discourse-mas",
+    "word": "mas",
+    "gloss": "(topic marker or soft comment: “as for…”, “then…”; can also close with feeling)",
+    "set": "discourse-particles",
+    "where": "u-particles (unit 27)",
+    "hmong": "Ua li kuv hais mas.",
+    "english": "Do as I say.",
+    "ok": null
+  },
+  {
+    "id": "discourse-mog",
+    "word": "mog",
+    "gloss": "(soft request softener — often with nawb)",
+    "set": "discourse-particles",
+    "where": "u-particles (unit 27)",
+    "hmong": "Koj yog kuv tus phooj ywg mog.",
+    "english": "You are my friend, you know.",
+    "ok": null
+  },
+  {
+    "id": "discourse-nawb",
+    "word": "nawb",
+    "gloss": "(soft insistence, friendly urging — common in thanks and goodbyes)",
+    "set": "discourse-particles",
+    "where": "u-particles (unit 27)",
+    "hmong": "Koj yuav tuaj, nawb?",
+    "english": "You will come, okay?",
+    "ok": null
+  },
+  {
+    "id": "discourse-ne",
+    "word": "ne",
+    "gloss": "(contrast or follow-up: “and what about…?”, “as for…”)",
+    "set": "discourse-particles",
+    "where": "u-particles (unit 27)",
+    "hmong": "Koj niam ne?",
+    "english": "What about your mother?",
+    "ok": null
+  },
+  {
+    "id": "discourse-os",
+    "word": "os",
+    "gloss": "(softens the sentence — polite, friendly; very frequent in greetings and statements)",
+    "set": "discourse-particles",
+    "where": "u-particles (unit 27)",
+    "hmong": "Koj tos kuv os.",
+    "english": "Please wait for me.",
+    "ok": null
+  },
+  {
+    "id": "discourse-yom",
+    "word": "yom",
+    "gloss": "(soft agreement-seeking: “right?”, “isn’t it?”)",
+    "set": "discourse-particles",
+    "where": "u-particles (unit 27)",
+    "hmong": "Koj twb noj mov lawm yom?",
+    "english": "You already ate, right?",
+    "ok": null
+  },
+  {
+    "id": "money-how-many-are-there",
+    "word": "muaj pes tsawg?",
+    "gloss": "how many are there?",
+    "set": "money",
+    "where": "u-money (unit 29)",
+    "hmong": "Hauv lub thawv muaj pes tsawg?",
+    "english": "How many are in the box?",
+    "ok": null
+  },
+  {
+    "id": "money-how-many-want",
+    "word": "koj xav tau pes tsawg?",
+    "gloss": "how many do you want?",
+    "set": "money",
+    "where": "u-money (unit 29)",
+    "hmong": "Koj xav tau pes tsawg?",
+    "english": "How many do you want?",
+    "ok": null
+  },
+  {
+    "id": "money-how-much-is-it",
+    "word": "yog pes tsawg?",
+    "gloss": "how much is it?",
+    "set": "money",
+    "where": "u-money (unit 29)",
+    "hmong": "Lub hnab no yog pes tsawg?",
+    "english": "How much is this bag?",
+    "ok": null
+  },
+  {
+    "id": "money-lov-nqi",
+    "word": "lov nqi",
+    "gloss": "sale; price reduction",
+    "set": "money",
+    "where": "u-money (unit 29)",
+    "hmong": "Lub tsho no lov nqi hnub no.",
+    "english": "This shirt is on sale today.",
+    "ok": null
+  },
+  {
+    "id": "money-tshev",
+    "word": "tshev",
+    "gloss": "check (payment)",
+    "set": "money",
+    "where": "u-money (unit 29)",
+    "hmong": "Kuv sau ib daim tshev them nqi.",
+    "english": "I write a check to pay the bill.",
+    "ok": null
+  },
+  {
+    "id": "money-what-price",
+    "word": "nqi pes tsawg?",
+    "gloss": "what is the price?",
+    "set": "money",
+    "where": "u-money (unit 29)",
+    "hmong": "Lub tsho no nqi pes tsawg?",
+    "english": "What is the price of this shirt?",
+    "ok": null
+  },
+  {
+    "id": "money-xees",
+    "word": "xees",
+    "gloss": "cent",
+    "set": "money",
+    "where": "u-money (unit 29)",
+    "hmong": "Kuv muaj tsib xees xwb.",
+    "english": "I only have five cents.",
+    "ok": null
+  },
+  {
+    "id": "family-m-niam-tais",
+    "word": "niam tais",
+    "gloss": "maternal grandmother",
+    "set": "family-male-perspective",
+    "where": "u-family (unit 30)",
+    "hmong": "Kuv niam tais nyob tom zos.",
+    "english": "My maternal grandmother lives in the village.",
+    "ok": null
+  },
+  {
+    "id": "family-m-pog",
+    "word": "pog",
+    "gloss": "paternal grandmother",
+    "set": "family-male-perspective",
+    "where": "u-family (unit 30)",
+    "hmong": "Kuv pog nyob tom zos.",
+    "english": "My paternal grandmother lives in the village.",
+    "ok": null
+  },
+  {
+    "id": "family-m-yawg",
+    "word": "yawg",
+    "gloss": "paternal grandfather",
+    "set": "family-male-perspective",
+    "where": "u-family (unit 30)",
+    "hmong": "Kuv yawg nyob tom zos.",
+    "english": "My paternal grandfather lives in the village.",
+    "ok": null
+  },
+  {
+    "id": "family-m-yawm-txiv",
+    "word": "yawm txiv",
+    "gloss": "maternal grandfather",
+    "set": "family-male-perspective",
+    "where": "u-family (unit 30)",
+    "hmong": "Kuv yawm txiv nyiam nuv ntses.",
+    "english": "My maternal grandfather likes fishing.",
+    "ok": null
+  },
+  {
+    "id": "family-f-niam-hluas",
+    "word": "niam hluas",
+    "gloss": "younger sister",
+    "set": "family-female-perspective",
+    "where": "u-family-female (unit 30.5)",
+    "hmong": "Kuv niam hluas nyob tom tsev.",
+    "english": "My younger sister is at home.",
+    "ok": null
+  },
+  {
+    "id": "family-f-niam-tais",
+    "word": "niam tais",
+    "gloss": "maternal grandmother",
+    "set": "family-female-perspective",
+    "where": "u-family-female (unit 30.5)",
+    "hmong": "Kuv niam tais nyob tom zos.",
+    "english": "My maternal grandmother lives in the village.",
+    "ok": null
+  },
+  {
+    "id": "family-f-pog",
+    "word": "pog",
+    "gloss": "paternal grandmother",
+    "set": "family-female-perspective",
+    "where": "u-family-female (unit 30.5)",
+    "hmong": "Kuv pog nyiam ua mov.",
+    "english": "My grandmother enjoys cooking.",
+    "ok": null
+  },
+  {
+    "id": "family-f-vivncaus",
+    "word": "viv ncaus",
+    "gloss": "sisters / female siblings & cousins (collective)",
+    "set": "family-female-perspective",
+    "where": "u-family-female (unit 30.5)",
+    "hmong": "Kuv viv ncaus nyob ua ke.",
+    "english": "My sisters live together.",
+    "ok": null
+  }
+]

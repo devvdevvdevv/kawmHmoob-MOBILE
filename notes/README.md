@@ -12,7 +12,7 @@ Long-running stories that span many days. Each links out to the dated notes.
 
 - **[Audio, end to end — the whole story](AUDIO-END-TO-END.md)** · 335 lines
 - **[Subscriptions, end to end — Play Console, RevenueCat, and this app](SUBSCRIPTION-SETUP.md)** · 831 lines
-- **[TODO — what is still open](TODO.md)** · 1214 lines
+- **[TODO — what is still open](TODO.md)** · 1376 lines
 - **[WORD REVIEW — the 64 that did not arrive](WORD-REVIEW-REMAINING.md)** · 19 lines
 - **[WORD REVIEW — meanings the app does not know about](WORD-REVIEW.md)** · 489 lines
 - **[Recording checklist](audio-todo.md)** · 260 lines
@@ -22,8 +22,43 @@ Long-running stories that span many days. Each links out to the dated notes.
 ## By date
 
 
+### 2026-11
+
+- `2026-11-27` [Paths: Grammar in context cards (2026-11-27)](2026-11-27-grammar-in-context-cards.md)
+- `2026-11-27` [Writing: the long-term vision (2026-11-27)](2026-11-27-writing-vision.md)
+- `2026-11-26` [Sentence builder: Build by grammar (2026-11-26)](2026-11-26-build-by-grammar.md)
+- `2026-11-26` ["How are you" is "Koj nyob licas?" everywhere (2026-11-26)](2026-11-26-how-are-you-koj-nyob-licas.md)
+- `2026-11-26` [Making the app linear: the journey card + reorder (2026-11-26)](2026-11-26-linear-journey.md)
+- `2026-11-26` ["Spell it out" now uses the Foundations word builder (2026-11-26)](2026-11-26-spell-it-out-uses-word-builder.md)
+- `2026-11-26` [Big vocabulary sets split by meaning, for flashcards (2026-11-26)](2026-11-26-vocab-sets-split-by-meaning.md)
+- `2026-11-25` [How to make a new EAS dev build (2026-11-25)](2026-11-25-eas-dev-build-howto.md)
+- `2026-11-25` [Final tone check (random) + Check is always on in every builder (2026-11-25)](2026-11-25-final-tone-check-and-check-always-on.md)
+- `2026-11-25` [How Foundations was built: a recipe to replicate it (2026-11-25)](2026-11-25-foundations-build-recipe.md)
+- `2026-11-25` [Practice pools: three pools, editable, say-it-once + comprehension (2026-11-25)](2026-11-25-practice-pools-editable.md)
+- `2026-11-25` [Reference ↔ Foundations links, as footnotes (2026-11-25)](2026-11-25-reference-foundations-links.md)
+- `2026-11-25` [Struggle log + practice pool (2026-11-25)](2026-11-25-struggle-log-and-practice-pool.md)
+- `2026-11-25` [High-Frequency Verbs split into three sets (2026-11-25)](2026-11-25-verbs-split.md)
+- `2026-11-24` ["Can't speak now" is a real button (2026-11-24)](2026-11-24-cant-speak-button.md)
+- `2026-11-23` [Ads: one before, one after every lesson and story (2026-11-23)](2026-11-23-ads-before-and-after.md)
+- `2026-11-23` [Author checklist: what's left for you (2026-11-23)](2026-11-23-author-checklist.md)
+- `2026-11-23` [Build real words: the final Foundations block (2026-11-23)](2026-11-23-build-real-words.md)
+- `2026-11-23` [Words: free sets first, "How a Sentence Is Built" hidden (2026-11-23)](2026-11-23-words-free-first.md)
+- `2026-11-22` [The Foundations course: pronouns + consonants in Vocab Practice (2026-11-22)](2026-11-22-foundations-course.md)
+- `2026-11-22` [Practice polish, the feedback sheet, and a reorganisation: Learn, Home, Review, path steps (2026-11-22)](2026-11-22-practice-polish-and-reorganisation.md)
+- `2026-11-19` [KawmHmoob content implementation plan (2026-11-19)](2026-11-19-content-implementation-plan.md)
+- `2026-11-19` [Vocab Practice: the skeleton, the drills archive, and ads switched on (2026-11-19)](2026-11-19-vocab-practice-skeleton.md)
+- `2026-11-18` [Ads: how the code works, and how to switch them on (2026-11-18)](2026-11-18-ads-guide.md)
+- `2026-11-14` ["Can't speak now" in the conversation lessons (2026-11-14)](2026-11-14-cant-speak-now.md)
+- `2026-11-13` [De-vibe-coding pass, ads built (off), and the next three products (2026-11-13)](2026-11-13-devibe-pass-ads-and-product-plans.md)
+- `2026-11-13` [Home stats, Settings reorganised, the daily reminder, and visible XP (2026-11-13)](2026-11-13-home-stats-settings-reminder-xp.md)
+- `2026-11-11` [What the app actually contains, and the draft-review pipeline (2026-11-11)](2026-11-11-content-inventory-and-draft-review-pipeline.md)
+- `2026-11-02` [Finished path units always pay their XP (2026-11-02)](2026-11-02-path-rewards-everywhere.md)
+- `2026-11-01` [Pro price: $7.99 → $4.99 a month (2026-11-01)](2026-11-01-pro-price-4-99.md)
+
 ### 2026-10
 
+- `2026-10-27` [Recorded takes would not play back in a Speak lesson (2026-10-27)](2026-10-27-take-playback-reused-player.md)
+- `2026-10-27` [The unverified sentence drafts are admin-only now (2026-10-27)](2026-10-27-unverified-sentences-admin-only.md)
 - `2026-10-25` [Home path placement, and page introductions on cards — 2026-10-25](2026-10-25-home-path-and-page-intros.md)
 - `2026-10-25` [Sentence builder — the AI drafts come back, separated; Mixed review to the top — 2026-10-25](2026-10-25-sentence-builder-unverified-group.md)
 - `2026-10-25` [Sib Suab Zauv: the tone-shift key, and a unit right after Muaj (2026-10-25)](2026-10-25-tone-shift-key.md)
@@ -270,4 +305,4 @@ Long-running stories that span many days. Each links out to the dated notes.
 
 ---
 
-242 notes, 42,695 lines.
+274 notes, 47,563 lines.
