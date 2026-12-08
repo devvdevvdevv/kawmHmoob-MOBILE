@@ -110,6 +110,48 @@ Lint is clean.
 
 **Author:** the English titles and bodies are Claude drafts, like the rest of this file. The intensifier body glosses Nws as "he/she", so check that wording.
 
+## Four more grammar hints: missing words (2026-12-05)
+The author picked *"more grammar hints"* and said *"write them for me"*. Claude wrote them in `src/lib/grammarHints.js`, with every part commented, for the author to learn from later. Each one is a settled ruling that had no hint yet.
+
+**New for this file:** these are the first rules that notice a **missing** word, not just a swapped one. That works because Check is always enabled (2026-11-25): a learner can press Check with chips still in the tray, so the skipped word just isn't in `built`.
+
+| id | Ruling | Answer | Fires on a build like |
+|---|---|---|---|
+| `age-takes-muaj` | 2026-09-13 | `Kuv muaj neesnkaum xyoo` | `Kuv neesnkaum xyoo`; `muaj` after `xyoo` |
+| `being-takes-nyob` | 2026-09-28 | `… neeg nyob hauv lub tsev` | no `nyob`; `nyob` after `hauv` |
+| `went-takes-tau` | 2026-09-28 | `Naghmo kuv tau mus` | `Naghmo kuv mus` |
+| `tau-after-verb-is-ability` | 2026-09-28 + author 2026-12-04 | `Naghmo kuv tau mus` | `Naghmo kuv mus tau` |
+| `road-takes-txoj` | 2026-09-14 | `… txoj kev Webster …` | no `txoj`; `kev txoj` |
+
+**How each one decides (same honesty rule as before):**
+1. **The answer must contain the pattern,** so the sentence itself proves the rule applies:
+   - age = `muaj` within 4 words before `xyoo` (numbers can be several words);
+   - nyob = `nyob` right before `hauv`;
+   - went = `tau mus` **and** the English says "went" or "gone";
+   - road = `txoj kev`.
+2. **The build must break it:** the word is missing or in the wrong place.
+3. **If the key word appears twice in the answer, the rule says nothing** (`countOf`). It can't tell which copy the learner moved.
+
+**Guards worth knowing:**
+- **Went:** skips `yuav tau mus` (have to go) and `tsis tau mus` (that's `tsisTauHint`'s job, and it runs first). The English check stops it firing on a `tau mus` that isn't "went".
+- **Nyob:** only fires when the *answer* has `nyob hauv`, so the open question about things (food, rooms; not ruled yet) never comes up.
+- **Age:** `xyoo` without `muaj` (a year, a time span) is never treated as an age.
+- **Road:** if the tokenizer ever makes `txoj kev` one chip, it can't be split, so the rule just stays silent.
+
+**`mus tau` wording.** The author on 2026-12-04: *"more like the ability to do something rather than a direct 'can', but yes kind of … depending on the context."* So the hint says: "`mus tau` (after the verb) is about being ABLE to go, close to 'can go', depending on the context."
+
+**Order is now:** trick word → can't / not yet → **age → nyob → went → road** → pointer → intensifier → the two type rules. The new four sit right after `tsisTauHint`, so `tsis tau mus` is never explained as "went".
+
+**Tested:**
+- **Scratch script:** 19 cases, each rule's correct build, missing word and wrong order, plus the guards (a year without `muaj`, possession without `nyob`, `yuav tau mus`, `tsis tau mus`, English that isn't "went", `kev` twice). All behaved as intended.
+- **Over all 462 real builder exercises:**
+  - **0** correct builds trigger a hint.
+  - Dropping the key word fires the right hint on real sentences: age 1, nyob 4, went 4, road 2 (e.g. `Kuv nyob hauv tsev`, `Nws tau mus tsev`, `Kuv nrhiav tsis tau lwm txoj kev`). Most of the grep matches in `src/data` are stories or sentences too long for the builder, so the counts are small.
+- `npx eslint src/lib/grammarHints.js`: clean.
+- Not tried by hand in the browser yet.
+
+**Author:** the English titles and bodies are Claude drafts, like the rest of the file.
+
 ## UI pass on the grammar drop-down (2026-12-02)
 The author asked to *"make the ui for grammar in this sentence a bit better"*. Same card and footprint, with no restructure and no banner:
 - **Before:** every line was `text-lg text-stone-700`, so concept titles and blurbs ran together.

@@ -113,7 +113,8 @@ export default function TranslateStep({ step, onResult }) {
       {/* The meaning bubble: big, bordered, right under the sentence. */}
       <View className="min-h-16 justify-center mt-3 mb-4">
         {tapped != null ? (
-          <View className="self-start rounded-xl border-2 border-stone-300 bg-cream-100 px-4 py-3">
+          // 2026-12-07: rounded-xl → rounded-md, the card corner (check-theme). Was rounded-xl.
+          <View className="self-start rounded-md border-2 border-stone-300 bg-cream-100 px-4 py-3">
             <Text className="text-lg text-stone-800">
               <Text className="font-bold text-stone-900">{clean(hmongWords[tapped])}</Text>
               {gloss ? `  ${gloss}` : '  (no short meaning yet)'}

@@ -356,14 +356,14 @@ const NWS_SENTENCE = {
 // there and copy across. Audio paths are the same strings those files use.
 const KOJ_RECORDED = [
   { slug: 'koj-yog', hmong: 'Koj yog', english: 'you are', audio: '/assets/audio/grammar/yog-to-be/hmong-yog-to-be-koj-yog.mp3' }, // speak.js
-  { slug: 'koj-nyob-zoo', hmong: 'Koj nyob zoo', english: 'You are well / hello to you', audio: '/assets/audio/lessons/greetings/koj-nyob-zoo.wav' }, // speakLessons.js
-  { slug: 'zoo-siab-ntsib-koj', hmong: 'Zoo siab ntsib koj', english: 'Nice to meet you', audio: '/assets/audio/lessons/greetings/zoo-siab-ntsib-koj.wav' }, // speakLessons.js
-  { slug: 'pom-koj-sai-sai-no', hmong: 'Pom koj sai sai no', english: 'See you soon', audio: '/assets/audio/lessons/farewells/pom-koj-sai-sai-no.wav' }, // speakLessons.js
+  { slug: 'koj-nyob-zoo', hmong: 'Koj nyob zoo', english: 'You are well / hello to you', audio: '/assets/audio/lessons/greetings/koj-nyob-zoo.mp3' }, // speakLessons.js
+  { slug: 'zoo-siab-ntsib-koj', hmong: 'Zoo siab ntsib koj', english: 'Nice to meet you', audio: '/assets/audio/lessons/greetings/zoo-siab-ntsib-koj.mp3' }, // speakLessons.js
+  { slug: 'pom-koj-sai-sai-no', hmong: 'Pom koj sai sai no', english: 'See you soon', audio: '/assets/audio/lessons/farewells/pom-koj-sai-sai-no.mp3' }, // speakLessons.js
   { slug: 'koj-xav-tau-pes-tsawg', hmong: 'Koj xav tau pes tsawg?', english: 'How many do you want?', audio: '/assets/audio/vocabulary/money/hmong-how-much/how-much-koj-xav-tau-pestsawg.mp3' }, // lessons/how-much.js
-  { slug: 'koj-puas-muaj-luv-nqi', hmong: 'Koj puas muaj luv nqi?', english: 'Do you have a discount?', audio: '/assets/audio/lessons/price-too-much/koj-puas-muaj-luv-nqi.wav' }, // speakLessons.js
-  { slug: 'koj-puas-ua-pheej-yig-dua-tau', hmong: 'Koj puas ua pheej yig dua tau?', english: 'Could you make it cheaper?', audio: '/assets/audio/lessons/price-too-much/koj-puas-ua-pheej-yig-dua-tau.wav' }, // speakLessons.js
-  { slug: 'koj-puas-txais-tshev', hmong: 'Koj puas txais tshev los yog nyiaj nawb?', english: 'Do you accept check or cash?', audio: '/assets/audio/lessons/price-numbers/koj-puas-txais-tshev-los-yog-nyiaj-nawb.wav' }, // speakLessons.js
-  { slug: 'yog-koj-txo-nqi-kuv-yuav', hmong: 'Yog koj txo nqi, kuv yuav.', english: 'If you lower the price, I will buy it.', audio: '/assets/audio/lessons/price-too-much/yog-koj-txo-nqi-kuv-yuav.wav' }, // speakLessons.js
+  { slug: 'koj-puas-muaj-luv-nqi', hmong: 'Koj puas muaj luv nqi?', english: 'Do you have a discount?', audio: '/assets/audio/lessons/price-too-much/koj-puas-muaj-luv-nqi.mp3' }, // speakLessons.js
+  { slug: 'koj-puas-ua-pheej-yig-dua-tau', hmong: 'Koj puas ua pheej yig dua tau?', english: 'Could you make it cheaper?', audio: '/assets/audio/lessons/price-too-much/koj-puas-ua-pheej-yig-dua-tau.mp3' }, // speakLessons.js
+  { slug: 'koj-puas-txais-tshev', hmong: 'Koj puas txais tshev los yog nyiaj nawb?', english: 'Do you accept check or cash?', audio: '/assets/audio/lessons/price-numbers/koj-puas-txais-tshev-los-yog-nyiaj-nawb.mp3' }, // speakLessons.js
+  { slug: 'yog-koj-txo-nqi-kuv-yuav', hmong: 'Yog koj txo nqi, kuv yuav.', english: 'If you lower the price, I will buy it.', audio: '/assets/audio/lessons/price-too-much/yog-koj-txo-nqi-kuv-yuav.mp3' }, // speakLessons.js
 ]
 const comprehensionOf = (s) => ({
   id: `comp-${s.slug}`,

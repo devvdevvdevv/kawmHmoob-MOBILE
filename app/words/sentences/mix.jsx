@@ -171,7 +171,9 @@ export default function BuildByGrammar() {
         className={
           picked.length > 0 && matching.length >= MIN_TO_START
             ? 'rounded-md border-2 border-emerald-200 bg-emerald-50 p-4 mb-4 mt-1'
-            : 'rounded-md border-2 border-cream-200 bg-cream-50 p-4 mb-4 mt-1'
+            // 2026-12-07: border-cream-200 → border-transparent (no card hairlines; border-2
+            // kept so the box doesn't shift when it turns green). Was border-cream-200.
+            : 'rounded-md border-2 border-transparent bg-cream-50 p-4 mb-4 mt-1'
         }
       >
         {picked.length === 0 ? (

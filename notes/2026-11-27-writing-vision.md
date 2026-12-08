@@ -52,7 +52,7 @@ These are the author's own notes on where writing in the app is going, organised
 | Level | What the learner gets |
 |---|---|
 | **Controlled** ✅ | The sentence builder: the words are given, the learner orders them. |
-| **Guided freestyle** | A prompt plus a set of relevant words to use when writing. |
+| **Guided freestyle** ✅ (2026-12-06, `/words/writing`, see `notes/2026-12-06-guided-freestyle-writing.md`) | A prompt plus a set of relevant words to use when writing. |
 | **True freestyle** | A prompt to write an idea, with quick access to the dictionary. |
 | **AI-assisted** (possible) | Post-writing feedback and revision cycles. |
 
@@ -109,3 +109,11 @@ The author is programming this part themselves, in this order:
 3. **Compare and contrast.**
 
 The step-by-step guide is in `learning/feature-logic/sentence-builder-feedback-guide.md`.
+
+## Next: guided freestyle (decided 2026-12-05)
+The builder feedback is done (see `notes/2026-12-02-sentence-builder-feedback.md`). The author picked **guided freestyle** as the next level, and will program it themselves.
+- **Checks:** spelling via syllables (`parseSyllable`), grammar rules that need no answer key (always-on + only when the prompt is about them), and a self-check against model answers.
+- **The word bank is help only;** nothing checks that its words were used.
+- **Not checked yet:** "possible syllable but not a real word". That needs the HMN-LEX-01 annotations.
+
+Guide: `learning/feature-logic/guided-freestyle-writing-guide.md`.

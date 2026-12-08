@@ -1189,7 +1189,7 @@ export const categories = [
         id: 'classifiers-txhais',
         hmongRPA: 'txhais',
         english: 'classifier for ONE of a paired body part — a hand, arm, leg, eye, ear',
-        senses: [{ en: 'classifier for ONE of a paired body part — a hand, arm, leg, eye, ear', context: 'classifiers' }, { en: 'translate; interpret', context: 'verbs' }, { en: 'mean; explain — "txhais li cas?", what does it mean?', context: 'verbs' }],
+        senses: [{ en: 'classifier for ONE of a paired body part — a hand, arm, leg, eye, ear', context: 'classifiers' }, { en: 'translate; interpret', context: 'verbs' }, { en: 'mean; explain — "txhais licas?", what does it mean?', context: 'verbs' }],
         category: 'classifiers',
         tags: ['classifier'],
         audioFile: 'grammar/classifiers/hmong-classifiers-txhais.mp3',
@@ -2441,13 +2441,13 @@ export const categories = [
     words: [
       {
         id: 'money-kim-npaum-licas',
-        hmongRPA: 'kim npaum li cas?',
+        hmongRPA: 'kim npaum licas?',
         english: 'How much does it cost? (lit. "expensive how much?")',
         category: 'money',
         tags: ['phrase', 'question', 'shopping'],
         audioFile: 'vocabulary/money/hmong-how-much/how-much-kim-npaum-licas.mp3',
-        exampleSentence: { hmong: 'Lub no kim npaum li cas?', english: 'How much is this one?' },
-        // note: source 'licas'; standard spacing 'li cas'. Built on 'kim' (expensive) + 'npaum li cas' (how much/to what extent).
+        exampleSentence: { hmong: 'Lub no kim npaum licas?', english: 'How much is this one?' },
+        // note: source 'licas'; standard spacing 'licas'. Built on 'kim' (expensive) + 'npaum licas' (how much/to what extent).
       },
       {
         id: 'money-pestsawg',
@@ -3007,7 +3007,7 @@ export const categories = [
       {
         // ⚠️ ADDED 2026-09-12 from the Thanks & Sorry lesson. `tsis` is the
         // general negator and already appears INSIDE entries elsewhere —
-        // "tsis yog" (yog-to-be) and "tsis ua li cas" (politeness) — but had no
+        // "tsis yog" (yog-to-be) and "tsis ua licas" (politeness) — but had no
         // entry of its own, so the sentence builder was splitting those into
         // chips it could not label.
         id: 'grammar-not',
@@ -3784,7 +3784,7 @@ export const categories = [
         category: 'descriptions',
         tags: ['adjective', 'personality'],
         audioFile: 'grammar/adjectives/hmong-common-adjectives-kheev-luag.mp3',
-        exampleSentence: { hmong: 'Koj kheev luag nyob vim li cas?', english: 'Why are you smiley?', source: 'ai' },
+        exampleSentence: { hmong: 'Koj kheev luag nyob vim licas?', english: 'Why are you smiley?', source: 'ai' },
       },
       {
         id: 'descriptions-tall',
@@ -4088,7 +4088,7 @@ exampleSentence: { hmong: 'Kuv tsis mus vim hais tias kuv nyuaj siab.', english:
 id: 'conjunctions-because-short',
 hmongRPA: 'vim',
 english: 'because; due to',
-senses: [{ en: 'because; due to', context: 'conjunctions' }, { en: 'why — only in "vim li cas"', context: 'reading' }],
+senses: [{ en: 'because; due to', context: 'conjunctions' }, { en: 'why — only in "vim licas"', context: 'reading' }],
 category: 'conjunctions',
 tags: ['conjunction', 'causation'],
 audioFile: 'grammar/conjunctions/hmong-conjunctions-vim.mp3',
@@ -4621,12 +4621,12 @@ words: [
       { id: 'question-words-who', hmongRPA: 'leej twg?', english: 'who?', category: 'question-words', tags: ['question', 'phrase'], audioFile: null, exampleSentence: { hmong: 'Tus neeg ntawd yog leej twg?', english: 'Who is that person?', source: 'ai' } },
       { id: 'question-words-where', hmongRPA: 'qhov twg?', english: 'where?', category: 'question-words', tags: ['question', 'phrase'], audioFile: null, exampleSentence: { hmong: 'Koj nyob qhov twg?', english: 'Where are you?', source: 'ai' } },
       { id: 'question-words-when', hmongRPA: 'thaum twg?', english: 'when?', category: 'question-words', tags: ['question', 'phrase'], audioFile: null, exampleSentence: { hmong: 'Koj yuav tuaj thaum twg?', english: 'When will you come?', source: 'ai' } },
-      { id: 'question-words-why', hmongRPA: 'vim li cas?', english: 'why?', category: 'question-words', tags: ['question', 'phrase'], audioFile: null, exampleSentence: { hmong: 'Koj tsis tuaj vim li cas?', english: 'Why did you not come?', source: 'ai' } },
-      // ⚠️ AUDIO WIRED 2026-09-12. The clip is the bare "li cas" recorded for
-      // "Tsis ua li cas" in the Thanks & Sorry lesson — the same word, said
+      { id: 'question-words-why', hmongRPA: 'vim licas?', english: 'why?', category: 'question-words', tags: ['question', 'phrase'], audioFile: null, exampleSentence: { hmong: 'Koj tsis tuaj vim licas?', english: 'Why did you not come?', source: 'ai' } },
+      // ⚠️ AUDIO WIRED 2026-09-12. The clip is the bare "licas" recorded for
+      // "Tsis ua licas" in the Thanks & Sorry lesson — the same word, said
       // without the question intonation this entry's "?" implies. Good enough
       // to hear the word; re-point it if a question-form take is ever made.
-      { id: 'question-words-how', hmongRPA: 'li cas?', english: 'how?', category: 'question-words', tags: ['question', 'phrase'], audioFile: 'lessons/politeness/li-cas.wav', exampleSentence: { hmong: 'Qhov no hais li cas?', english: 'How do you say this?', source: 'ai' } },
+      { id: 'question-words-how', hmongRPA: 'licas?', english: 'how?', category: 'question-words', tags: ['question', 'phrase'], audioFile: 'lessons/politeness/li-cas.wav', exampleSentence: { hmong: 'Qhov no hais licas?', english: 'How do you say this?', source: 'ai' } },
       { id: 'question-words-how-many', hmongRPA: 'pes tsawg?', english: 'how much / how many?', category: 'question-words', tags: ['question', 'phrase'], audioFile: null, exampleSentence: { hmong: 'Koj muaj menyuam pes tsawg?', english: 'How many children do you have?', source: 'ai' } },
     ],
   },
@@ -4642,7 +4642,7 @@ words: [
       { id: 'politeness-thank-you', hmongRPA: 'ua tsaug', english: 'thank you', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-ua-tsaug.mp3' },
       { id: 'politeness-sorry', hmongRPA: 'thov txim', english: 'sorry / excuse me', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/thov-txim.wav' },
       { id: 'politeness-please', hmongRPA: 'thov', english: 'please', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/thov.wav', exampleSentence: { hmong: 'Thov pab kuv os.', english: 'Please help me.', source: 'ai' } },
-      { id: 'politeness-youre-welcome', hmongRPA: 'tsis ua li cas', english: "you're welcome / no worries", category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/tsis-ua-li-cas.wav' },
+      { id: 'politeness-youre-welcome', hmongRPA: 'tsis ua licas', english: "you're welcome / no worries", category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/tsis-ua-li-cas.wav' },
       // ⚠️ ADDED 2026-09-12 — the two phrases the lesson gained.
       //
       // ⚠️ `txim` AND `teeb meem` WERE HERE AND WERE MOVED OUT the same day,
@@ -4661,7 +4661,7 @@ words: [
     description: "Ask someone's name, say yours, and the basics.",
     emoji: '🤝',
     words: [
-      { id: 'introductions-your-name', hmongRPA: 'koj lub npe hu li cas?', english: 'what is your name?', category: 'introductions', tags: ['introduction', 'question', 'phrase'], audioFile: null },
+      { id: 'introductions-your-name', hmongRPA: 'koj lub npe hu licas?', english: 'what is your name?', category: 'introductions', tags: ['introduction', 'question', 'phrase'], audioFile: null },
       { id: 'introductions-my-name', hmongRPA: 'kuv lub npe hu ua…', english: 'my name is…', category: 'introductions', tags: ['introduction', 'phrase'], audioFile: null },
       { id: 'introductions-where-live', hmongRPA: 'koj nyob qhov twg?', english: 'where do you live?', category: 'introductions', tags: ['introduction', 'question', 'phrase'], audioFile: null },
       { id: 'introductions-how-old', hmongRPA: 'koj muaj pes tsawg xyoo?', english: 'how old are you?', category: 'introductions', tags: ['introduction', 'question', 'phrase'], audioFile: null },
@@ -5259,7 +5259,7 @@ words: [
       { id: 'time-lub-caij-ntuj-tsaug', hmongRPA: 'lub caij ntuj tsaug', english: 'autumn; fall', category: 'seasons-time', tags: ['noun','season','time','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Lub caij ntuj tsaug, cov nplooj hloov xim thiab poob los.', english: 'In autumn, the leaves change color and fall.', source: 'ai' } },
       { id: 'time-lub-caij-ntuj-no', hmongRPA: 'lub caij ntuj no', english: 'winter', category: 'seasons-time', tags: ['noun','season','time','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Lub caij ntuj no hauv Xeev Minnesota muaj daus ntau.', english: 'Winter in Minnesota has a lot of snow.', source: 'ai' } },
       { id: 'time-thib', hmongRPA: 'thib', english: 'ordinal number marker', category: 'seasons-time', tags: ['grammar','numbers','time','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Nws tau qhov chaw thib ib hauv kev sib tw.', english: 'They got first place in the competition.', source: 'ai' } },
-      { id: 'time-zoo-li-cas', hmongRPA: 'zoo li cas', english: 'how is it?; what is it like?; in what way?', category: 'seasons-time', tags: ['phrase','everyday','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Koj xav tias zaj yeeb yaj duab ntawd zoo li cas?', english: 'What do you think the movie is like?', source: 'ai' } },
+      { id: 'time-zoo-li-cas', hmongRPA: 'zoo licas', english: 'how is it?; what is it like?; in what way?', category: 'seasons-time', tags: ['phrase','everyday','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Koj xav tias zaj yeeb yaj duab ntawd zoo licas?', english: 'What do you think the movie is like?', source: 'ai' } },
       { id: 'time-xum', hmongRPA: 'xum', english: 'would rather', category: 'seasons-time', tags: ['verb','grammar','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv xum nyob tsev dua li tawm mus thaum nag los.', english: 'I would rather stay home than go out when it is raining.', source: 'ai' } },
       { id: 'time-yuav-tsum', hmongRPA: 'yuav tsum', english: 'must; have to', category: 'seasons-time', tags: ['verb','grammar','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Koj yuav tsum kawm kom tiav ua ntej koj mus ua si.', english: 'You must finish studying before you go play.', source: 'ai' } },
     ],
@@ -5793,7 +5793,7 @@ words: [
       { id: 'misc-ua-ib-siab', hmongRPA: 'ua ib siab', english: "to make up one's mind; to steel oneself", category: 'reading-mind', tags: ['phrase', 'reading'], audioFile: null, exampleSentence: { hmong: 'Kuv ua ib siab pib dua tshiab.', english: 'I made up my mind to start again.', source: 'ai' } },
       { id: 'misc-paub-li-mas', hmongRPA: 'paub li mas', english: '"I should have known" — an expression of realisation or regret', category: 'reading-mind', tags: ['phrase', 'reading'], audioFile: null, exampleSentence: { hmong: 'Paub li mas, kuv yuav tsum tau nug.', english: 'I should have known to ask.', source: 'ai' } },
       { id: 'misc-nco', hmongRPA: 'nco', english: 'to miss, to remember', category: 'reading-mind', tags: ['verb', 'reading', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nco kuv tsev neeg heev.', english: 'I miss my family very much.', source: 'ai' } },
-      { id: 'misc-paub', hmongRPA: 'paub', english: 'know; be aware of · know how to; understand · recognise; find out', category: 'reading-mind', tags: ['verb', 'reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv paub yuav ua li cas.', english: 'I know how to do it.', source: 'ai' } },
+      { id: 'misc-paub', hmongRPA: 'paub', english: 'know; be aware of · know how to; understand · recognise; find out', category: 'reading-mind', tags: ['verb', 'reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv paub yuav ua licas.', english: 'I know how to do it.', source: 'ai' } },
       { id: 'misc-xav', hmongRPA: 'xav', english: 'want; wish · think; believe; suppose · miss; long for', category: 'reading-mind', tags: ['verb', 'reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv xav kawm lus Hmoob ntxiv.', english: 'I want to learn more Hmong.', source: 'ai' } },
       { id: 'misc-nco-qab', hmongRPA: 'nco qab', english: 'to remember', category: 'reading-mind', tags: ['phrase', 'reading', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nco qab koj lub npe.', english: 'I remember your name.', source: 'ai' } },
       { id: 'misc-ntseeg', hmongRPA: 'ntseeg', english: 'believe; trust (verb) · txoj kev ntseeg = faith; religion; belief (compound noun)', category: 'reading-mind', tags: ['verb', 'reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntseeg kuv tus phooj ywg.', english: 'I trust my friend.', source: 'ai' } },
@@ -5862,7 +5862,7 @@ words: [
       { id: 'rv-tab', hmongRPA: 'tab', english: 'bound word — not used alone: tab sis = but; however (conjunction) · tab tom = currently doing; in the process of doing (progressive aspect construction)', category: 'reading-speech', tags: ['reading', 'reviewed'], audioFile: null },
       { id: 'rv-twg', hmongRPA: 'twg', english: 'which; what; where; who, depending on construction (interrogative word) · qhov twg = where; which place (interrogative compound) · thaum twg = when (interrogative compound) · leej twg = who (interrogative compound)', category: 'reading-speech', tags: ['reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Koj xav mus qhov twg?', english: 'Where do you want to go?', source: 'ai' } },
       { id: 'rv-tsi', hmongRPA: 'tsi', english: 'what (interrogative word) · anything; something in indefinite or negative constructions (indefinite interrogative element) · dab tsi = what; anything (compound interrogative phrase) · yam dab tsi = anything; something (compound noun phrase)', category: 'reading-speech', tags: ['reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Koj xav noj tsi?', english: 'What do you want to eat?', source: 'ai' } },
-      { id: 'rv-cas', hmongRPA: 'cas', english: 'how; why; what kind of, depending on construction (interrogative word) · vim li cas = why (compound interrogative expression) · kim npaum li cas = how expensive; how much (compound question expression)', category: 'reading-speech', tags: ['reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Vim li cas koj tsis tuaj?', english: "Why didn't you come?", source: 'ai' } },
+      { id: 'rv-cas', hmongRPA: 'cas', english: 'how; why; what kind of, depending on construction (interrogative word) · vim licas = why (compound interrogative expression) · kim npaum licas = how expensive; how much (compound question expression)', category: 'reading-speech', tags: ['reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Vim licas koj tsis tuaj?', english: "Why didn't you come?", source: 'ai' } },
       { id: 'rv-phooj', hmongRPA: 'phooj', english: 'bound word — not used alone: phooj ywg = friend (compound noun)', category: 'reading-speech', tags: ['reading', 'needs-source-review'], audioFile: null },
       { id: 'rv-ywg', hmongRPA: 'ywg', english: 'bound word — not used alone: phooj ywg = friend (compound noun)', category: 'reading-speech', tags: ['reading', 'needs-source-review'], audioFile: null },
       { id: 'rv-cav', hmongRPA: 'cav', english: 'argue; dispute; contend (verb) · claim; maintain; assert (verb)', category: 'reading-speech', tags: ['reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Lawv cav txog qhov teeb meem no.', english: 'They argued about this issue.', source: 'ai' } },
@@ -5877,7 +5877,7 @@ words: [
       { id: 'misc-cog', hmongRPA: 'cog', english: 'to plant — and to make a promise: "cog lus".', category: 'reading-speech', tags: ['verb','reading','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Peb cog pob kws hauv vaj.', english: 'We plant corn in the garden.', source: 'ai' } },
       { id: 'misc-hu', hmongRPA: 'hu', english: 'to call, to summon — and to sing: "hu nkauj". Also "hu ua", called or named.', category: 'reading-speech', tags: ['verb','reading','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv hu kuv tus phooj ywg tuaj.', english: 'I called my friend to come.', source: 'ai' } },
       { id: 'misc-hlis', hmongRPA: 'hlis', english: 'month (noun) · month-name element (proper-name element) · Peb Hlis = March (proper noun) · Cuaj Hlis = September (proper noun)', category: 'reading-speech', tags: ['noun', 'time', 'reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Ib hlis muaj ntau hnub.', english: 'A month has many days.', source: 'ai' } },
-      { id: 'misc-npe', hmongRPA: 'npe', english: 'a name', category: 'reading-speech', tags: ['noun','reading','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Koj lub npe hu li cas?', english: 'What is your name?', source: 'ai' } },
+      { id: 'misc-npe', hmongRPA: 'npe', english: 'a name', category: 'reading-speech', tags: ['noun','reading','unreviewed'], audioFile: null, exampleSentence: { hmong: 'Koj lub npe hu licas?', english: 'What is your name?', source: 'ai' } },
       { id: 'misc-lus', hmongRPA: 'lus', english: 'word · speech; words; statement · language', category: 'reading-speech', tags: ['noun', 'reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv kawm lus Hmoob txhua hnub.', english: 'I study the Hmong language every day.', source: 'ai' } },
       { id: 'misc-laj', hmongRPA: 'laj', english: 'bound word: "laj thawj", a reason — not used alone', category: 'reading-speech', tags: ['bound','reading','unreviewed'], audioFile: null },
       { id: 'misc-ntaub', hmongRPA: 'ntaub', english: 'bound word here: "ntaub ntawv", documents or records', category: 'reading-speech', tags: ['bound','reading','unreviewed'], audioFile: null },
@@ -6257,7 +6257,7 @@ words: [
       { id: 'misc-nroj', hmongRPA: 'nroj', english: 'weeds; in "nroj tsuag", plants or vegetation', category: 'reading-general', tags: ['draft', 'unreviewed', 'reading'], audioFile: null },
       { id: 'misc-ntoo', hmongRPA: 'ntoo', english: 'tree, wood', category: 'reading-general', tags: ['draft', 'unreviewed', 'reading'], audioFile: null },
       { id: 'misc-sim', hmongRPA: 'sim', english: 'try; attempt (verb) · test; examine (verb) · taste; sample (verb)', category: 'reading-general', tags: ['reading', 'reviewed'], audioFile: null },
-      { id: 'misc-tim', hmongRPA: 'tim', english: 'at; over at, dialect/construction-sensitive (locative marker) · tim li cas = cause; reason; why, dialect-sensitive (compound interrogative expression)', category: 'reading-general', tags: ['draft', 'unreviewed', 'reading', 'needs-source-review'], audioFile: null },
+      { id: 'misc-tim', hmongRPA: 'tim', english: 'at; over at, dialect/construction-sensitive (locative marker) · tim licas = cause; reason; why, dialect-sensitive (compound interrogative expression)', category: 'reading-general', tags: ['draft', 'unreviewed', 'reading', 'needs-source-review'], audioFile: null },
       // The author's glossary for the cat-and-mouse story, plus `tos` (already
       // glossed by the Speak lessons). Nothing here was translated by me.
       //

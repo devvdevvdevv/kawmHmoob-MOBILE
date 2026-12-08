@@ -1860,7 +1860,7 @@ const RAW_CATEGORIES = [
         english: 'glad, happy (lit. "good liver")',
         category: 'personality-siab',
         tags: ['adjective', 'emotion', 'siab-expression'],
-        audioFile: 'lessons/greetings/zoo-siab.wav',
+        audioFile: 'lessons/greetings/zoo-siab.mp3',
         exampleSentence: { hmong: 'Kuv zoo siab uas koj tuaj.', english: 'I am happy that you came.', source: 'ai' },
       },
       {
@@ -1869,7 +1869,7 @@ const RAW_CATEGORIES = [
         english: 'pleased, content (lit. "enough liver")',
         category: 'personality-siab',
         tags: ['adjective', 'emotion', 'siab-expression'],
-        audioFile: 'lessons/politeness/txaus-siab.wav',
+        audioFile: 'lessons/politeness/txaus-siab.mp3',
         // ⚠️ NOT `txuas siab`. The first take of this said txuas (to connect)
         // and had to be re-recorded — see notes/2026-09-12-lesson-audio-wired.md.
         exampleSentence: { hmong: 'Nws txaus siab rau nws txoj haujlwm.', english: 'She is satisfied with her work.', source: 'ai' },
@@ -3733,7 +3733,7 @@ const RAW_CATEGORIES = [
         senses: [{ en: 'not; do not; does not', context: 'grammar' }, { en: 'not any; no — in "tsis muaj" and similar', context: 'reading' }],
         category: 'grammar',
         tags: ['adverb', 'negation'],
-        audioFile: 'lessons/politeness/tsis.wav',
+        audioFile: 'lessons/politeness/tsis.mp3',
         exampleSentence: { hmong: 'Kuv tsis paub lo lus ntawd.', english: 'I do not know that word.', source: 'ai' },
       },
       {
@@ -3745,7 +3745,7 @@ const RAW_CATEGORIES = [
         english: 'very (intensifier)',
         category: 'grammar',
         tags: ['adverb', 'degree'],
-        audioFile: 'lessons/politeness/heev.wav',
+        audioFile: 'lessons/politeness/heev.mp3',
         exampleSentence: { hmong: 'Hnub no kub heev.', english: 'It is very hot today.', source: 'ai' },
       },
       {
@@ -4144,7 +4144,7 @@ const RAW_CATEGORIES = [
         english: 'to connect, join, attach',
         category: 'verbs',
         tags: ['verb', 'action'],
-        audioFile: 'vocabulary/verbs/txuas.wav',
+        audioFile: 'vocabulary/verbs/txuas.mp3',
         exampleSentence: { hmong: 'Kuv txuas ob txoj hlua.', english: 'I connect the two ropes.', source: 'ai' },
       },
       // ⚠️ `ce` — THE AUTHOR'S WORD AND THE AUTHOR'S SENTENCE, 2026-10-25.
@@ -4181,7 +4181,7 @@ const RAW_CATEGORIES = [
         senses: [{ en: 'to meet; to encounter', context: 'verbs' }, { en: 'face; confront', context: 'reading' }],
         category: 'verbs',
         tags: ['verb', 'social', 'reviewed'],
-        audioFile: 'lessons/greetings/ntsib.wav',
+        audioFile: 'lessons/greetings/ntsib.mp3',
         exampleSentence: { hmong: 'Peb ntsib nws hnub no.', english: 'We meet him/her today.', source: 'ai' },
       },
       {
@@ -4190,7 +4190,7 @@ const RAW_CATEGORIES = [
         english: 'to check on, to look after',
         category: 'verbs',
         tags: ['verb', 'care'],
-        audioFile: 'lessons/farewells/xyuas.wav',
+        audioFile: 'lessons/farewells/xyuas.mp3',
         // ⚠️ CONFIRM THE GLOSS — written from the lesson, not from a fluent
         // listener. It is the second half of "saib xyuas" (take care) and is
         // rarely said alone.
@@ -4203,7 +4203,7 @@ const RAW_CATEGORIES = [
         senses: [{ en: 'to have; to possess', context: 'verbs' }, { en: 'there is; there are', context: 'reading' }, { en: 'have the opportunity, right or ability to — "muaj cai", to have the right', context: 'reading' }],
         category: 'verbs',
         tags: ['verb', 'existence'],
-        audioFile: 'lessons/politeness/muaj.wav',
+        audioFile: 'lessons/politeness/muaj.mp3',
         exampleSentence: { hmong: 'Kuv tsis muaj koj cov khoom.', english: "I don't have your things.", source: 'ai' },
       },
       {
@@ -4467,6 +4467,8 @@ const RAW_CATEGORIES = [
       // ⚠️ `nug lus` CARRIES THE AUTHOR'S OWN DOUBT. Their lesson note reads
       // "Check the most natural usage for the intended dialect and context", so
       // the doubt is written into the entry rather than lost in a lesson note.
+      // → RESOLVED 2026-12-06: the author ruled on it; the note is gone from the card
+      //   and from the lesson (lessons/verb-noun.js).
       // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
       // { id: 'verbs-haus-dej', hmongRPA: 'haus dej', english: 'to drink water (haus = drink + dej = water)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv haus dej.', english: 'I drink water.' } },
       { id: 'verbs-haus-dej', hmongRPA: 'haus dej', english: 'to drink water', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv haus dej.', english: 'I drink water.' } },
@@ -4486,7 +4488,9 @@ const RAW_CATEGORIES = [
       { id: 'verbs-tham-lus', hmongRPA: 'tham lus', english: 'to talk, to converse', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv tham lus.', english: 'I talk.', source: 'ai' } },
       // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
       // { id: 'verbs-nug-lus', hmongRPA: 'nug lus', english: 'to ask a question (nug = ask + lus = words) — ⚠️ check the most natural usage for the dialect and context', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nug lus.', english: 'I ask a question.', source: 'ai' } },
-      { id: 'verbs-nug-lus', hmongRPA: 'nug lus', english: 'to ask a question — ⚠️ check the most natural usage for the dialect and context', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nug lus.', english: 'I ask a question.', source: 'ai' } },
+      // Note removed 2026-12-06 (author: "remove the note", ruling on nug lus). Was:
+      // english: 'to ask a question — ⚠️ check the most natural usage for the dialect and context'
+      { id: 'verbs-nug-lus', hmongRPA: 'nug lus', english: 'to ask a question', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv nug lus.', english: 'I ask a question.', source: 'ai' } },
       // Was (word-by-word breakdown gave the answer away; commented out 2026-11-22):
       // { id: 'verbs-ntxuav-tais-diav', hmongRPA: 'ntxuav tais diav', english: 'to wash the dishes (ntxuav = wash + tais diav = bowls and spoons, the dishes)', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntxuav tais diav.', english: 'I wash the dishes.', source: 'ai' } },
       { id: 'verbs-ntxuav-tais-diav', hmongRPA: 'ntxuav tais diav', english: 'to wash the dishes', category: 'verbs', tags: ['verb', 'unreviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv ntxuav tais diav.', english: 'I wash the dishes.', source: 'ai' } },
@@ -4760,7 +4764,7 @@ const RAW_CATEGORIES = [
         english: 'fast, quick, soon',
         category: 'descriptions',
         tags: ['adjective', 'speed', 'time'],
-        audioFile: 'lessons/farewells/sai.wav',
+        audioFile: 'lessons/farewells/sai.mp3',
         exampleSentence: { hmong: 'Tus menyuam no khiav sai heev.', english: 'This child runs very fast.', source: 'ai' },
       },
       {
@@ -6248,10 +6252,10 @@ words: [
       // ⚠️ ADDED 2026-09-12 — the four phrases the Speak lessons gained when
       // their recordings landed. Same principle as the block above: a phrase
       // that is taught and recorded should be drillable, not lesson-only.
-      { id: 'greetings-nice-to-meet-you', hmongRPA: 'zoo siab ntsib koj', english: 'nice to meet you', category: 'greetings', tags: ['greeting', 'phrase'], audioFile: 'lessons/greetings/zoo-siab-ntsib-koj.wav' },
-      { id: 'greetings-you-are-well', hmongRPA: 'koj nyob zoo', english: 'you are well / hello to you', category: 'greetings', tags: ['greeting', 'phrase'], audioFile: 'lessons/greetings/koj-nyob-zoo.wav' },
-      { id: 'greetings-take-care', hmongRPA: 'saib xyuas', english: 'take care', category: 'greetings', tags: ['farewell', 'phrase'], audioFile: 'lessons/farewells/saib-xyuas.wav' },
-      { id: 'greetings-see-you-soon', hmongRPA: 'pom koj sai sai no', english: 'see you soon', category: 'greetings', tags: ['farewell', 'phrase'], audioFile: 'lessons/farewells/pom-koj-sai-sai-no.wav' },
+      { id: 'greetings-nice-to-meet-you', hmongRPA: 'zoo siab ntsib koj', english: 'nice to meet you', category: 'greetings', tags: ['greeting', 'phrase'], audioFile: 'lessons/greetings/zoo-siab-ntsib-koj.mp3' },
+      { id: 'greetings-you-are-well', hmongRPA: 'koj nyob zoo', english: 'you are well / hello to you', category: 'greetings', tags: ['greeting', 'phrase'], audioFile: 'lessons/greetings/koj-nyob-zoo.mp3' },
+      { id: 'greetings-take-care', hmongRPA: 'saib xyuas', english: 'take care', category: 'greetings', tags: ['farewell', 'phrase'], audioFile: 'lessons/farewells/saib-xyuas.mp3' },
+      { id: 'greetings-see-you-soon', hmongRPA: 'pom koj sai sai no', english: 'see you soon', category: 'greetings', tags: ['farewell', 'phrase'], audioFile: 'lessons/farewells/pom-koj-sai-sai-no.mp3' },
     ],
   },
   {
@@ -6342,7 +6346,7 @@ words: [
       // "Tsis ua li cas" in the Thanks & Sorry lesson — the same word, said
       // without the question intonation this entry's "?" implies. Good enough
       // to hear the word; re-point it if a question-form take is ever made.
-      { id: 'question-words-how', hmongRPA: 'li cas?', english: 'how?', category: 'question-words', tags: ['question', 'phrase'], audioFile: 'lessons/politeness/li-cas.wav', exampleSentence: { hmong: 'Qhov no hais li cas?', english: 'How do you say this?', source: 'ai' } },
+      { id: 'question-words-how', hmongRPA: 'li cas?', english: 'how?', category: 'question-words', tags: ['question', 'phrase'], audioFile: 'lessons/politeness/li-cas.mp3', exampleSentence: { hmong: 'Qhov no hais li cas?', english: 'How do you say this?', source: 'ai' } },
       // english + example rewritten 2026-09-26 (author: pes tsawg comes BEFORE the noun). The
       // old example 'Koj muaj menyuam pes tsawg?' put it after the noun — the wrong order.
       // The fix follows the recorded Speak lessons ('Koj muaj pes tsawg tus nus muag?'):
@@ -6385,9 +6389,9 @@ words: [
       // recordings existed for the Speak lessons and nothing pointed the word
       // bank at them, so these were silent in every drill and quiz.
       { id: 'politeness-thank-you', hmongRPA: 'ua tsaug', english: 'thank you', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'grammar/conversations/greetings-and-farewells/hmonggreetingsandfarewells-ua-tsaug.mp3' },
-      { id: 'politeness-sorry', hmongRPA: 'thov txim', english: 'sorry / excuse me', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/thov-txim.wav' },
-      { id: 'politeness-please', hmongRPA: 'thov', english: 'please', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/thov.wav', exampleSentence: { hmong: 'Thov pab kuv os.', english: 'Please help me.', source: 'ai' } },
-      { id: 'politeness-youre-welcome', hmongRPA: 'tsis ua li cas', english: "you're welcome / no worries", category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/tsis-ua-li-cas.wav' },
+      { id: 'politeness-sorry', hmongRPA: 'thov txim', english: 'sorry / excuse me', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/thov-txim.mp3' },
+      { id: 'politeness-please', hmongRPA: 'thov', english: 'please', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/thov.mp3', exampleSentence: { hmong: 'Thov pab kuv os.', english: 'Please help me.', source: 'ai' } },
+      { id: 'politeness-youre-welcome', hmongRPA: 'tsis ua li cas', english: "you're welcome / no worries", category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/tsis-ua-li-cas.mp3' },
       // ⚠️ ADDED 2026-09-12 — the two phrases the lesson gained.
       //
       // ⚠️ `txim` AND `teeb meem` WERE HERE AND WERE MOVED OUT the same day,
@@ -6396,8 +6400,8 @@ words: [
       // because "thov txim" and "tsis muaj teeb meem" are the phrases a learner
       // meets them in, and that is a fact about those phrases, not about the
       // words. A category has to describe its words, not the company they keep.
-      { id: 'politeness-no-problem', hmongRPA: 'tsis muaj teeb meem', english: 'no problem', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/tsis-muaj-teeb-meem.wav' },
-      { id: 'politeness-thanks-a-lot', hmongRPA: 'ua tsaug ntau', english: 'thank you very much', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/ua-tsaug-ntau.wav' },
+      { id: 'politeness-no-problem', hmongRPA: 'tsis muaj teeb meem', english: 'no problem', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/tsis-muaj-teeb-meem.mp3' },
+      { id: 'politeness-thanks-a-lot', hmongRPA: 'ua tsaug ntau', english: 'thank you very much', category: 'politeness', tags: ['courtesy', 'phrase'], audioFile: 'lessons/politeness/ua-tsaug-ntau.mp3' },
     ],
   },
   {
@@ -7978,7 +7982,7 @@ words: [
         english: 'fault; blame · offense; wrongdoing; crime · punishment; penalty; sentence',
         category: 'reading-law',
         tags: ['noun'],
-        audioFile: 'lessons/politeness/txim.wav',
+        audioFile: 'lessons/politeness/txim.mp3',
         exampleSentence: { hmong: 'Nws lees tias yog nws qhov txim.', english: 'He admits that it was his fault.', source: 'ai' },
       },
       { id: 'misc-xwb', hmongRPA: 'xwb', english: 'only; just; merely (restrictive particle) · that’s all; no more than that (sentence-final particle)', category: 'reading-law', tags: ['reading', 'reviewed'], audioFile: null, exampleSentence: { hmong: 'Kuv paub qhov no xwb.', english: 'I only know this.', source: 'ai' } },
@@ -8869,7 +8873,7 @@ words: [
         english: 'I am very pleased',
         category: 'reading-quantity',
         tags: ['phrase', 'sentence'],
-        audioFile: 'lessons/politeness/kuv-txaus-siab-heev.wav',
+        audioFile: 'lessons/politeness/kuv-txaus-siab-heev.mp3',
       },
       { id: 'misc-noj-kom-tsau', hmongRPA: 'noj kom tsau', english: 'eat until full', category: 'reading-quantity', tags: ['phrase', 'reading', 'unreviewed'], audioFile: null },
       { id: 'misc-ib-txhia', hmongRPA: 'ib txhia', english: 'some, some of them', category: 'reading-quantity', tags: ['particle', 'reading', 'unreviewed'], audioFile: null },
@@ -9124,7 +9128,7 @@ words: [
         english: 'problem, trouble',
         category: 'reading-general',
         tags: ['noun', 'phrase'],
-        audioFile: 'lessons/politeness/teeb-meem.wav',
+        audioFile: 'lessons/politeness/teeb-meem.mp3',
       },
       // Ordinary Hmong found missing by auditing every word tap in a real text.
       // See notes/2026-09-14-zong-vang-day-two.md.

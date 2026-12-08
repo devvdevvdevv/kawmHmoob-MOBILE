@@ -125,7 +125,9 @@ export const verbNouns = {
         {
           hmong: 'Nug lus',
           english: 'Ask a question',
-          note: 'Nug means “ask”; lus can mean “word” or “language.” Check the most natural usage for the intended dialect and context.',
+          // Doubt removed 2026-12-06 (author ruled on nug lus: "remove the note"). Was:
+          // note: 'Nug means “ask”; lus can mean “word” or “language.” Check the most natural usage for the intended dialect and context.',
+          note: 'Nug means “ask”; lus can mean “word” or “language.”',
         },
       ],
     },

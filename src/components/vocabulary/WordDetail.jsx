@@ -201,6 +201,14 @@ export default function WordDetail() {
               <View className="mt-3">
                 <StatusBadge status={status} />
               </View>
+              {/* 2026-12-07 (author: "Label them"): the ~1,112 Claude-written entries carry
+                  the 'unreviewed' tag. Release labels them instead of hiding them. One
+                  plain line, no banner. Remove a word's tag once it's reviewed. */}
+              {word.tags?.includes('unreviewed') && (
+                <Text className="text-sm text-stone-500 mt-2">
+                  Not yet checked by a native speaker.
+                </Text>
+              )}
             </View>
           </View>
           <View className="items-end">
@@ -231,7 +239,9 @@ export default function WordDetail() {
 
         <View className="border-t border-cream-200 pt-5 gap-4">
           <Field label="Category">{cat.title}</Field>
-          <Field label="Tags">{word.tags?.join(', ') || '—'}</Field>
+          {/* 2026-12-07: 'unreviewed' is said in words above, so it's left out here. Was:
+              <Field label="Tags">{word.tags?.join(', ') || '—'}</Field> */}
+          <Field label="Tags">{word.tags?.filter((t) => t !== 'unreviewed').join(', ') || '—'}</Field>
           {/* Friendly label ("Known"), not the raw stored value ("known") — same
               wording as the flag above it. */}
           <Field label="Status">{statusLabel(status)}</Field>

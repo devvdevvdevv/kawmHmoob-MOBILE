@@ -246,6 +246,135 @@ function intensifierHint(placed, tokens) {
   return null
 }
 
+// ── MISSING-WORD RULES — 2026-12-04 (author: "more grammar hints", "write them for me") ──────────
+// Four settled rulings that had no hint yet. These are the first rules that notice a word that's
+// MISSING, not just one in the wrong place. That works because Check is always enabled
+// (2026-11-25): a learner can press Check with chips still in the tray, so the word they skipped
+// simply isn't in `built`.
+//
+// All four use `built` / `ans` (normalised single words, the same lists tsisTauHint gets), and
+// follow the same honesty rule as everything above:
+//   1. the ANSWER must contain the pattern, so the sentence itself proves the rule applies here;
+//   2. the learner's build must break it.
+// When the answer is ambiguous (the key word appears twice), they say nothing rather than guess.
+
+// How many times `word` appears in a list. Used to skip sentences where a key word repeats
+// ("…hauv… nyob hauv…"), because then we can't tell which one the learner moved.
+const countOf = (list, word) => list.filter((w) => w === word).length
+
+// RULE: AN AGE TAKES MUAJ (ruling 2026-09-13: "for age, always remember").
+// Answer: Kuv muaj neesnkaum xyoo.  Wrong build: Kuv neesnkaum xyoo  (English has no verb there).
+// The age is muaj + number + xyoo, and a number can be a few words (kaum plaub, neesnkaum ib),
+// so "muaj within 4 words before xyoo" marks an age. xyoo without muaj (xyoo 2020, ob xyoo dhau
+// los) is a year or a time span, never matched.
+function muajAgeHint(built, ans) {
+  if (countOf(ans, 'xyoo') !== 1) return null
+  const y = ans.indexOf('xyoo')
+  const m = ans.lastIndexOf('muaj', y)
+  if (m < 0 || y - m > 4) return null // the answer has no "muaj … xyoo": not an age sentence
+
+  const by = built.indexOf('xyoo')
+  if (by < 0) return null // they haven't placed xyoo yet: nothing to judge
+  // Is there a muaj in the 4 words before THEIR xyoo? Then the age is built right.
+  if (built.slice(Math.max(0, by - 4), by).includes('muaj')) return null
+
+  return {
+    id: 'age-takes-muaj',
+    title: 'An age always takes muaj',
+    body:
+      `In Hmong you HAVE an age: muaj + the number + xyoo. English drops the verb (“I’m 20”), ` +
+      `but Hmong can’t. Kuv muaj neesnkaum xyoo = I am twenty (literally “I have twenty years”).`,
+    lessonHref: TRICK_WORDS.muaj.href,
+    lessonLabel: TRICK_WORDS.muaj.label,
+    words: ['muaj', 'xyoo'],
+  }
+}
+
+// RULE: A PERSON OR ANIMAL IN A PLACE TAKES NYOB (ruling 2026-09-28).
+// Answer: Muaj peb leej neeg nyob hauv lub tsev.  Wrong build: … neeg hauv lub tsev (no nyob).
+// Fires only when the ANSWER has "nyob hauv", so the open question about THINGS (food, rooms;
+// not yet ruled) never comes up: if the sentence has no nyob, there's nothing to say.
+function nyobHint(built, ans) {
+  if (countOf(ans, 'hauv') !== 1) return null
+  const h = ans.indexOf('hauv')
+  if (ans[h - 1] !== 'nyob') return null // this sentence's hauv doesn't take nyob
+
+  const bh = built.indexOf('hauv')
+  if (bh < 0) return null
+  if (built[bh - 1] === 'nyob') return null // built right
+
+  return {
+    id: 'being-takes-nyob',
+    title: 'Someone in a place takes nyob',
+    body:
+      `When a person or animal is somewhere, nyob carries the “being there”, right before hauv: ` +
+      `“nyob hauv”. English “in the house” has no verb, so it’s easy to drop. ` +
+      `Muaj peb leej neeg nyob hauv lub tsev = there are three people in the house.`,
+    lessonHref: TRICK_WORDS.nyob.href,
+    lessonLabel: TRICK_WORDS.nyob.label,
+    words: ['nyob', 'hauv'],
+  }
+}
+
+// RULE: "WENT" TAKES TAU (ruling 2026-09-28: "since it's 'went'").
+// Answer: Naghmo kuv tau mus.  Wrong builds: Naghmo kuv mus (no tau) · Naghmo kuv mus tau.
+// Not every "tau mus" is "went": "yuav tau mus" = have to go, "tsis tau mus" = haven't gone
+// (tsisTauHint's job). So it also checks the ENGLISH says went / gone.
+// Author 2026-12-04 on "mus tau": "more like the ability to do something rather than a direct
+// 'can', but yes kind of … depending on the context". The body says it that way.
+function tauWentHint(built, ans, english) {
+  if (!/\b(went|gone)\b/i.test(english || '')) return null
+  if (countOf(ans, 'tau') !== 1 || countOf(ans, 'mus') !== 1) return null
+  const t = ans.indexOf('tau')
+  if (ans[t + 1] !== 'mus' || ans[t - 1] === 'tsis' || ans[t - 1] === 'yuav') return null
+
+  const bm = built.indexOf('mus')
+  if (bm < 0) return null
+  const bt = built.indexOf('tau')
+  if (bt === bm - 1) return null // "tau mus": built right
+
+  const after = bt > bm // they built "mus tau"
+  return {
+    id: after ? 'tau-after-verb-is-ability' : 'went-takes-tau',
+    title: after ? 'For “went”, tau goes before mus' : '“Went” takes tau',
+    body: after
+      ? `Where tau sits changes the meaning. “tau mus” (before the verb) = went. ` +
+        `“mus tau” (after the verb) is about being ABLE to go — close to “can go”, depending on the context. ` +
+        `Naghmo kuv tau mus = yesterday I went.`
+      : `For a finished “went”, put tau right before mus: “tau mus”. ` +
+        `Naghmo kuv tau mus = yesterday I went.`,
+    lessonHref: '/learn/grammar/grammar-tau',
+    lessonLabel: 'Tau lesson',
+    words: ['tau', 'mus'],
+  }
+}
+
+// RULE: A ROAD TAKES TXOJ KEV (ruling 2026-09-14: "txoj kev Webster Avenue").
+// Answer: … txoj kev Webster Avenue.  Wrong builds: no txoj · kev txoj.
+// Skipped when kev appears twice (taug kev … txoj kev), since then we can't tell which kev
+// the learner moved. If the tokenizer makes "txoj kev" ONE chip, it can't be split, so this
+// just never fires there.
+function txojKevHint(built, ans) {
+  if (countOf(ans, 'kev') !== 1) return null
+  const k = ans.indexOf('kev')
+  if (ans[k - 1] !== 'txoj') return null
+
+  const bk = built.indexOf('kev')
+  if (bk < 0) return null
+  if (built[bk - 1] === 'txoj') return null // built right
+
+  return {
+    id: 'road-takes-txoj',
+    title: 'A road takes txoj',
+    body:
+      `Kev (road, way) has its own classifier, txoj, and it goes in FRONT: “txoj kev”. ` +
+      `A named street keeps it too: txoj kev Webster Avenue. English has nothing in that slot, so it’s easy to drop.`,
+    lessonHref: '/learn/grammar/foundations-noun-classifiers',
+    lessonLabel: 'Noun classifiers lesson',
+    words: ['txoj', 'kev'],
+  }
+}
+
 // RULE: A TRICK WORD WAS PICKED (the decoy chips in To be / Coming & going / This & that).
 function trickWordHint(placed, built, ans) {
   const decoy = placed.find((c) => String(c.id || '').includes('-decoy-'))
@@ -305,9 +434,15 @@ export function grammarHint(placed, exercise) {
   // + pointerHint, intensifierHint 2026-12-02. They take the raw chips/tokens (not built/ans)
   // because they compare whole chips, the same way the type rules below do.
   // Was: trickWordHint(placed, built, ans) || tsisTauHint(built, ans)
+  // + the four missing-word rules 2026-12-04, right after tsisTauHint so "tsis tau mus" is still
+  // explained as can't / not yet, never as "went".
   const wordHint =
     trickWordHint(placed, built, ans) ||
     tsisTauHint(built, ans) ||
+    muajAgeHint(built, ans) ||
+    nyobHint(built, ans) ||
+    tauWentHint(built, ans, exercise.english) ||
+    txojKevHint(built, ans) ||
     pointerHint(placed, tokens) ||
     intensifierHint(placed, tokens)
   if (wordHint) return wordHint

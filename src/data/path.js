@@ -314,6 +314,18 @@ export const path = [
     learnUnit: 'grammar',  // Noun Classifiers
     introLesson: 'foundations-noun-classifiers',  // "How noun classifiers work"
     categories: ['classifiers'],
+    // 2026-12-07 (author): the category grew to 24, over the 20 cap. Explicit list; the 4
+    // with no audio are left out of the PATH unit (still in the study set). To restore one,
+    // uncomment it below.
+    words: [
+      'classifiers-tus', 'classifiers-lub', 'classifiers-phau', 'classifiers-zaj',
+      'classifiers-txoj', 'classifiers-rab', 'classifiers-hnab', 'classifiers-daim',
+      'classifiers-khob',
+      // 'classifiers-tais', 'classifiers-poom', 'classifiers-rooj', 'classifiers-tsev',
+      'classifiers-nplooj', 'classifiers-nkawm', 'classifiers-pob', 'classifiers-txhais',
+      'classifiers-thooj', 'classifiers-fab', 'classifiers-leej', 'classifiers-tsob',
+      'classifiers-theem', 'classifiers-yim', 'classifiers-cov',
+    ],
     // ⚠️ FREE — the author's ruling, 2026-09-25: "the fundamentals always free".
     // The whole grammar core (units 1–6) sits in front of the paywall.
     free: true,
@@ -332,6 +344,14 @@ export const path = [
     learnUnit: 'conversational',
     introLesson: 'placeholder-common-nouns',
     categories: ['common-nouns'],
+    // 2026-12-07 (author): 22 words, over the 20 cap. phiaj / hom phiaj have no classifier in
+    // their gloss, so they're left out of the PATH unit. To restore, uncomment.
+    words: [
+      'cn-neeg', 'cn-menyuam', 'cn-aub', 'cn-yim-neeg', 'cn-tsev', 'cn-tsheb', 'cn-rooj',
+      'cn-phau-ntawv', 'cn-daim-ntawv', 'cn-nplooj-ntawv', 'cn-riam', 'cn-kev', 'cn-ntoo',
+      'cn-zeb', 'cn-tes', 'cn-khau', 'cn-dej', 'cn-nplej', 'cn-nqaij', 'cn-dab-neeg',
+      // 'cn-phiaj', 'cn-hom-phiaj',
+    ],
     free: true,
     blurb: 'Ib leej neeg, ib lub tsev, ib pob zeb — everyday nouns and the classifier each one takes.',
     why: 'Classifiers only make sense with nouns to count. Each word here is chosen for its classifier.',
@@ -1092,8 +1112,13 @@ export const path = [
     introLesson: 'grammar-calendar',
     categories: ['days-of-week', 'months', 'calendar'],
     words: [
-      'days-of-week-monday', 'days-of-week-tuesday', 'days-of-week-wednesday', 'days-of-week-thursday',
-      'days-of-week-friday', 'days-of-week-saturday', 'days-of-week-sunday',
+      // 2026-12-07 (author: "Formal only"): the weekdays were split into -formal / -infomal
+      // entries, so the plain ids below no longer existed. Was:
+      // 'days-of-week-monday', 'days-of-week-tuesday', 'days-of-week-wednesday', 'days-of-week-thursday',
+      // 'days-of-week-friday', 'days-of-week-saturday', 'days-of-week-sunday',
+      'days-of-week-monday-formal', 'days-of-week-tuesday-formal', 'days-of-week-wednesday-formal',
+      'days-of-week-thursday-formal', 'days-of-week-friday-formal', 'days-of-week-saturday-formal',
+      'days-of-week-sunday-formal',
       'months-january', 'months-february', 'months-march', 'months-april', 'months-may', 'months-june',
       'months-july', 'months-august', 'months-september', 'months-october', 'months-november', 'months-december',
       'calendar-date',

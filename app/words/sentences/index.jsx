@@ -179,6 +179,31 @@ export default function SentenceBuilderHub() {
         </Pressable>
       </Link>
 
+      {/* ── WRITE YOUR OWN — 2026-12-06 (author: "what about the free write?", guided freestyle).
+          The next level up from building: type your own sentence to a prompt (/words/writing).
+          Same card as Build by grammar; Pro, so a free user sees the Pro tag and the gate inside.
+          ⚠️ ADMIN ONLY since 2026-12-06 (author: "comment out the sentence writer for non-admin").
+          The route is gated too (AdminGate in app/words/writing.jsx).
+          TO SHIP: drop `isAdmin(user) &&` here and the AdminGate there. */}
+      {isAdmin(user) && (
+      <Link href="/words/writing" asChild>
+        <Pressable className={`${CARD} shadow-warm p-5 mb-6 flex-row items-center gap-4 active:bg-cream-100`}>
+          <View className="h-12 w-12 rounded-md bg-clay-600/12 items-center justify-center">
+            <Icon name="fileText" size={24} tone="accent" />
+          </View>
+          <View className="flex-1">
+            <Text className="font-serif text-xl text-stone-900">Write your own</Text>
+            <Text className="text-sm font-medium text-stone-700 mt-0.5">
+              {isPro
+                ? 'Type the Hmong yourself, then check the spelling and grammar.'
+                : 'Type the Hmong yourself, then check the spelling and grammar. Part of KawmHmong Pro.'}
+            </Text>
+          </View>
+          <Icon name="arrowRight" size={20} tone="accent" />
+        </Pressable>
+      </Link>
+      )}
+
       {/* ── UP NEXT ───────────────────────────────────────────────────────────
           The only thing on this screen a learner has to decide about, so it is the
           only card with a button. It links to the unit, not straight into the drill:

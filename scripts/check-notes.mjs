@@ -45,12 +45,19 @@ const read = (f) => {
 
 const claims = [
   // ── notes/2026-09-09-app-wide-ui-pass.md ────────────────────────────────
-  ['Learn hoists visibleUnits so the count and the list agree',
-    () => read('app/(tabs)/learn.jsx').includes('const visibleUnits = units.filter')],
-  ['Learn renders from visibleUnits, not an inline units.filter',
-    () => read('app/(tabs)/learn.jsx').includes('{visibleUnits.map(')],
-  ['Learn has a progress bar',
-    () => /lessons\.length \? \(done \/ lessons\.length\)/.test(read('app/(tabs)/learn.jsx'))],
+  // ⚠️ CLAIMS UPDATED 2026-12-07: the Learn hub was archived 2026-11-22 (author: "only the
+  // paths remain"), so the three 09-09 claims now check that it is ARCHIVED IN PLACE,
+  // restorable, rather than live. Were (they read the live code):
+  //   ['Learn hoists visibleUnits so the count and the list agree', … .includes('const visibleUnits = units.filter')],
+  //   ['Learn renders from visibleUnits, not an inline units.filter', … .includes('{visibleUnits.map(')],
+  //   ['Learn has a progress bar', … /lessons\.length \? \(done \/ lessons\.length\)/],
+  ['Learn (archived 2026-11-22) keeps the hoisted visibleUnits, commented out for restore',
+    () => fs.readFileSync('app/(tabs)/learn.jsx', 'utf8').includes('// const visibleUnits = units.filter')
+      && !read('app/(tabs)/learn.jsx').includes('const visibleUnits = units.filter')],
+  ['Learn (archived 2026-11-22) still renders the archived chapters from visibleUnits when restored',
+    () => fs.readFileSync('app/(tabs)/learn.jsx', 'utf8').includes('{visibleUnits.map(')],
+  ['Learn is paths only now: it renders PathList (the old progress bar is archived with the hub)',
+    () => read('app/(tabs)/learn.jsx').includes('<PathList')],
   ['Reference has an eyebrow',
     () => read('app/(tabs)/reference.jsx').includes('<Eyebrow dot="bg-cream-600"')],
   ['Reference has NO progress bar — it is a lookup, not a course',

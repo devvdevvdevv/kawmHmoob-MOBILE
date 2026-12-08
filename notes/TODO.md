@@ -1,5 +1,7 @@
 # TODO — what is still open
 
+> **▶ The linear plan is now `notes/PLAN.md` (2026-12-06).** It puts every open item from this file, the author checklist, the content plan and this week's notes in one order: release blockers → phone tests → Hmong checks → recording → modules → content → tech debt. **Work from PLAN.md.** This file stays as the detailed record that PLAN.md links into. Tick items in PLAN.md; tick them here too if you're in here anyway.
+
 - [ ] **Convert the 170 bundled WAVs to mp3 (80.9 MB → ~8 MB).** 104 vowel+tone clips + 11
       consonant redos arrived 2026-10-18 as WAV; 55 older lesson WAVs were already there.
       `node scripts/convert-audio.mjs --write` (needs ffmpeg), then regenerate both maps and

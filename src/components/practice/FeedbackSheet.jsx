@@ -73,7 +73,8 @@ function CompareCard({ label, side, tone }) {
   // Full class strings per tone, so NativeWind sees them.
   const box = tone === 'answer' ? 'border-emerald-500 bg-emerald-50' : tone === 'wrong' ? 'border-red-500 bg-red-50' : 'border-stone-300 bg-cream-50'
   return (
-    <View className={`flex-1 rounded-xl border-2 p-3 items-center ${box}`}>
+    // 2026-12-07: rounded-xl → rounded-md, the card corner (check-theme). Was rounded-xl.
+    <View className={`flex-1 rounded-md border-2 p-3 items-center ${box}`}>
       <Text className="text-xs uppercase tracking-wider text-stone-600 mb-1">{label}</Text>
       <Text className="font-serif text-3xl text-stone-900">{side.text}</Text>
       <Text className="text-sm font-medium text-stone-700 mb-2">{side.tone}</Text>

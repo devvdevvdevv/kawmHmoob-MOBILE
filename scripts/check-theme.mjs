@@ -60,7 +60,12 @@ for (const f of files) {
     }
 
     // ── rounded-md is the app-wide card corner (tailwind.config.js) ───────
-    if (/\brounded-(xl|3xl)\b/.test(L)) bad('radius drift (rounded-md is the card corner)', at, L)
+    // ⚠️ CHIPS ARE EXEMPT — 2026-12-07 (author: "Exempt chips, fix the card"). Word chips and
+    // tiles are meant to read rounder than cards. A chip = a line with `style={TILE}` (the
+    // builder/translate/word-build tiles) or a small pill padding (px-3/px-4 with py-1.5…2.5).
+    // Was: if (/\brounded-(xl|3xl)\b/.test(L)) bad(…)
+    const isChip = /style=\{TILE\}/.test(L) || /\bpx-[34]\b[^'"`]*\bpy-(1\.5|2|2\.5)\b/.test(L)
+    if (/\brounded-(xl|3xl)\b/.test(L) && !isChip) bad('radius drift (rounded-md is the card corner)', at, L)
 
     // ── The palette is the palette ────────────────────────────────────────
     if (/(bg|text|border)-(white|black|gray|slate|zinc|neutral|amber|yellow|indigo|purple|pink|teal|cyan|sky|violet|fuchsia|rose)-|(\bbg-white\b|\bbg-black\b)/.test(L)) {

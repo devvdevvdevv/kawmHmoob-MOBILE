@@ -121,80 +121,80 @@ const A = {
   // generate-audio-map.js now bundles both extensions. They are ~10x the size of
   // an equivalent .mp3; converting them and re-running that script is the
   // cheapest bundle win available, and changes nothing but these paths.
-  kojNyobZoo: '/assets/audio/lessons/greetings/koj-nyob-zoo.wav',
-  zooSiab: '/assets/audio/lessons/greetings/zoo-siab.wav',
-  ntsib: '/assets/audio/lessons/greetings/ntsib.wav',
-  zooSiabNtsibKoj: '/assets/audio/lessons/greetings/zoo-siab-ntsib-koj.wav',
+  kojNyobZoo: '/assets/audio/lessons/greetings/koj-nyob-zoo.mp3',
+  zooSiab: '/assets/audio/lessons/greetings/zoo-siab.mp3',
+  ntsib: '/assets/audio/lessons/greetings/ntsib.mp3',
+  zooSiabNtsibKoj: '/assets/audio/lessons/greetings/zoo-siab-ntsib-koj.mp3',
 
   // farewells
-  saib: '/assets/audio/lessons/farewells/saib.wav',
-  xyuas: '/assets/audio/lessons/farewells/xyuas.wav',
-  saibXyuas: '/assets/audio/lessons/farewells/saib-xyuas.wav',
-  pom: '/assets/audio/lessons/farewells/pom.wav',
-  sai: '/assets/audio/lessons/farewells/sai.wav',
-  pomKojSaiSaiNo: '/assets/audio/lessons/farewells/pom-koj-sai-sai-no.wav',
+  saib: '/assets/audio/lessons/farewells/saib.mp3',
+  xyuas: '/assets/audio/lessons/farewells/xyuas.mp3',
+  saibXyuas: '/assets/audio/lessons/farewells/saib-xyuas.mp3',
+  pom: '/assets/audio/lessons/farewells/pom.mp3',
+  sai: '/assets/audio/lessons/farewells/sai.mp3',
+  pomKojSaiSaiNo: '/assets/audio/lessons/farewells/pom-koj-sai-sai-no.mp3',
 
   // politeness
-  uaTsaugNtau: '/assets/audio/lessons/politeness/ua-tsaug-ntau.wav',
-  thov: '/assets/audio/lessons/politeness/thov.wav',
-  txim: '/assets/audio/lessons/politeness/txim.wav',
-  thovTxim: '/assets/audio/lessons/politeness/thov-txim.wav',
-  tsis: '/assets/audio/lessons/politeness/tsis.wav',
-  liCas: '/assets/audio/lessons/politeness/li-cas.wav',
-  tsisUaLiCas: '/assets/audio/lessons/politeness/tsis-ua-li-cas.wav',
-  txausSiab: '/assets/audio/lessons/politeness/txaus-siab.wav',
-  heev: '/assets/audio/lessons/politeness/heev.wav',
-  kuvTxausSiabHeev: '/assets/audio/lessons/politeness/kuv-txaus-siab-heev.wav',
-  muaj: '/assets/audio/lessons/politeness/muaj.wav',
-  teebMeem: '/assets/audio/lessons/politeness/teeb-meem.wav',
-  tsisMuajTeebMeem: '/assets/audio/lessons/politeness/tsis-muaj-teeb-meem.wav',
+  uaTsaugNtau: '/assets/audio/lessons/politeness/ua-tsaug-ntau.mp3',
+  thov: '/assets/audio/lessons/politeness/thov.mp3',
+  txim: '/assets/audio/lessons/politeness/txim.mp3',
+  thovTxim: '/assets/audio/lessons/politeness/thov-txim.mp3',
+  tsis: '/assets/audio/lessons/politeness/tsis.mp3',
+  liCas: '/assets/audio/lessons/politeness/li-cas.mp3',
+  tsisUaLiCas: '/assets/audio/lessons/politeness/tsis-ua-li-cas.mp3',
+  txausSiab: '/assets/audio/lessons/politeness/txaus-siab.mp3',
+  heev: '/assets/audio/lessons/politeness/heev.mp3',
+  kuvTxausSiabHeev: '/assets/audio/lessons/politeness/kuv-txaus-siab-heev.mp3',
+  muaj: '/assets/audio/lessons/politeness/muaj.mp3',
+  teebMeem: '/assets/audio/lessons/politeness/teeb-meem.mp3',
+  tsisMuajTeebMeem: '/assets/audio/lessons/politeness/tsis-muaj-teeb-meem.mp3',
 
   // price-how-much — recorded 2026-09-12
-  kim: '/assets/audio/lessons/price-how-much/kim.wav',
-  npaum: '/assets/audio/lessons/price-how-much/npaum.wav',
-  kimNpaumLiCas: '/assets/audio/lessons/price-how-much/kim-npaum-li-cas.wav',
-  pesTsawg: '/assets/audio/lessons/price-how-much/pes-tsawg.wav',
-  yogPesTsawg: '/assets/audio/lessons/price-how-much/yog-pes-tsawg.wav',
-  nqi: '/assets/audio/lessons/price-how-much/nqi.wav',
-  nqiPesTsawg: '/assets/audio/lessons/price-how-much/nqi-pes-tsawg.wav',
-  tusNqiYogLiCas: '/assets/audio/lessons/price-how-much/tus-nqi-yog-li-cas.wav',
-  qhovNo: '/assets/audio/lessons/price-how-much/qhov-no.wav',
-  qhovNoYogPesTsawg: '/assets/audio/lessons/price-how-much/qhov-no-yog-pes-tsawg.wav',
+  kim: '/assets/audio/lessons/price-how-much/kim.mp3',
+  npaum: '/assets/audio/lessons/price-how-much/npaum.mp3',
+  kimNpaumLiCas: '/assets/audio/lessons/price-how-much/kim-npaum-li-cas.mp3',
+  pesTsawg: '/assets/audio/lessons/price-how-much/pes-tsawg.mp3',
+  yogPesTsawg: '/assets/audio/lessons/price-how-much/yog-pes-tsawg.mp3',
+  nqi: '/assets/audio/lessons/price-how-much/nqi.mp3',
+  nqiPesTsawg: '/assets/audio/lessons/price-how-much/nqi-pes-tsawg.mp3',
+  tusNqiYogLiCas: '/assets/audio/lessons/price-how-much/tus-nqi-yog-li-cas.mp3',
+  qhovNo: '/assets/audio/lessons/price-how-much/qhov-no.mp3',
+  qhovNoYogPesTsawg: '/assets/audio/lessons/price-how-much/qhov-no-yog-pes-tsawg.mp3',
 
   // price-too-much — recorded 2026-09-12
-  nyiaj: '/assets/audio/lessons/price-too-much/nyiaj.wav',
-  tsawg: '/assets/audio/lessons/price-too-much/tsawg.wav',
+  nyiaj: '/assets/audio/lessons/price-too-much/nyiaj.mp3',
+  tsawg: '/assets/audio/lessons/price-too-much/tsawg.mp3',
   // ⚠️ THE FILE WAS NAMED "KuvMuajTsawgXwb" — no `nyiaj`. The lesson teaches
   // "Kuv muaj nyiaj tsawg xwb." (I only have a little MONEY). Either the take
   // drops the word or the filename is shorthand, and only a listener can say.
   // Wired to the lesson's sentence; if the clip really omits `nyiaj`, the
   // sentence is what should change, not this path.
-  kuvMuajNyiajTsawgXwb: '/assets/audio/lessons/price-too-much/kuv-muaj-nyiaj-tsawg-xwb.wav',
-  puas: '/assets/audio/lessons/price-too-much/puas.wav',
-  luvNqi: '/assets/audio/lessons/price-too-much/luv-nqi.wav',
-  kojPuasMuajLuvNqi: '/assets/audio/lessons/price-too-much/koj-puas-muaj-luv-nqi.wav',
-  pheejYig: '/assets/audio/lessons/price-too-much/pheej-yig.wav',
-  kojPuasUaPheejYigDuaTau: '/assets/audio/lessons/price-too-much/koj-puas-ua-pheej-yig-dua-tau.wav',
-  qhovNoKimHeev: '/assets/audio/lessons/price-too-much/qhov-no-kim-heev.wav',
-  txoNqi: '/assets/audio/lessons/price-too-much/txo-nqi.wav',
-  yogKojTxoNqiKuvYuav: '/assets/audio/lessons/price-too-much/yog-koj-txo-nqi-kuv-yuav.wav',
+  kuvMuajNyiajTsawgXwb: '/assets/audio/lessons/price-too-much/kuv-muaj-nyiaj-tsawg-xwb.mp3',
+  puas: '/assets/audio/lessons/price-too-much/puas.mp3',
+  luvNqi: '/assets/audio/lessons/price-too-much/luv-nqi.mp3',
+  kojPuasMuajLuvNqi: '/assets/audio/lessons/price-too-much/koj-puas-muaj-luv-nqi.mp3',
+  pheejYig: '/assets/audio/lessons/price-too-much/pheej-yig.mp3',
+  kojPuasUaPheejYigDuaTau: '/assets/audio/lessons/price-too-much/koj-puas-ua-pheej-yig-dua-tau.mp3',
+  qhovNoKimHeev: '/assets/audio/lessons/price-too-much/qhov-no-kim-heev.mp3',
+  txoNqi: '/assets/audio/lessons/price-too-much/txo-nqi.mp3',
+  yogKojTxoNqiKuvYuav: '/assets/audio/lessons/price-too-much/yog-koj-txo-nqi-kuv-yuav.mp3',
 
   // price-numbers — recorded 2026-09-12
-  duasLas: '/assets/audio/lessons/price-numbers/duas-las.wav',
-  xees: '/assets/audio/lessons/price-numbers/xees.wav',
-  muag: '/assets/audio/lessons/price-numbers/muag.wav',
-  txais: '/assets/audio/lessons/price-numbers/txais.wav',
-  tshev: '/assets/audio/lessons/price-numbers/tshev.wav',
+  duasLas: '/assets/audio/lessons/price-numbers/duas-las.mp3',
+  xees: '/assets/audio/lessons/price-numbers/xees.mp3',
+  muag: '/assets/audio/lessons/price-numbers/muag.mp3',
+  txais: '/assets/audio/lessons/price-numbers/txais.mp3',
+  tshev: '/assets/audio/lessons/price-numbers/tshev.mp3',
   // ⚠️ THE FILENAME SAID "Duaslaux", the word file says "Duaslas", and the
   // lesson teaches "duas las". Three spellings of the same thing inside one
   // recording session. Wired to the lesson's wording; a listener has to settle
   // which is right, and the whole `duas las / tsib caum / xees` set is already
   // flagged as unverified in this lesson's header.
-  kuvMuajIbPuasDuasLasThiabTsibCaumXees: '/assets/audio/lessons/price-numbers/kuv-muaj-ib-puas-duas-las-thiab-tsib-caum-xees.wav',
-  kuvMuajNyiajNtauDua: '/assets/audio/lessons/price-numbers/kuv-muaj-nyiaj-ntau-dua.wav',
-  kuvMuagYamNoRauTsibDuasLas: '/assets/audio/lessons/price-numbers/kuv-muag-yam-no-rau-tsib-duas-las.wav',
-  kuvTsisMuajNyiaj: '/assets/audio/lessons/price-numbers/kuv-tsis-muaj-nyiaj.wav',
-  kojPuasTxaisTshevLosYogNyiajNawb: '/assets/audio/lessons/price-numbers/koj-puas-txais-tshev-los-yog-nyiaj-nawb.wav',
+  kuvMuajIbPuasDuasLasThiabTsibCaumXees: '/assets/audio/lessons/price-numbers/kuv-muaj-ib-puas-duas-las-thiab-tsib-caum-xees.mp3',
+  kuvMuajNyiajNtauDua: '/assets/audio/lessons/price-numbers/kuv-muaj-nyiaj-ntau-dua.mp3',
+  kuvMuagYamNoRauTsibDuasLas: '/assets/audio/lessons/price-numbers/kuv-muag-yam-no-rau-tsib-duas-las.mp3',
+  kuvTsisMuajNyiaj: '/assets/audio/lessons/price-numbers/kuv-tsis-muaj-nyiaj.mp3',
+  kojPuasTxaisTshevLosYogNyiajNawb: '/assets/audio/lessons/price-numbers/koj-puas-txais-tshev-los-yog-nyiaj-nawb.mp3',
 }
 
 // ════════════════════════════════════════════════════════════════════════════

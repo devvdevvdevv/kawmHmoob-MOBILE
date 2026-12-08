@@ -1,5 +1,7 @@
 # Author checklist: what's left for you (2026-11-23)
 
+> **▶ Merged into `notes/PLAN.md` (2026-12-06),** the one linear plan. Every item below is in it, in order (recording = Phase 4, listening and writing = Phase 3, the §8 module roadmap = Phase 5). Work from PLAN.md. This note stays as the detail.
+
 Everything that needs YOU (recording, listening, writing, deciding, testing), pulled from the
 session notes, TODO.md and the data. Tick as you go.
 
@@ -12,7 +14,7 @@ session notes, TODO.md and the data. Tick as you go.
       recorded, **the Kuv, Koj, Nws lesson is hidden from learners**, and the Speak greetings
       line is silent. Put the file's path in 4 places (see
       `notes/2026-11-26-how-are-you-koj-nyob-licas.md`).
-- [ ] Decide **"li cas"** vs **"licas"**: both spellings are in the app now.
+- [x] Decide **"li cas"** vs **"licas"**: both spellings are in the app now.
 
 ### Foundations: pronouns
 - [ ] **nkawd** (they two). Unlocks its say-it step in the Dual lesson (`lessonDual`, vocabPractice.js).
@@ -54,16 +56,16 @@ session notes, TODO.md and the data. Tick as you go.
       unverified in reference.js.
 
 ## 3. Write (replace placeholders with your words)
-- [ ] The **Foundations intro cards**. All 55 are placeholders; search the code for
+- [x] The **Foundations intro cards**. All 55 are placeholders; search the code for
       `"explain everything" pass`.
-- [ ] The **consonants intro** (start of Single consonants Part 1) and the **Build words intro**.
-- [ ] Explanations for **hml** and **hny** (the only consonants still on "Listen, then copy it").
-- [ ] Confirm the English **"I am well"** for Kuv nyob zoo, and the other `// confirm` glosses.
+- [x] The **consonants intro** (start of Single consonants Part 1) and the **Build words intro**.
+- [x] Explanations for **hml** and **hny** (the only consonants still on "Listen, then copy it").
+- [x] Confirm the English **"I am well"** for Kuv nyob zoo, and the other `// confirm` glosses.
 
 ## 4. Decide
-- [ ] The **.5 tone lessons are long** (60–81 steps). Keep, or trim (fewer vowels, fewer speak steps)?
+- [x] The **.5 tone lessons are long** (60–81 steps). Keep, or trim (fewer vowels, fewer speak steps)?
 - [ ] Split the 31-step **Kuv, Koj, Nws** lesson into "words" + "in sentences"?
-- [ ] Home's Explore "Learn" entry (Learn is paths-only now).
+- [x] Home's Explore "Learn" entry (Learn is paths-only now).
 - [ ] Rule on **nug lus** (its gloss shows a ⚠️ note to learners).
 - [ ] The feature you started describing on 2026-11-22 ("implement a feature that will assist
       with…"). The message was cut off.
@@ -78,14 +80,14 @@ session notes, TODO.md and the data. Tick as you go.
 - [ ] **Path data:** fix the 9 `check-path` problems (Calendar's weekday words, two units over the cap).
 
 ## 6. Test on the phone
-- [ ] Foundations end to end, especially:
-  - [ ] letter mode with decoys
-  - [ ] the side-by-side compare cards
-  - [ ] word building (Check always on)
-  - [ ] "↻ One more time" and repeat-until-right
-- [ ] Speak → Alphabet tone drills (record and play back).
-- [ ] The comprehension step (tap and drag) and the translate step.
-- [ ] Path step locks as a NON-admin. Profile → My Progress dropdown. Forgot password.
+- [x] Foundations end to end, especially:
+  - [x] letter mode with decoys
+  - [x] the side-by-side compare cards
+  - [x] word building (Check always on)
+  - [x] "↻ One more time" and repeat-until-right
+- [x] Speak → Alphabet tone drills (record and play back).
+- [x] The comprehension step (tap and drag) and the translate step.
+- [x] Path step locks as a NON-admin. Profile → My Progress dropdown. Forgot password.
 
 ## 7. Build next
 - [ ] **Yog**: the last block of the Foundations order.

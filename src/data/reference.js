@@ -57,30 +57,30 @@ export const consonants = [
   // no audioFemale (every OTHER letter below) just falls back to `audio`.
   // ⚠️ MALE `ch` RE-RECORDED 2026-10-25 — `ch-redo-2.wav` replaces `Ch-redo.wav`.
   // The old take is still in assets/ and still bundled. RESTORE by swapping the
-  // `audio` path back to '/assets/audio/consonants/double-consonants/Ch-redo.wav'.
-  { letter: 'ch', sound: 'ch', audio: '/assets/audio/consonants/double-consonants/ch-redo-2.wav', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ch.wav' },
+  // `audio` path back to '/assets/audio/consonants/double-consonants/Ch-redo.mp3'.
+  { letter: 'ch', sound: 'ch', audio: '/assets/audio/consonants/double-consonants/ch-redo-2.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ch.mp3' },
   { letter: 'd', sound: 'd', audio: '/assets/audio/consonants/single-consonants/single-consonant-d.mp3' },
-  { letter: 'dh', sound: 'd-h', audio: '/assets/audio/consonants/double-consonants/dh-redo.wav', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-dh.wav' },
+  { letter: 'dh', sound: 'd-h', audio: '/assets/audio/consonants/double-consonants/dh-redo.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-dh.mp3' },
   { letter: 'f', sound: 'f', audio: '/assets/audio/consonants/single-consonants/single-consonant-f.mp3' },
   { letter: 'h', sound: 'h', audio: '/assets/audio/consonants/single-consonants/single-consonant-h.mp3' },
-  { letter: 'hl', sound: 'voiceless l', audio: '/assets/audio/consonants/double-consonants/double-consonant-hl.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-hl.wav' },
+  { letter: 'hl', sound: 'voiceless l', audio: '/assets/audio/consonants/double-consonants/double-consonant-hl.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-hl.mp3' },
   // ⚠️ NO audioFemale — Emily's set does not include 'hm'. Falls back to `audio`.
   { letter: 'hm', sound: 'voiceless m', audio: '/assets/audio/consonants/double-consonants/double-consonant-hm.mp3' },
-  { letter: 'hn', sound: 'voiceless n', audio: '/assets/audio/consonants/double-consonants/double-consonant-hn.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-hn.wav' },
+  { letter: 'hn', sound: 'voiceless n', audio: '/assets/audio/consonants/double-consonants/double-consonant-hn.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-hn.mp3' },
   { letter: 'k', sound: 'k', audio: '/assets/audio/consonants/single-consonants/single-consonant-k.mp3' },
-  { letter: 'kh', sound: 'k-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-kh.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-kh.wav' },
+  { letter: 'kh', sound: 'k-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-kh.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-kh.mp3' },
   // ⚠️ ML AND NK ADDED 2026-10-24, with nr — the author's full inventory lists 22
   // doubles and this list had 19. Their male recordings (the author's own redos)
   // arrived 2026-10-25; until then `audio` pointed at Emily's clip too.
-  { letter: 'ml', sound: 'ml', audio: '/assets/audio/consonants/double-consonants/ml-redo.wav', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ml.wav' },
+  { letter: 'ml', sound: 'ml', audio: '/assets/audio/consonants/double-consonants/ml-redo.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ml.mp3' },
   { letter: 'l', sound: 'l', audio: '/assets/audio/consonants/single-consonants/single-consonant-l.mp3' },
   { letter: 'm', sound: 'm', audio: '/assets/audio/consonants/single-consonants/single-consonant-m.mp3' },
   { letter: 'n', sound: 'n', audio: '/assets/audio/consonants/single-consonants/single-consonant-n.mp3' },
-  { letter: 'nc', sound: 'nj', audio: '/assets/audio/consonants/double-consonants/double-consonant-nc.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nc.wav' },
+  { letter: 'nc', sound: 'nj', audio: '/assets/audio/consonants/double-consonants/double-consonant-nc.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nc.mp3' },
   // `sound: 'ng-g'` — the velar partner of nq's 'ng-g (uvular)'.
-  { letter: 'nk', sound: 'ng-g', audio: '/assets/audio/consonants/double-consonants/nk-redo.wav', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nk.wav' },
-  { letter: 'np', sound: 'mb', audio: '/assets/audio/consonants/double-consonants/double-consonant-np.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-np.wav' },
-  { letter: 'nq', sound: 'ng-g (uvular)', audio: '/assets/audio/consonants/double-consonants/double-consonant-nq.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nq.wav' },
+  { letter: 'nk', sound: 'ng-g', audio: '/assets/audio/consonants/double-consonants/nk-redo.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nk.mp3' },
+  { letter: 'np', sound: 'mb', audio: '/assets/audio/consonants/double-consonants/double-consonant-np.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-np.mp3' },
+  { letter: 'nq', sound: 'ng-g (uvular)', audio: '/assets/audio/consonants/double-consonants/double-consonant-nq.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nq.mp3' },
   // ⚠️ NR ADDED 2026-10-24 (author: "add it in"). It was missing from this list
   // while the triple `nrh` was here and typingDrill.js already hand-added `nr`
   // as an onset (`nrog`, `nruab`) — an omission, not a ruling.
@@ -92,52 +92,52 @@ export const consonants = [
   //
   // `sound: 'ndr'` follows the row's own pattern: r is 'tr', and the
   // prenasalised forms here add the nasal and voice it (nt → 'nd', np → 'mb').
-  { letter: 'nr', sound: 'ndr', audio: '/assets/audio/consonants/double-consonants/nr-redo.wav', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nr.wav' },
-  { letter: 'nt', sound: 'nd', audio: '/assets/audio/consonants/double-consonants/double-consonant-nt.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nt.wav' },
+  { letter: 'nr', sound: 'ndr', audio: '/assets/audio/consonants/double-consonants/nr-redo.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nr.mp3' },
+  { letter: 'nt', sound: 'nd', audio: '/assets/audio/consonants/double-consonants/double-consonant-nt.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-nt.mp3' },
 
-  { letter: 'ny', sound: 'ny', audio: '/assets/audio/consonants/double-consonants/double-consonant-ny.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ny.wav' },
-  { letter: 'p', sound: 'p', audio: '/assets/audio/consonants/single-consonants/p-redo.wav' },
-  { letter: 'ph', sound: 'p-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-ph.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ph.wav' },
-  { letter: 'pl', sound: 'pl', audio: '/assets/audio/consonants/double-consonants/double-consonant-pl.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-pl.wav' },
+  { letter: 'ny', sound: 'ny', audio: '/assets/audio/consonants/double-consonants/double-consonant-ny.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ny.mp3' },
+  { letter: 'p', sound: 'p', audio: '/assets/audio/consonants/single-consonants/p-redo.mp3' },
+  { letter: 'ph', sound: 'p-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-ph.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ph.mp3' },
+  { letter: 'pl', sound: 'pl', audio: '/assets/audio/consonants/double-consonants/double-consonant-pl.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-pl.mp3' },
   { letter: 'q', sound: 'k (uvular)', audio: '/assets/audio/consonants/single-consonants/single-consonant-q.mp3' },
-  { letter: 'qh', sound: 'q-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-qh.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-qh.wav' },
-  { letter: 'r', sound: 'tr', audio: '/assets/audio/consonants/single-consonants/R-redo.wav' },
-  { letter: 'rh', sound: 'tr-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-rh.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-rh.wav' },
+  { letter: 'qh', sound: 'q-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-qh.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-qh.mp3' },
+  { letter: 'r', sound: 'tr', audio: '/assets/audio/consonants/single-consonants/R-redo.mp3' },
+  { letter: 'rh', sound: 'tr-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-rh.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-rh.mp3' },
   { letter: 's', sound: 'sh', audio: '/assets/audio/consonants/single-consonants/single-consonant-s.mp3' },
   { letter: 't', sound: 't', audio: '/assets/audio/consonants/single-consonants/single-consonant-t.mp3' },
-  { letter: 'th', sound: 't-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-th.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-th.wav' },
-  { letter: 'ts', sound: 'ts', audio: '/assets/audio/consonants/double-consonants/double-consonant-ts.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ts.wav' },
+  { letter: 'th', sound: 't-h', audio: '/assets/audio/consonants/double-consonants/double-consonant-th.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-th.mp3' },
+  { letter: 'ts', sound: 'ts', audio: '/assets/audio/consonants/double-consonants/double-consonant-ts.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-ts.mp3' },
 
-  { letter: 'tx', sound: 'ts (English)', audio: '/assets/audio/consonants/double-consonants/double-consonant-tx.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-tx.wav' },
+  { letter: 'tx', sound: 'ts (English)', audio: '/assets/audio/consonants/double-consonants/double-consonant-tx.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-tx.mp3' },
 
   { letter: 'v', sound: 'v', audio: '/assets/audio/consonants/single-consonants/single-consonant-v.mp3' },
-  { letter: 'x', sound: 's', audio: '/assets/audio/consonants/single-consonants/x-consonant-redo.wav' },
-  { letter: 'xy', sound: 'sh-y', audio: '/assets/audio/consonants/double-consonants/double-consonant-xy.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-xy.wav' },
+  { letter: 'x', sound: 's', audio: '/assets/audio/consonants/single-consonants/x-consonant-redo.mp3' },
+  { letter: 'xy', sound: 'sh-y', audio: '/assets/audio/consonants/double-consonants/double-consonant-xy.mp3', audioFemale: '/assets/audio/consonants/double-consonants/female/emily-xy.mp3' },
   { letter: 'y', sound: 'y', audio: '/assets/audio/consonants/single-consonants/single-consonant-y.mp3' },
   { letter: 'z', sound: 'zh', audio: '/assets/audio/consonants/single-consonants/single-consonant-z.mp3' },
   // Triple consonants (3 letters, one sound). Sound column left blank — these
   // are learned by ear; the full set matches the Triple Consonants lesson.
   // (nts, ntx, tsh, txh already appear above with sounds.)
   
-  { letter: 'hml', sound: 'hml', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-hml.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-hml.wav' },
-  { letter: 'hny', sound: 'hny', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-hny.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-hny.wav' },
-  { letter: 'nch', sound: 'nch', audio: '/assets/audio/consonants/triple-consonants/Nch-redo.wav', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nch.wav' },
-  { letter: 'nkh', sound: 'nkh', audio: '/assets/audio/consonants/triple-consonants/Nkh-redo.wav', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nkh.wav' },
-  { letter: 'nph', sound: 'nph', audio: '/assets/audio/consonants/triple-consonants/Nph.wav', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nph.wav' },
-  { letter: 'npl', sound: 'npl', audio: '/assets/audio/consonants/triple-consonants/Npl.wav', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-npl.wav' },
+  { letter: 'hml', sound: 'hml', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-hml.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-hml.mp3' },
+  { letter: 'hny', sound: 'hny', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-hny.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-hny.mp3' },
+  { letter: 'nch', sound: 'nch', audio: '/assets/audio/consonants/triple-consonants/Nch-redo.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nch.mp3' },
+  { letter: 'nkh', sound: 'nkh', audio: '/assets/audio/consonants/triple-consonants/Nkh-redo.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nkh.mp3' },
+  { letter: 'nph', sound: 'nph', audio: '/assets/audio/consonants/triple-consonants/Nph.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nph.mp3' },
+  { letter: 'npl', sound: 'npl', audio: '/assets/audio/consonants/triple-consonants/Npl.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-npl.mp3' },
   { letter: 'nqh', sound: 'nqh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nqh.mp3' },
-  { letter: 'nrh', sound: 'nrh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nrh.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nrh.wav' },
-  { letter: 'nth', sound: 'nth', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nth.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nth.wav' },
-  { letter: 'nts', sound: 'ndz', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nts.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nts.wav' },
-  { letter: 'ntx', sound: 'ndj', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-ntx.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-ntx.wav' },
-  { letter: 'txh', sound: 'tx-h', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-txh.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-txh.wav' },
-  { letter: 'tsh', sound: 'tsh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-tsh.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-tsh.wav' },
+  { letter: 'nrh', sound: 'nrh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nrh.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nrh.mp3' },
+  { letter: 'nth', sound: 'nth', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nth.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nth.mp3' },
+  { letter: 'nts', sound: 'ndz', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nts.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-nts.mp3' },
+  { letter: 'ntx', sound: 'ndj', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-ntx.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-ntx.mp3' },
+  { letter: 'txh', sound: 'tx-h', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-txh.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-txh.mp3' },
+  { letter: 'tsh', sound: 'tsh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-tsh.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-tsh.mp3' },
   
-  { letter: 'plh', sound: 'plh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-plh.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-plh.wav' },
+  { letter: 'plh', sound: 'plh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-plh.mp3', audioFemale: '/assets/audio/consonants/triple-consonants/female/emily-plh.mp3' },
   // Quadruple consonants (4 letters, one sound) — the whole set in White Hmong.
-  { letter: 'nplh', sound: 'nplh', audio: '/assets/audio/consonants/quad-consonants/Nplh.wav', audioFemale: '/assets/audio/consonants/quad-consonants/female/emily-nplh.wav' },
-  { letter: 'ntsh', sound: 'ntsh', audio: '/assets/audio/consonants/quad-consonants/Ntsh.wav', audioFemale: '/assets/audio/consonants/quad-consonants/female/emily-ntsh.wav' },
-  { letter: 'ntxh', sound: 'ntxh' ,  audio: '/assets/audio/consonants/quad-consonants/quad-consonants-ntxh.mp3', audioFemale: '/assets/audio/consonants/quad-consonants/female/emily-ntxh.wav' },
+  { letter: 'nplh', sound: 'nplh', audio: '/assets/audio/consonants/quad-consonants/Nplh.mp3', audioFemale: '/assets/audio/consonants/quad-consonants/female/emily-nplh.mp3' },
+  { letter: 'ntsh', sound: 'ntsh', audio: '/assets/audio/consonants/quad-consonants/Ntsh.mp3', audioFemale: '/assets/audio/consonants/quad-consonants/female/emily-ntsh.mp3' },
+  { letter: 'ntxh', sound: 'ntxh' ,  audio: '/assets/audio/consonants/quad-consonants/quad-consonants-ntxh.mp3', audioFemale: '/assets/audio/consonants/quad-consonants/female/emily-ntxh.mp3' },
 ]
 
 // Consonants grouped by cluster length, for the categorized Reference view.
@@ -153,8 +153,8 @@ export const consonantGroups = [
   .filter((g) => g.items.length > 0)
 
 export const doubleConsonants = [
-  { letter: 'Ch', audio: '/assets/audio/consonants/double-consonants/Ch-redo.wav', exampleWord: 'Chiaj' },
-  { letter: 'Dh', audio: '/assets/audio/consonants/double-consonants/dh-redo.wav', exampleWord: '' },
+  { letter: 'Ch', audio: '/assets/audio/consonants/double-consonants/Ch-redo.mp3', exampleWord: 'Chiaj' },
+  { letter: 'Dh', audio: '/assets/audio/consonants/double-consonants/dh-redo.mp3', exampleWord: '' },
   { letter: 'Dl', audio: '/assets/audio/consonants/double-consonants/double-consonant-dl.mp3', exampleWord: '' },
   { letter: 'Hl', audio: '/assets/audio/consonants/double-consonants/double-consonant-hl.mp3', exampleWord: '' },
   { letter: 'Hm', audio: '/assets/audio/consonants/double-consonants/double-consonant-hm.mp3', exampleWord: '' },
@@ -181,10 +181,10 @@ export const doubleConsonants = [
 export const tripleConsonants = [
   { letter: 'Hml', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-hml.mp3', exampleWord: '' },
   { letter: 'Hny', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-hny.mp3', exampleWord: '' },
-  { letter: 'Nch', audio: '/assets/audio/consonants/triple-consonants/Nch-redo.wav', exampleWord: '' },
-  { letter: 'Nkh', audio: '/assets/audio/consonants/triple-consonants/Nkh-redo.wav', exampleWord: '' },
-  { letter: 'Nph', audio: '/assets/audio/consonants/triple-consonants/Nph.wav', exampleWord: '' },
-  { letter: 'Npl', audio: '/assets/audio/consonants/triple-consonants/Npl.wav', exampleWord: '' },
+  { letter: 'Nch', audio: '/assets/audio/consonants/triple-consonants/Nch-redo.mp3', exampleWord: '' },
+  { letter: 'Nkh', audio: '/assets/audio/consonants/triple-consonants/Nkh-redo.mp3', exampleWord: '' },
+  { letter: 'Nph', audio: '/assets/audio/consonants/triple-consonants/Nph.mp3', exampleWord: '' },
+  { letter: 'Npl', audio: '/assets/audio/consonants/triple-consonants/Npl.mp3', exampleWord: '' },
   { letter: 'Nqh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nqh.mp3', exampleWord: '' },
   { letter: 'Nrh', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nrh.mp3', exampleWord: '' },
   { letter: 'Nth', audio: '/assets/audio/consonants/triple-consonants/triple-consonants-nth.mp3', exampleWord: '' },
@@ -195,7 +195,7 @@ export const vowels = [
   { letter: 'a', sound: 'ah', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-a.mp3' },
   { letter: 'e', sound: 'eh', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-e.mp3' },
   { letter: 'i', sound: 'ee', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-i.mp3' },
-  { letter: 'o', sound: 'aw', audio: '/assets/audio/vowels + tones/o-tone/o-notone.wav' },  // ⚠️ see the note at the top of this file: the old single-vowel 'o' clip was wrong
+  { letter: 'o', sound: 'aw', audio: '/assets/audio/vowels + tones/o-tone/o-notone.mp3' },  // ⚠️ see the note at the top of this file: the old single-vowel 'o' clip was wrong
   { letter: 'u', sound: 'oo', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-u.mp3' },
   { letter: 'w', sound: 'uh (schwa)', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-w.mp3' },
   // ⚠️ COMMENTED OUT 2026-09-28 — the author: "aa" is Green Hmong, not Hmoob Dawb. TO RESTORE: uncomment.
@@ -242,7 +242,7 @@ export const singleVowels = [
   { letter: 'a', sound: 'ah', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-a.mp3' },
   { letter: 'e', sound: 'eh', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-e.mp3' },
   { letter: 'i', sound: 'ee', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-i.mp3' },
-  { letter: 'o', sound: 'aw', audio: '/assets/audio/vowels + tones/o-tone/o-notone.wav' },  // ⚠️ see the note at the top of this file: the old single-vowel 'o' clip was wrong
+  { letter: 'o', sound: 'aw', audio: '/assets/audio/vowels + tones/o-tone/o-notone.mp3' },  // ⚠️ see the note at the top of this file: the old single-vowel 'o' clip was wrong
   { letter: 'u', sound: 'oo', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-u.mp3' },
   { letter: 'w', sound: 'uh (schwa)', audio: '/assets/audio/vowels/single-vowels/hmong-single-vowels-w.mp3' },
 ].map((v) => ({ ...v, audioFemale: VOWEL_TONE_AUDIO_FEMALE[v.letter] })) // Emily, 2026-10-25 — same rule as `vowels` above; the vowel lessons read this list
