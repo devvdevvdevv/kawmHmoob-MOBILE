@@ -2,7 +2,9 @@
 
 > **▶ The linear plan is now `notes/PLAN.md` (2026-12-06).** It puts every open item from this file, the author checklist, the content plan and this week's notes in one order: release blockers → phone tests → Hmong checks → recording → modules → content → tech debt. **Work from PLAN.md.** This file stays as the detailed record that PLAN.md links into. Tick items in PLAN.md; tick them here too if you're in here anyway.
 
-- [ ] **Convert the 170 bundled WAVs to mp3 (80.9 MB → ~8 MB).** 104 vowel+tone clips + 11
+- [x] ✅ **DONE 2026-12-06:** bundle 117 → 16.7 MB, 0 WAVs left in `assets/` (re-checked 2026-12-09),
+      masters in `audio-masters/`. → notes/2026-12-06-audio-wav-to-mp3.md. Original entry:
+      **Convert the 170 bundled WAVs to mp3 (80.9 MB → ~8 MB).** 104 vowel+tone clips + 11
       consonant redos arrived 2026-10-18 as WAV; 55 older lesson WAVs were already there.
       `node scripts/convert-audio.mjs --write` (needs ffmpeg), then regenerate both maps and
       MOVE THE MASTERS OUT of assets/audio. ⚠️ `--check` is the release guard — run it before
@@ -16,7 +18,8 @@
         (instructions in vocabPractice.js, `lessonSingular`).
       - Section name: "First person pronouns" (as asked) but Koj/Nws aren't first person.
         "Singular pronouns"? Your call.
-      - Confirm the English Claude wrote for the 3 sentences (`// confirm` in src/data/vocabPractice.js).
+      - ✅ Confirm the English Claude wrote for the 3 sentences (`// confirm` in src/data/vocabPractice.js).
+        Ticked in the author checklist §3 ("the other `// confirm` glosses").
       - **Comprehension step (2026-11-22):** try chip DRAG on a phone, inside the lesson's scroll.
         If dragging scrolls the page instead, add `.activateAfterLongPress(150)` to the pan in
         ComprehensionStep.jsx. (§10 of the skeleton note.)
@@ -31,18 +34,24 @@
 - [ ] **On-device checks for the 2026-11-22 session** → notes/2026-11-22-practice-polish-and-reorganisation.md
       - The practice **feedback sheet** sits fully above the tab bar, and the page still scrolls behind it.
       - Comprehension **chip contrast** in dark mode.
-      - **Path step locks** as a NON-admin (admins bypass them): Quiz locked until all
+      - ✅ **Path step locks** as a NON-admin (admins bypass them): Quiz locked until all
         flashcards are marked, Sentences until the quiz is passed, Reading until sentences.
+        Tested, ticked in the author checklist §6.
 - [ ] **Decide: Home's Explore "Learn" entry** ("Structured lessons, start to finish"). Since
       2026-11-22 the Learn tab is paths-only, so it's misleading and duplicates "Paths". Comment
       it out or reword it.
-- [ ] **Zong Vang pictures (2026-11-22): rights.**
+- [x] ✅ **Ticked by the author in PLAN.md Phase 1** (cleared or removed). ⚠️ As of 2026-12-09
+      the code still has all 8 clippings in `illustrations` and the comment above them in
+      src/data/stories.js still says "NOT licensed": update that comment to match.
+      Original entry: **Zong Vang pictures (2026-11-22): rights.**
       → notes/2026-11-22-practice-polish-and-reorganisation.md §10c
       - The 8 clippings are Green Bay Press-Gazette pages, credited but NOT licensed. Clear them
         with the paper (USA TODAY Network) before a store build ships them, or remove them from
         `illustrations` in src/data/stories.js (the files can stay).
       - Check on a phone: pictures between paragraphs, tap → full screen, close by ✕ / tap / back.
-- [ ] **`node scripts/check-path.mjs` reports 9 data problems** (seen 2026-11-22, not new):
+- [x] ✅ **DONE 2026-12-07:** check-path passes (Calendar uses the formal weekday ids; Classifiers
+      and Common Nouns cut to 20 with explicit `words` lists). → notes/2026-12-07-release-blockers-cleared.md §1.
+      Original entry: **`node scripts/check-path.mjs` reports 9 data problems** (seen 2026-11-22, not new):
       u-calendar lists the 7 `days-of-week-*` words but its `categories` don't include that set
       (so they silently drop out of the unit), and u-classifiers (24) / u-common-nouns (22) are
       over the 20-word cap. Fix: add the days category to u-calendar; give the other two a
@@ -52,7 +61,9 @@
       - Record more NWS sentences: only "Nws yog" has a recording, so nws has one hear-and-build
         check while koj has ten ("Nws tab tom ua noj.", "Nws yog leej twg?" etc. have `audio: ''`).
       - Split the lesson (31 learner steps) into "words" + "in sentences"? One array move.
-      - Confirm the English "I am well" for Kuv nyob zoo (marked `// confirm`).
+        **Decided yes 2026-12-06**; the split itself is open in PLAN.md Phase 5.
+      - ✅ Confirm the English "I am well" for Kuv nyob zoo (marked `// confirm`). Ticked in the
+        author checklist §3.
 - [ ] **Foundations: finish the author's order** (notes/2026-11-22-practice-polish-and-reorganisation.md §10x).
       Consonants (single → double → triple → quad → review) and the Dual + Plural pronoun
       lessons are built (§10ab). Still to do:
@@ -64,13 +75,16 @@
       - Record more four-letter-consonant words (ntxh / nplh / ntsh). Build words Part 4 has
         only ntshe.
       - Listen to Emily's tone syllables before release, especially aum / ias / um.
-      - Rewrite the PLACEHOLDER intro cards in your own words (all 55 were expanded
-        2026-11-22). Search the code for `"explain everything" pass`.
+      - ✅ Rewrite the PLACEHOLDER intro cards in your own words (all 55 were expanded
+        2026-11-22). Search the code for `"explain everything" pass`. Ticked in the author
+        checklist §3 (the `(PLACEHOLDER)` markers are still in the code comments, 17 of them).
       - Walk the consonant parts on the phone: is the grouping right, and is the
         "sounds like" hint helpful or confusing (e.g. `q` "k (uvular)")?
 - [ ] **The feature you started describing on 2026-11-22** ("next please implement a feature that
       will assist with…"): the message was cut off. Say what it should help with.
-- [ ] **Rule on `nug lus`** ("to ask a question"). Its gloss still carries the note "— ⚠️ check
+- [x] ✅ **DONE 2026-12-06:** the note is gone from the gloss (author: "remove the note"); the
+      old line is commented in place in vocabulary.js. Original entry:
+      **Rule on `nug lus`** ("to ask a question"). Its gloss still carries the note "— ⚠️ check
       the most natural usage for the dialect and context", which LEARNERS SEE. Once ruled, drop
       the note from the gloss (src/data/vocabulary.js, verbs-nug-lus).
 - [x] ~~Comprehension step: punctuation.~~ Done 2026-11-22: chips are stripped of punctuation.
@@ -236,7 +250,9 @@ mistake there gets practised.
       Play production release" below.
 
 ### 3 · Decisions only you can make
-- [ ] **Unverified sentences still reach learners through the path (added
+- [x] ✅ **DECIDED 2026-12-07: the author reviews them before release** (not labelled, not
+      gated). The review itself is open in PLAN.md Phase 1. Original entry:
+      **Unverified sentences still reach learners through the path (added
       2026-11-13).** Path-unit top-ups (`unreviewed: true`) fill You & Me, Time &
       Days, Daily Life and Questions up to a session, flow into mixed review, and
       NO screen labels them. Label them, gate them (those four units lose their
@@ -245,7 +261,9 @@ mistake there gets practised.
 - [ ] **One "next thing" across path, Speak and stories?** The Duolingo mechanic.
       Home's Continue card sequences only the path. A cross-section change — have
       it sketched before anything is built (the 2026-09-25 Paths revert). → notes/2026-11-11-content-inventory-and-draft-review-pipeline.md §4
-- [ ] **Play Console target audience.** Child-directed puts the app in the
+- [x] ✅ **DECIDED 2026-12-06: young adults, 18+, not child-directed.** No Families programme,
+      normal AdMob ads. Detail in PLAN.md Phase 1. Original entry:
+      **Play Console target audience.** Child-directed puts the app in the
       Families programme: stricter ad rules and much lower ad revenue. Decide
       before ads are switched on. → notes/2026-11-13-devibe-pass-ads-and-product-plans.md §2
 - [ ] **AI features: which model, a per-user daily cap, Pro-only?** → notes/2026-11-13-devibe-pass-ads-and-product-plans.md §3a
@@ -342,7 +360,9 @@ mistake there gets practised.
       PaywallGate's card.
 
 ### 6 · Before every release
-- [ ] **Commit first.** 59 files were uncommitted on 2026-11-13.
+- [x] ✅ **Done for this release: the working tree is clean** after commit 1344398 (2026-12-08).
+      Repeat before each release. Original entry:
+      **Commit first.** 59 files were uncommitted on 2026-11-13.
 - [ ] **⚠️ AdMob ships in the next build even with ads OFF (added 2026-11-13).**
       Before uploading: Play Console → "Contains ads", and the advertising ID in
       Data safety, or the release is rejected. Before `ADS_ENABLED = true`:
@@ -355,10 +375,13 @@ mistake there gets practised.
 - [ ] **Bump `app.json` `version` past 1.0.0.** EAS auto-increments `versionCode`
       only, so the store would show 1.0.0 again. Once a release ships, change the
       changelog's October "not yet in a store release" note.
-- [ ] **Run the checks:** `check-vocabulary`, `check-splits`, `check-path`,
+- [x] ✅ **2026-12-07: all 8 pass** (+ `convert-audio --check`, lint, web export).
+      → notes/2026-12-07-release-blockers-cleared.md. **Re-run right before the build.** Original entry:
+      **Run the checks:** `check-vocabulary`, `check-splits`, `check-path`,
       `check-reading`, `check-undefined-refs`, `check-theme`, `check-notes`. All
       must pass.
-- [ ] **Zong Vang:** re-check where the two named men are held, as of the year
+- [x] ✅ **Done for this release** (ticked by the author in PLAN.md Phase 1). Repeat at every
+      release. Original entry: **Zong Vang:** re-check where the two named men are held, as of the year
       (item "RE-CHECK BEFORE EVERY RELEASE" below).
 - [ ] **Play Console:**
   - the Data safety form;
@@ -411,7 +434,10 @@ refers to them.
       If it locks, the fix is to trust the last-known-good entitlement for a
       grace period rather than treating "cannot verify" as "not subscribed".
 
-- [ ] **1112 dictionary entries were written by Claude and are UNREVIEWED.**  <!-- 1077 → 1128 → 1112, all on 2026-10-25. See the re-count note below: only 17 of the +51 are traceable to that day's work, so this number is now the count, not an audit trail. -->
+- [ ] ✅ **LABELLED 2026-12-07** (word pages say "Not yet checked by a native speaker."), so this
+      no longer blocks release; the review itself stays open. Live count re-checked 2026-12-09: still
+      1112. → notes/2026-12-07-release-blockers-cleared.md §2.
+      **1112 dictionary entries were written by Claude and are UNREVIEWED.**  <!-- 1077 → 1128 → 1112, all on 2026-10-25. See the re-count note below: only 17 of the +51 are traceable to that day's work, so this number is now the count, not an audit trail. -->
       Re-counted 2026-10-25, later the same day: 1112 (was 1128, −16). The tone-shift deck
       was rebuilt on the author's instruction ("archive the current ones") — the 16
       `tone-shift-*` pattern cards are now commented out, which takes them out of the live
@@ -731,7 +757,9 @@ refers to them.
       app list leaves their database access intact until they are deleted from
       the table. Check both when revoking.
 
-- [ ] **The About page says "we" and now also says "built by one person".**
+- [x] ✅ **DONE in the About rewrite:** the page speaks as "I"; "we/us" stays only where it means
+      Hmong people (see the comment at the top of app/about.jsx). Original entry:
+      **The About page says "we" and now also says "built by one person".**
       `app/about.jsx` gained a "Who built this" section on 2026-09-15; the rest
       of the page still reads "Why **we** are careful" and "**we** want to hear
       it". A reader notices. Left deliberately rather than silently rewritten —
@@ -809,7 +837,10 @@ refers to them.
 
       See `notes/2026-09-14-remote-story-delivery.md`.
 
-- [ ] **Notifications — not started, wanted soon (raised 2026-09-12).**
+- [x] ✅ **ANSWERED 2026-11-13: the daily reminder is built** (`src/lib/reminders.js`, local
+      only, the permission is asked after the first finished lesson). See §5 of the action board.
+      The monochrome icon is still open there. Original entry:
+      **Notifications — not started, wanted soon (raised 2026-09-12).**
       `expo-notifications`. Nothing is installed and no permission is requested
       anywhere today.
 
@@ -1372,6 +1403,9 @@ refers to them.
 - [x] Reading module front doors — Home and the Words tab both pointed at the
       retired `/learn/readings` scaffold.
 
-- [ ] **Weapons homonyms (2026-09-30), confirm with the author:** "kuv = spear" and "hais = to stab" were imported as given. They share spellings with *kuv* (I) and *hais* (to say). Is the spear *kuv* or *hmuv*? Is stab *hais* or *rhais* (cf. riam rhais)? — EVIDENCE 2026-09-30: the author's word list gives **Hmuv = a spear** and **Rhais = to pin, to step; a pin**.
+- [ ] **Half done (re-checked 2026-12-09): the spear is settled**: `kuv` = spear was removed
+      2026-10-02 (author: incorrect; the spear is `hmuv`). **Still open:** `wpn-hais` is still
+      "to stab". Is it *hais* or *rhais*? Original entry:
+      **Weapons homonyms (2026-09-30), confirm with the author:** "kuv = spear" and "hais = to stab" were imported as given. They share spellings with *kuv* (I) and *hais* (to say). Is the spear *kuv* or *hmuv*? Is stab *hais* or *rhais* (cf. riam rhais)? — EVIDENCE 2026-09-30: the author's word list gives **Hmuv = a spear** and **Rhais = to pin, to step; a pin**.
 - [ ] **neeg sib taus (2026-09-30):** imported as the author wrote it. Every other entry spells it *sib ntaus* (to fight each other). Is it "neeg sib ntaus"?
 - [ ] **"tseb tsoo" = car crash (2026-09-30):** imported as the author wrote it, in misc-tsoo and its glossary copy. Car is usually *tsheb* (tseb = to scatter in the word list). Should it be "tsheb tsoo"?
