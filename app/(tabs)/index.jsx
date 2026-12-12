@@ -54,9 +54,14 @@ const vocabStats = (() => {
 const PATH_PREVIEW = 3
 
 const explore = [
+  // 2026-12-12 (author: "I will keep paths as learn"): ONE card, "Learn". Since
+  // 2026-11-22 the Learn tab shows only the paths (the same PathList as /path),
+  // so the two cards below opened the same list. The Paths card is commented out
+  // and Learn takes its blurb. To restore: uncomment Paths, and give Learn back its old line.
   // Was: label 'Beginner path', blurb 'The course, one unit at a time.' — 2026-09-26.
-  { to: '/path', label: 'Paths', blurb: 'Grammar first, then vocabulary — one unit at a time.', icon: 'award' },
-  { to: '/learn', label: 'Learn', blurb: 'Structured lessons, start to finish.', icon: 'bookOpen' },
+  // { to: '/path', label: 'Paths', blurb: 'Grammar first, then vocabulary — one unit at a time.', icon: 'award' },
+  // Was: { to: '/learn', label: 'Learn', blurb: 'Structured lessons, start to finish.', icon: 'bookOpen' },
+  { to: '/learn', label: 'Learn', blurb: 'Grammar first, then vocabulary — one unit at a time.', icon: 'bookOpen' },
   { to: '/reference', label: 'Reference', blurb: 'Look up any letter, tone, or rule.', icon: 'grid' },
   // ⚠️ 2026-09-08 — REPOINTED at /reading, the built library. This said
   // '/learn/readings', which is the old scaffold now living behind AdminGate,
