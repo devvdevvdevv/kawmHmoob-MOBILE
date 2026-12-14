@@ -35,14 +35,15 @@ The two automated checks that fail today (run 2026-12-06) come first.
 - [x] 🧑 **Decide the Play Console target audience** (child-directed = Families programme, stricter ads) **before ads go on.** → notes/2026-11-13-devibe-pass-ads-and-product-plans.md §2
   - **Decided 2026-12-06: young adults, not child-directed.** Play Console → App content → Target audience: tick **18+** (add 16–17 only on purpose, since any under-18 box adds rules). No Families programme, normal AdMob ads, and no child-directed ad flags in the code.
   - Keep the store listing from looking aimed at kids, or Google can still class it as appealing to children.
-- [ ] 🧑 **Ads, if they're on for this release:**
+- [x] ✅ 2026-12-08 **Ads are OFF for 1.1.0** (author). `ADS_ENABLED` is set back to `false` in `src/lib/launch.js` (it had been `true` since 11-19, which showed test ads in dev builds). `app.json` keeps Google's SAMPLE AdMob App IDs; that's safe while the flag is off. **Still needed for 1.1.0:** the AdMob SDK ships in the build either way and adds the `AD_ID` permission, so follow launch.js's note: declare the **advertising ID** in Data safety (and "contains ads" as that note says) before uploading.
+- [ ] 🧑 **Ads, for a later release (all of these before flipping `ADS_ENABLED`):**
   - AdMob account, real App ID in `app.json`, `EXPO_PUBLIC_ADMOB_*` unit ids;
   - a consent flow for EEA/UK, decided before any personalised ads;
   - test with **Google's test ads** first, and re-read **AdMob's interstitial policy**;
   - Play Console "Contains ads" + the advertising ID in Data safety. **AdMob ships in the build even with ads OFF, so the declarations are needed either way.**
 
   → notes/2026-11-18-ads-guide.md, `ADS_ENABLED` in `src/lib/launch.js`
-- [ ] 🧑 **Supabase:** add `{{ .Token }}` to the "Reset Password" email template, or Forgot password gets no code.
+- [x] ✅ 2026-12-13 (author: done) **Supabase:** add `{{ .Token }}` to the "Reset Password" email template, or Forgot password gets no code.
 - [x] ✅ 2026-12-07 **The 1,112 Claude-written dictionary entries: LABELLED** (author: "Label them"). A word page with the `'unreviewed'` tag now says "Not yet checked by a native speaker." under the status badge (WordDetail.jsx); the raw tag is dropped from the Tags field. Reviewing a word = remove its tag. The review itself stays in Phase 3. → TODO.md "Blocking the Play production release"
 - [x] ✅ 2026-12-07 **Run every check: ALL 8 PASS** (+ lint, web export). Re-run right before the build. Fixed on the way:
   - `check-notes`: its 3 Learn claims described the hub you archived 2026-11-22; updated to check it's archived in place.
@@ -50,7 +51,8 @@ The two automated checks that fail today (run 2026-12-06) come first.
 
   The checks: `check-vocabulary`, `check-splits`, `check-path`, `check-reading`, `check-undefined-refs`, `check-theme`, `check-notes`, plus `convert-audio --check`. All must pass.
 - [ ] 🧑 **Commit everything** (`.expo/` and the whole app folder are still uncommitted).
-- [ ] 🧑 **Bump `app.json` `version` past 1.0.0,** and update the changelog's "not yet in a store release" note once it ships.
+- [x] ✅ 2026-12-08 **Bump `app.json` `version` past 1.0.0** → **1.1.0** (author). About, Settings and What's new read it automatically.
+  - [ ] 🧑 Once 1.1.0 ships: update the changelog's "not yet in a store release" note (src/data/changelog.js) and give that period `version: '1.1.0'`.
 - [ ] 🧑 **New EAS build.** Your phone's dev build has no AdMob or notifications code, so neither can be tested on it.
 - [ ] 🧑 **Test Pro in airplane mode** on that build. → TODO.md "Blocking"
 - [ ] 🧑 **Play Console:**

@@ -83,4 +83,7 @@ export const MONETIZATION_ENABLED = true
 //      then every request is non-personalised.
 //
 // TO REVERSE: set false. Nothing else depends on it.
-export const ADS_ENABLED = true // was false, 2026-11-13 → 2026-11-19
+// 2026-12-08 (author: "Ads OFF this release", v1.1.0): back to false. app.json still has
+// Google's SAMPLE App IDs and there are no real unit ids, so nothing could show anyway; false
+// also stops the SDK loading and the dev-build test ads. Flip back after the ads guide Part 2.
+export const ADS_ENABLED = false // was true (2026-11-19 → 2026-12-08); false 2026-11-13 → 2026-11-19
