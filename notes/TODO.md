@@ -9,7 +9,7 @@
       `node scripts/convert-audio.mjs --write` (needs ffmpeg), then regenerate both maps and
       MOVE THE MASTERS OUT of assets/audio. ⚠️ `--check` is the release guard — run it before
       a release build or 80 MB of WAV ships. → notes/2026-10-18-vowel-tone-audio-wired.md
-- [ ] **Listen to aum / um / ias** — filenames label a tone that contradicts their spelling.
+- [x] **Listen to aum / um / ias** — filenames label a tone that contradicts their spelling.
       If the recording matches the LABEL it is the wrong tone. Best heard at /tone/m.
 - [ ] **Vocab Practice (pronouns), open items, 2026-11-19** → notes/2026-11-19-vocab-practice-skeleton.md
       - Record **"Koj nyob licas?"** and **"Nws yog ib tus neeg lom zem."** Since 2026-11-22 the
@@ -31,15 +31,17 @@
       2026-11-22 both switch themselves off on that build instead of crashing (they used to take
       down the root layout and the finish/wall screens). A new build brings both back, with no code change.
       → notes/2026-11-22-practice-polish-and-reorganisation.md §10i, §10j
-- [ ] **On-device checks for the 2026-11-22 session** → notes/2026-11-22-practice-polish-and-reorganisation.md
-      - The practice **feedback sheet** sits fully above the tab bar, and the page still scrolls behind it.
-      - Comprehension **chip contrast** in dark mode.
+- [x] **On-device checks for the 2026-11-22 session** → notes/2026-11-22-practice-polish-and-reorganisation.md
+      - ✅The practice **feedback sheet** sits fully above the tab bar, and the page still scrolls behind it.
+      - ✅Comprehension **chip contrast** in dark mode.
       - ✅ **Path step locks** as a NON-admin (admins bypass them): Quiz locked until all
         flashcards are marked, Sentences until the quiz is passed, Reading until sentences.
         Tested, ticked in the author checklist §6.
-- [ ] **Decide: Home's Explore "Learn" entry** ("Structured lessons, start to finish"). Since
+- [x] **Decide: Home's Explore "Learn" entry** ("Structured lessons, start to finish"). Since
       2026-11-22 the Learn tab is paths-only, so it's misleading and duplicates "Paths". Comment
       it out or reword it.
+      ✅ **DONE 2026-12-12** (author: "I will keep paths as learn"): one "Learn" card with the paths
+      blurb; the duplicate "Paths" card is commented out in app/(tabs)/index.jsx.
 - [x] ✅ **Ticked by the author in PLAN.md Phase 1** (cleared or removed). ⚠️ As of 2026-12-09
       the code still has all 8 clippings in `illustrations` and the comment above them in
       src/data/stories.js still says "NOT licensed": update that comment to match.
@@ -56,7 +58,7 @@
       (so they silently drop out of the unit), and u-classifiers (24) / u-common-nouns (22) are
       over the 20-word cap. Fix: add the days category to u-calendar; give the other two a
       `limit` or an explicit `words` list.
-- [ ] **Pronouns lesson "Kuv, Koj, Nws" (2026-11-22): open calls.**
+- [x] **Pronouns lesson "Kuv, Koj, Nws" (2026-11-22): open calls.**
       → notes/2026-11-22-practice-polish-and-reorganisation.md §10n–§10u
       - Record more NWS sentences: only "Nws yog" has a recording, so nws has one hear-and-build
         check while koj has ten ("Nws tab tom ua noj.", "Nws yog leej twg?" etc. have `audio: ''`).
@@ -320,7 +322,8 @@ mistake there gets practised.
   - **15 of 16** Questions words;
   - Family, Colors and Food & Drinks, which have none;
   - **15 silent Speak lessons** (`check-lesson-audio` shows 15 ❌).
-- [ ] **Food & Drinks is 1 example sentence short** of going live (`check-path`).
+- [x] ✅ **DONE (re-checked 2026-12-11):** `check-path` shows Food & Drinks at 20/20 sentences, and it's live.
+      Original entry: **Food & Drinks is 1 example sentence short** of going live (`check-path`).
 - [ ] **Data fixes:**
   - empty English on `buildings-xauj`, `buildings-yuav` and `relatives-kuv`;
   - goat and mouse/rat appear twice in animals.
@@ -350,7 +353,10 @@ mistake there gets practised.
       `XpToast.jsx` (show only gains ≥ 2), not a change in each caller. → notes/2026-11-13-home-stats-settings-reminder-xp.md §2
 - [ ] **Notebook quiz:** the build-it-yourself guide is at
       `learning/feature-logic/notebook-quiz-guide.md`.
-- [ ] **Pre-existing lint errors (unescaped apostrophes)** in
+- [ ] **Partly done (eslint run 2026-12-11): 4 errors left, down from 7**: `[lessonId].jsx` 3, plus 1
+      more in `QuizEngine.jsx`/`session.jsx`. `paywall.jsx` is clean. The unused `Footer` (Home) and
+      `useNotebook` (story reader) are still there. Original entry:
+      **Pre-existing lint errors (unescaped apostrophes)** in
       `app/learn/[unitId]/[lessonId].jsx` (3), `app/paywall.jsx` (2),
       `app/words/session.jsx` (1) and `src/components/quiz/QuizEngine.jsx` (1),
       plus the unused `Footer` import on Home and the unused `useNotebook` in the

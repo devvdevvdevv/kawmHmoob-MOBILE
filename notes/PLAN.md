@@ -221,7 +221,7 @@ The author checklist's §8 order ("most reuse first"), merged with the content p
   - empty English on 3 entries;
   - goat / mouse duplicates;
   - `TSIS COV MUV!` junk;
-  - Food & Drinks is 1 sentence short.
+  - ~~Food & Drinks is 1 sentence short.~~ ✅ 20/20, live (check-path, 2026-12-11).
 - [ ] 🧑 **Pin story senses** (`check-sense-pins.mjs`), Zong Vang first.
 - [ ] 🧑 **Story cover art** (0 of 10).
 
@@ -237,7 +237,7 @@ The author checklist's §8 order ("most reuse first"), merged with the content p
 - [ ] 🧑 **Small decisions:**
   - +1 XP on every Known tap;
   - the sentence-builder results screen;
-  - the Home "Learn" entry;
+  - ~~the Home "Learn" entry~~: ✅ 2026-12-12, one "Learn" card, the Paths card commented out;
   - Myanmar *Pem* vs *Mias Mas*;
   - Lub Xeev Siab story level;
   - the bobtail story's shelf;
